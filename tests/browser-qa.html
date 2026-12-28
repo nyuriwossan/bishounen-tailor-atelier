@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><meta charset="utf-8"><title>Atelier browser QA</title>
 <style>body{font:16px system-ui;margin:18px 18px 18px 430px;background:#f4f0e5;color:#253343}pre{white-space:pre-wrap;font-size:15px;background:white;padding:16px;border:1px solid #aaa}#frames{position:fixed;top:0;left:0;z-index:10}iframe{display:block;border:1px solid #555;max-width:none}h1{font-size:22px}button{font:inherit}</style>
-<h1>Browser QA — v1.1.0-rc.3</h1><p>実 Chromium DOM / 390px iframe / synthetic touch pointer events (not iPhone Safari)</p><pre id="report">Running…</pre><div id="frames"></div>
+<h1>Browser QA — v1.1.0-rc.4</h1><p>実 Chromium DOM / 390px iframe / synthetic touch pointer events (not iPhone Safari)</p><pre id="report">Running…</pre><div id="frames"></div>
 <script type=module>
 import * as c from './src/core.js';
 const report=document.querySelector('#report'),frames=document.querySelector('#frames'),lines=[];
@@ -169,6 +169,14 @@ async function run(){
  for(const width of [320,375,390,430,1440]){reload.width=width;await sleep(150);const doc=reload.contentDocument,brand=doc.querySelector('.brand').getBoundingClientRect(),heading=doc.querySelector('.brand h1').getBoundingClientRect(),actions=doc.querySelector('.header-actions').getBoundingClientRect();check(width+'px no overflow or reset overlap',doc.documentElement.scrollWidth<=width&&heading.right<=actions.left&&actions.right<=width); }
  reload.width=390;
  check('unchanged v1.0.1 saved-data key',c.STORAGE_KEY==='bishounenTailor.v1.draft');
+ const garments=c.imageManifest.filter(m=>m.type==='garment');
+ check('all 248 garment IDs resolve through current UI image lookup',garments.length===248&&[...c.catalog.singleGarments,...c.catalog.ensembles].every(g=>c.imageFor('garment.'+c.slotsFor(g)[0],g.id)));
+ // Explicit asset integrity check after lazy-loading measurements and regression operations.
+ const failed=[];
+ for(let start=0;start<garments.length;start+=16)await Promise.all(garments.slice(start,start+16).map(m=>new Promise(resolve=>{
+  const img=new Image();img.onload=()=>{if(img.naturalWidth!==384||img.naturalHeight!==384)failed.push(m.key);resolve()};img.onerror=()=>{failed.push(m.key);resolve()};img.src=m.image;
+ })));
+ check('all 248 garment WebP files decode in real Chromium',failed.length===0,failed.join(', '));
  log('SUMMARY '+passes+' passed / '+failures+' failed');
 }
 run().catch(e=>log('ERROR '+e.stack));

@@ -5,7 +5,7 @@ import {axisActive} from '../reference/src/model/resolve.js';
 import {coverageOverlap} from '../reference/src/model/coverage.js';
 import {detailed,short,japaneseStructure,issues} from '../reference/src/gen/compose.js';
 import {activeWarnings} from '../reference/src/model/warnings.js';
-import {styleDirections,imageManifest} from './phase2-data.js?v=1.1.0-rc.1';
+import {styleDirections,imageManifest} from './phase2-data.js?v=1.1.0-rc.4';
 import {contextFields,contextLabels,detailExtras,materialExtras,conditionOptions,specialGroups,specialGroup,conditionPhrase,specialPhrase} from './expanded-data.js';
 import {importedPresets} from './preset-data.js';
 export {contextFields,contextLabels,detailExtras,materialExtras,conditionOptions,specialGroups,importedPresets};

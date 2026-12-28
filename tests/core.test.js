@@ -6,10 +6,10 @@ function rng(seed=123456){return ()=>((seed=(Math.imul(seed,1664525)+1013904223)
 const choose=(s,key,id)=>{const r=c.selectField(s,key,id);assert.ok(r.ok,r.message);return r.state;};
 test('全収録見本が辞書IDと画像ファイルに結び付く',()=>{
  const manifest=JSON.parse(fs.readFileSync(new URL('../data/image-manifest.json',import.meta.url)));
- const report=JSON.parse(fs.readFileSync(new URL('../data/phase2-image-results.json',import.meta.url)));
+ const report=JSON.parse(fs.readFileSync(new URL('../data/garment-image-expansion.json',import.meta.url)));
  assert.deepEqual(c.imageManifest,manifest.assets);
  assert.equal(c.imageManifest.length,report.totalCount);assert.equal(new Set(c.imageManifest.map(m=>m.key)).size,report.totalCount);
- assert.equal(c.imageManifest.filter(m=>!m.sheetId.startsWith('ext-')).length,99);
+ assert.equal(c.imageManifest.filter(m=>!m.sheetId.startsWith('ext-')&&!m.sheetId.startsWith('garment-exp-')).length,99);
  assert.equal(new Set(c.imageManifest.map(m=>m.image)).size,c.imageManifest.length);
  assert.equal(fs.readdirSync(new URL('../assets/',import.meta.url)).filter(p=>p.endsWith('.webp')).length,c.imageManifest.length);
 
@@ -28,6 +28,18 @@ test('全収録見本が辞書IDと画像ファイルに結び付く',()=>{
   assert.ok(field,m.key);
   assert.equal(c.imageFor(field,m.id),m.image,m.key);
  }
+});
+test('基本123・セット125衣装の全248IDとメイド服5種が画像に対応する',()=>{
+ const single=c.catalog.singleGarments,sets=c.catalog.ensembles;
+ assert.equal(single.length,123);assert.equal(sets.length,125);
+ for(const g of [...single,...sets]){
+  assert.ok(c.imageFor('garment.'+c.slotsFor(g)[0],g.id),g.id);
+  const m=c.imageManifest.find(m=>m.key==='garment:'+g.id);
+  assert.equal(m.labelJa,g.labelJa,g.id);
+  assert.equal(m.width,384);assert.equal(m.height,384);
+ }
+ assert.equal(c.imageManifest.filter(m=>m.type==='garment').length,248);
+ for(const id of ['maid_dress','classic_maid_dress','victorian_maid_dress','cafe_maid_outfit','gothic_maid_dress'])assert.ok(c.imageFor('garment.full',id),id);
 });
 test('初期設定・既存のプロンプト生成と重ね着',()=>{
  const s=c.initialState(),p=c.outputPrompts(s);assert.equal(c.selectedSlots(s).length,4);assert.ok(p.valid);

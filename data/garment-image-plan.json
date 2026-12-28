@@ -1,0 +1,1290 @@
+{
+  "sheets": [
+    [
+      {
+        "id": "maid_dress",
+        "key": "garment:maid_dress",
+        "labelJa": "メイドドレス",
+        "english": "maid dress",
+        "category": "セット衣装"
+      },
+      {
+        "id": "classic_maid_dress",
+        "key": "garment:classic_maid_dress",
+        "labelJa": "クラシックメイド",
+        "english": "classic maid dress",
+        "category": "セット衣装"
+      },
+      {
+        "id": "victorian_maid_dress",
+        "key": "garment:victorian_maid_dress",
+        "labelJa": "ヴィクトリアンメイド",
+        "english": "victorian maid dress",
+        "category": "セット衣装"
+      },
+      {
+        "id": "cafe_maid_outfit",
+        "key": "garment:cafe_maid_outfit",
+        "labelJa": "カフェメイド",
+        "english": "cafe maid outfit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "gothic_maid_dress",
+        "key": "garment:gothic_maid_dress",
+        "labelJa": "ゴシックメイド",
+        "english": "gothic maid dress",
+        "category": "セット衣装"
+      },
+      {
+        "id": "mermaid_tail",
+        "key": "garment:mermaid_tail",
+        "labelJa": "人魚の尾",
+        "english": "mermaid tail",
+        "category": "セット衣装",
+        "reject": "Mermaid tail drawn as full bodice dress; requires tail-only garment"
+      },
+      {
+        "id": "shell_top_mermaid_set",
+        "key": "garment:shell_top_mermaid_set",
+        "labelJa": "貝殻トップの人魚装",
+        "english": "shell-top mermaid set",
+        "category": "セット衣装"
+      },
+      {
+        "id": "sea_silk_mermaid_outfit",
+        "key": "garment:sea_silk_mermaid_outfit",
+        "labelJa": "海絹の人魚衣装",
+        "english": "sea-silk mermaid outfit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "cb_dress",
+        "key": "garment:cb_dress",
+        "labelJa": "ワンピース",
+        "english": "dress",
+        "category": "基本衣装"
+      }
+    ],
+    [
+      {
+        "id": "shirt_dress",
+        "key": "garment:shirt_dress",
+        "labelJa": "シャツワンピース",
+        "english": "shirt dress",
+        "category": "基本衣装"
+      },
+      {
+        "id": "knit_dress",
+        "key": "garment:knit_dress",
+        "labelJa": "ニットワンピース",
+        "english": "knit dress",
+        "category": "基本衣装"
+      },
+      {
+        "id": "tshirt_dress",
+        "key": "garment:tshirt_dress",
+        "labelJa": "Tシャツワンピース",
+        "english": "t-shirt dress",
+        "category": "基本衣装"
+      },
+      {
+        "id": "wrap_dress",
+        "key": "garment:wrap_dress",
+        "labelJa": "ラップドレス",
+        "english": "wrap dress",
+        "category": "基本衣装"
+      },
+      {
+        "id": "slip_dress_outer",
+        "key": "garment:slip_dress_outer",
+        "labelJa": "スリップドレス",
+        "english": "slip dress",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cocktail_dress",
+        "key": "garment:cocktail_dress",
+        "labelJa": "カクテルドレス",
+        "english": "cocktail dress",
+        "category": "基本衣装"
+      },
+      {
+        "id": "mod_shift_dress",
+        "key": "garment:mod_shift_dress",
+        "labelJa": "シフトドレス",
+        "english": "mod shift dress",
+        "category": "基本衣装"
+      },
+      {
+        "id": "pinafore_dress",
+        "key": "garment:pinafore_dress",
+        "labelJa": "ピナフォアドレス",
+        "english": "pinafore dress",
+        "category": "基本衣装"
+      },
+      {
+        "id": "ball_gown",
+        "key": "garment:ball_gown",
+        "labelJa": "ボールガウン",
+        "english": "ball gown",
+        "category": "基本衣装",
+        "reject": "Very close to existing pannier gown; replace with distinct modern ball gown"
+      }
+    ],
+    [
+      {
+        "id": "witch_coat_dress",
+        "key": "garment:witch_coat_dress",
+        "labelJa": "魔女のコートドレス",
+        "english": "witch coat dress",
+        "category": "基本衣装"
+      },
+      {
+        "id": "nurse_dress",
+        "key": "garment:nurse_dress",
+        "labelJa": "ナース風ワンピース",
+        "english": "nurse-style dress",
+        "category": "基本衣装"
+      },
+      {
+        "id": "flamenco",
+        "key": "garment:flamenco",
+        "labelJa": "フラメンコ衣装",
+        "english": "flamenco dress",
+        "category": "基本衣装"
+      },
+      {
+        "id": "classical_tutu",
+        "key": "garment:classical_tutu",
+        "labelJa": "クラシックチュチュ",
+        "english": "classical ballet tutu",
+        "category": "基本衣装"
+      },
+      {
+        "id": "utility_romper",
+        "key": "garment:utility_romper",
+        "labelJa": "ユーティリティロンパース",
+        "english": "utility romper",
+        "category": "基本衣装"
+      },
+      {
+        "id": "work_coveralls",
+        "key": "garment:work_coveralls",
+        "labelJa": "作業つなぎ",
+        "english": "work coveralls",
+        "category": "基本衣装"
+      },
+      {
+        "id": "bib_overalls",
+        "key": "garment:bib_overalls",
+        "labelJa": "オーバーオール",
+        "english": "bib overalls",
+        "category": "基本衣装"
+      },
+      {
+        "id": "flight_suit",
+        "key": "garment:flight_suit",
+        "labelJa": "フライトスーツ",
+        "english": "zip-front flight coveralls with reinforced knees and cargo pockets",
+        "category": "基本衣装"
+      },
+      {
+        "id": "costume_jumpsuit",
+        "key": "garment:costume_jumpsuit",
+        "labelJa": "仮装ジャンプスーツ",
+        "english": "costume jumpsuit",
+        "category": "基本衣装"
+      }
+    ],
+    [
+      {
+        "id": "stage_unitard",
+        "key": "garment:stage_unitard",
+        "labelJa": "ステージユニタード",
+        "english": "stage unitard",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_leotard",
+        "key": "garment:cb_leotard",
+        "labelJa": "レオタード",
+        "english": "leotard",
+        "category": "基本衣装"
+      },
+      {
+        "id": "classic_one_piece",
+        "key": "garment:classic_one_piece",
+        "labelJa": "ワンピース水着",
+        "english": "classic one-piece swimsuit",
+        "category": "基本衣装"
+      },
+      {
+        "id": "competition_swimsuit",
+        "key": "garment:competition_swimsuit",
+        "labelJa": "競泳水着",
+        "english": "competition swimsuit",
+        "category": "基本衣装"
+      },
+      {
+        "id": "full_wetsuit",
+        "key": "garment:full_wetsuit",
+        "labelJa": "フルウェットスーツ",
+        "english": "full wetsuit",
+        "category": "基本衣装"
+      },
+      {
+        "id": "pressure_suit",
+        "key": "garment:pressure_suit",
+        "labelJa": "環状関節の圧力スーツ",
+        "english": "pressure suit",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_shirt",
+        "key": "garment:cb_shirt",
+        "labelJa": "シャツ",
+        "english": "shirt",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_tshirt",
+        "key": "garment:cb_tshirt",
+        "labelJa": "Tシャツ",
+        "english": "T-shirt",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_tank_top",
+        "key": "garment:cb_tank_top",
+        "labelJa": "タンクトップ",
+        "english": "tank top",
+        "category": "基本衣装"
+      }
+    ],
+    [
+      {
+        "id": "virgin_killer_sweater",
+        "key": "garment:virgin_killer_sweater",
+        "labelJa": "童貞を殺すセーター",
+        "english": "virgin killer sweater with a completely open back and a ribbon tie at the nape",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_sweatshirt",
+        "key": "garment:cb_sweatshirt",
+        "labelJa": "スウェット",
+        "english": "sweatshirt",
+        "category": "基本衣装"
+      },
+      {
+        "id": "sarong",
+        "key": "garment:sarong",
+        "labelJa": "パレオ",
+        "english": "sarong",
+        "category": "基本衣装"
+      },
+      {
+        "id": "culottes",
+        "key": "garment:culottes",
+        "labelJa": "キュロット",
+        "english": "culottes",
+        "category": "基本衣装"
+      },
+      {
+        "id": "shorts",
+        "key": "garment:shorts",
+        "labelJa": "ショートパンツ",
+        "english": "shorts",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_leggings",
+        "key": "garment:cb_leggings",
+        "labelJa": "レギンス",
+        "english": "leggings",
+        "category": "基本衣装"
+      },
+      {
+        "id": "swim_trunks",
+        "key": "garment:swim_trunks",
+        "labelJa": "サーフトランクス",
+        "english": "board shorts",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_bolero",
+        "key": "garment:cb_bolero",
+        "labelJa": "ボレロ",
+        "english": "bolero",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_cardigan",
+        "key": "garment:cb_cardigan",
+        "labelJa": "カーディガン",
+        "english": "cardigan",
+        "category": "基本衣装"
+      }
+    ],
+    [
+      {
+        "id": "technical_anorak",
+        "key": "garment:technical_anorak",
+        "labelJa": "テクニカルアノラック",
+        "english": "technical anorak",
+        "category": "基本衣装"
+      },
+      {
+        "id": "fishtail_parka",
+        "key": "garment:fishtail_parka",
+        "labelJa": "モッズパーカ",
+        "english": "fishtail parka",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_lab_coat",
+        "key": "garment:cb_lab_coat",
+        "labelJa": "白衣",
+        "english": "lab coat",
+        "category": "基本衣装"
+      },
+      {
+        "id": "venetian_carnival_cloak",
+        "key": "garment:venetian_carnival_cloak",
+        "labelJa": "ヴェネツィアの仮面祭クローク",
+        "english": "Venetian carnival cloak",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_surcoat",
+        "key": "garment:cb_surcoat",
+        "labelJa": "サーコート",
+        "english": "surcoat",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_apron",
+        "key": "garment:cb_apron",
+        "labelJa": "エプロン",
+        "english": "apron",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_camisole",
+        "key": "garment:cb_camisole",
+        "labelJa": "キャミソール",
+        "english": "camisole",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_slip",
+        "key": "garment:cb_slip",
+        "labelJa": "スリップ（下着）",
+        "english": "slip",
+        "category": "基本衣装"
+      },
+      {
+        "id": "chemise",
+        "key": "garment:chemise",
+        "labelJa": "シュミーズ",
+        "english": "chemise",
+        "category": "基本衣装"
+      }
+    ],
+    [
+      {
+        "id": "sleeveless_inner_shirt",
+        "key": "garment:sleeveless_inner_shirt",
+        "labelJa": "ノースリーブのインナーシャツ",
+        "english": "sleeveless inner shirt",
+        "category": "基本衣装"
+      },
+      {
+        "id": "lace_bodysuit",
+        "key": "garment:lace_bodysuit",
+        "labelJa": "レースボディスーツ",
+        "english": "lace bodysuit",
+        "category": "基本衣装"
+      },
+      {
+        "id": "babydoll",
+        "key": "garment:babydoll",
+        "labelJa": "ベビードール",
+        "english": "babydoll",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cooling_undersuit",
+        "key": "garment:cooling_undersuit",
+        "labelJa": "冷却チューブの宇宙アンダースーツ",
+        "english": "cooling-tube undersuit",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_petticoat",
+        "key": "garment:cb_petticoat",
+        "labelJa": "ペチコート",
+        "english": "petticoat",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_hoop_skirt",
+        "key": "garment:cb_hoop_skirt",
+        "labelJa": "パニエ・フープスカート",
+        "english": "hoop skirt",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_bloomers",
+        "key": "garment:cb_bloomers",
+        "labelJa": "ドロワーズ",
+        "english": "bloomers",
+        "category": "基本衣装"
+      },
+      {
+        "id": "cb_nagajuban",
+        "key": "garment:cb_nagajuban",
+        "labelJa": "長襦袢",
+        "english": "nagajuban underkimono",
+        "category": "基本衣装"
+      },
+      {
+        "id": "shirt_and_trousers",
+        "key": "garment:shirt_and_trousers",
+        "labelJa": "シャツ＋トラウザーズ",
+        "english": "shirt and trousers",
+        "category": "セット衣装"
+      }
+    ],
+    [
+      {
+        "id": "knit_and_skirt",
+        "key": "garment:knit_and_skirt",
+        "labelJa": "ニット＋スカート",
+        "english": "knit top and skirt",
+        "category": "セット衣装"
+      },
+      {
+        "id": "hoodie_and_cargo",
+        "key": "garment:hoodie_and_cargo",
+        "labelJa": "フーディ＋カーゴパンツ",
+        "english": "hoodie and cargo pants",
+        "category": "セット衣装"
+      },
+      {
+        "id": "school_uniform",
+        "key": "garment:school_uniform",
+        "labelJa": "学生服",
+        "english": "school uniform",
+        "category": "セット衣装"
+      },
+      {
+        "id": "bikini",
+        "key": "garment:bikini",
+        "labelJa": "ビキニ",
+        "english": "bikini",
+        "category": "セット衣装"
+      },
+      {
+        "id": "bra_and_briefs",
+        "key": "garment:bra_and_briefs",
+        "labelJa": "ブラ＋ショーツ",
+        "english": "bra and briefs",
+        "category": "セット衣装"
+      },
+      {
+        "id": "gakuran_uniform",
+        "key": "garment:gakuran_uniform",
+        "labelJa": "学ラン",
+        "english": "gakuran uniform",
+        "category": "セット衣装"
+      },
+      {
+        "id": "sailor_school_uniform",
+        "key": "garment:sailor_school_uniform",
+        "labelJa": "セーラー服",
+        "english": "sailor school uniform",
+        "category": "セット衣装"
+      },
+      {
+        "id": "school_blazer_uniform",
+        "key": "garment:school_blazer_uniform",
+        "labelJa": "ブレザー制服",
+        "english": "school blazer uniform",
+        "category": "セット衣装"
+      },
+      {
+        "id": "simple_tshirt_and_jeans",
+        "key": "garment:simple_tshirt_and_jeans",
+        "labelJa": "Tシャツ＋ジーンズ",
+        "english": "t-shirt and jeans",
+        "category": "セット衣装"
+      }
+    ],
+    [
+      {
+        "id": "simple_shirt_and_ankle_pants",
+        "key": "garment:simple_shirt_and_ankle_pants",
+        "labelJa": "シャツ＋アンクルパンツ",
+        "english": "shirt and ankle pants",
+        "category": "セット衣装"
+      },
+      {
+        "id": "crewneck_knit_and_chinos",
+        "key": "garment:crewneck_knit_and_chinos",
+        "labelJa": "クルーネックニット＋チノパン",
+        "english": "crewneck knit and chinos",
+        "category": "セット衣装"
+      },
+      {
+        "id": "cardigan_and_long_skirt",
+        "key": "garment:cardigan_and_long_skirt",
+        "labelJa": "カーディガン＋ロングスカート",
+        "english": "cardigan and long skirt",
+        "category": "セット衣装"
+      },
+      {
+        "id": "sweatshirt_and_joggers",
+        "key": "garment:sweatshirt_and_joggers",
+        "labelJa": "スウェット＋ジョガーパンツ",
+        "english": "sweatshirt and joggers",
+        "category": "セット衣装"
+      },
+      {
+        "id": "rib_knit_and_wide_pants",
+        "key": "garment:rib_knit_and_wide_pants",
+        "labelJa": "リブニット＋ワイドパンツ",
+        "english": "rib knit top and wide pants",
+        "category": "セット衣装"
+      },
+      {
+        "id": "oversized_shirt_and_leggings",
+        "key": "garment:oversized_shirt_and_leggings",
+        "labelJa": "オーバーサイズシャツ＋レギンス",
+        "english": "oversized shirt and leggings",
+        "category": "セット衣装"
+      },
+      {
+        "id": "blouse_and_tapered_pants",
+        "key": "garment:blouse_and_tapered_pants",
+        "labelJa": "ブラウス＋テーパードパンツ",
+        "english": "blouse and tapered pants",
+        "category": "セット衣装"
+      },
+      {
+        "id": "pastel_fluffy_loungewear",
+        "key": "garment:pastel_fluffy_loungewear",
+        "labelJa": "パステルふわもこルームウェア",
+        "english": "pastel fluffy loungewear",
+        "category": "セット衣装"
+      },
+      {
+        "id": "oversized_plush_hoodie_set",
+        "key": "garment:oversized_plush_hoodie_set",
+        "labelJa": "オーバーサイズもこもこパーカーセット",
+        "english": "oversized plush hoodie set",
+        "category": "セット衣装"
+      }
+    ],
+    [
+      {
+        "id": "fuzzy_cardigan_lounge_set",
+        "key": "garment:fuzzy_cardigan_lounge_set",
+        "labelJa": "ふわふわカーディガンセット",
+        "english": "fuzzy cardigan lounge set",
+        "category": "セット衣装"
+      },
+      {
+        "id": "dreamy_pastel_pajamas",
+        "key": "garment:dreamy_pastel_pajamas",
+        "labelJa": "夢かわパステルパジャマ",
+        "english": "dreamy pastel pajamas",
+        "category": "セット衣装"
+      },
+      {
+        "id": "classic_bunny_suit",
+        "key": "garment:classic_bunny_suit",
+        "labelJa": "クラシックバニー",
+        "english": "classic bunny suit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "reverse_bunny_suit",
+        "key": "garment:reverse_bunny_suit",
+        "labelJa": "逆バニー",
+        "english": "reverse bunny suit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "open_front_reverse_bunny_suit",
+        "key": "garment:open_front_reverse_bunny_suit",
+        "labelJa": "前開き逆バニー",
+        "english": "reverse bunny suit with an open front bunnysuit design, rabbit ear hairband and wrist cuffs",
+        "category": "セット衣装"
+      },
+      {
+        "id": "laboratory_coat_outfit",
+        "key": "garment:laboratory_coat_outfit",
+        "labelJa": "白衣",
+        "english": "laboratory coat outfit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "side_cutout_knitwear",
+        "key": "garment:side_cutout_knitwear",
+        "labelJa": "サイドカットアウトニット",
+        "english": "side-cutout knitwear",
+        "category": "セット衣装"
+      },
+      {
+        "id": "open_back_cutout_knitwear",
+        "key": "garment:open_back_cutout_knitwear",
+        "labelJa": "オープンバックニット",
+        "english": "open-back cutout knitwear",
+        "category": "セット衣装"
+      },
+      {
+        "id": "modern_kimono_outfit",
+        "key": "garment:modern_kimono_outfit",
+        "labelJa": "現代和装",
+        "english": "modern kimono outfit",
+        "category": "セット衣装"
+      }
+    ],
+    [
+      {
+        "id": "tankini",
+        "key": "garment:tankini",
+        "labelJa": "タンキニ",
+        "english": "tankini",
+        "category": "セット衣装"
+      },
+      {
+        "id": "monokini",
+        "key": "garment:monokini",
+        "labelJa": "モノキニ",
+        "english": "monokini",
+        "category": "セット衣装"
+      },
+      {
+        "id": "rash_guard_set",
+        "key": "garment:rash_guard_set",
+        "labelJa": "ラッシュガードセット",
+        "english": "rash guard set",
+        "category": "セット衣装"
+      },
+      {
+        "id": "swim_dress",
+        "key": "garment:swim_dress",
+        "labelJa": "スイムドレス",
+        "english": "swim dress",
+        "category": "セット衣装"
+      },
+      {
+        "id": "high_waisted_bikini",
+        "key": "garment:high_waisted_bikini",
+        "labelJa": "ハイウエストビキニ",
+        "english": "high-waisted bikini",
+        "category": "セット衣装"
+      },
+      {
+        "id": "swim_briefs",
+        "key": "garment:swim_briefs",
+        "labelJa": "スイムブリーフ",
+        "english": "swim briefs",
+        "category": "セット衣装"
+      },
+      {
+        "id": "camisole_set",
+        "key": "garment:camisole_set",
+        "labelJa": "キャミソールセット",
+        "english": "camisole set",
+        "category": "セット衣装"
+      },
+      {
+        "id": "garter_lingerie_set",
+        "key": "garment:garter_lingerie_set",
+        "labelJa": "ガーター付きセット",
+        "english": "garter lingerie set",
+        "category": "セット衣装"
+      },
+      {
+        "id": "sari",
+        "key": "garment:sari",
+        "labelJa": "サリー",
+        "english": "sari",
+        "category": "セット衣装"
+      }
+    ],
+    [
+      {
+        "id": "lehenga",
+        "key": "garment:lehenga",
+        "labelJa": "レヘンガ",
+        "english": "lehenga",
+        "category": "セット衣装"
+      },
+      {
+        "id": "belly_dance",
+        "key": "garment:belly_dance",
+        "labelJa": "ベリーダンス衣装",
+        "english": "belly dance costume",
+        "category": "セット衣装"
+      },
+      {
+        "id": "carnival",
+        "key": "garment:carnival",
+        "labelJa": "カーニバル衣装",
+        "english": "carnival costume",
+        "category": "セット衣装"
+      },
+      {
+        "id": "oversized_knit_long_skirt",
+        "key": "garment:oversized_knit_long_skirt",
+        "labelJa": "ゆったりニットとロングスカート",
+        "english": "loose knit sweater paired with a long skirt",
+        "category": "セット衣装"
+      },
+      {
+        "id": "apron_shirt_outfit",
+        "key": "garment:apron_shirt_outfit",
+        "labelJa": "シャツと作業用エプロン",
+        "english": "shirt and trousers under a practical bib apron",
+        "category": "セット衣装"
+      },
+      {
+        "id": "stand_collar_service_uniform",
+        "key": "garment:stand_collar_service_uniform",
+        "labelJa": "詰襟の接客制服",
+        "english": "stand-collar service uniform with a concealed front fastening",
+        "category": "セット衣装"
+      },
+      {
+        "id": "kimono_apron",
+        "key": "garment:kimono_apron",
+        "labelJa": "和装風エプロン衣装",
+        "english": "kimono-inspired outfit under a broad waist apron",
+        "category": "セット衣装"
+      },
+      {
+        "id": "floating_sash_dance",
+        "key": "garment:floating_sash_dance",
+        "labelJa": "羽衣風の舞装束",
+        "english": "flowing dance robes with long floating shoulder sashes",
+        "category": "セット衣装"
+      },
+      {
+        "id": "animal_onesie",
+        "key": "garment:animal_onesie",
+        "labelJa": "動物パジャマつなぎ",
+        "english": "animal pajama onesie",
+        "category": "セット衣装"
+      }
+    ],
+    [
+      {
+        "id": "plush_padded_suit",
+        "key": "garment:plush_padded_suit",
+        "labelJa": "ぬいぐるみ風スーツ（顔出し）",
+        "english": "plush padded costume suit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "animal_hood_jacket",
+        "key": "garment:animal_hood_jacket",
+        "labelJa": "動物フードジャケット＋パンツ",
+        "english": "animal-hood jacket and pants",
+        "category": "セット衣装"
+      },
+      {
+        "id": "animal_hood_poncho",
+        "key": "garment:animal_hood_poncho",
+        "labelJa": "動物フードポンチョ",
+        "english": "animal-hood poncho",
+        "category": "セット衣装"
+      },
+      {
+        "id": "animal_hood_capelet",
+        "key": "garment:animal_hood_capelet",
+        "labelJa": "動物フードケープ",
+        "english": "animal-hood capelet",
+        "category": "セット衣装"
+      },
+      {
+        "id": "animal_hood_cardigan",
+        "key": "garment:animal_hood_cardigan",
+        "labelJa": "動物フードカーディガン",
+        "english": "animal-hood cardigan",
+        "category": "セット衣装"
+      },
+      {
+        "id": "creature_sack_tunic",
+        "key": "garment:creature_sack_tunic",
+        "labelJa": "袋形の動物チュニック",
+        "english": "creature sack tunic",
+        "category": "セット衣装"
+      },
+      {
+        "id": "full_mascot_suit",
+        "key": "garment:full_mascot_suit",
+        "labelJa": "完全マスコットスーツ",
+        "english": "full-body mascot costume",
+        "category": "セット衣装"
+      },
+      {
+        "id": "object_mascot_suit",
+        "key": "garment:object_mascot_suit",
+        "labelJa": "物体型マスコットスーツ",
+        "english": "object-shaped mascot costume",
+        "category": "セット衣装"
+      },
+      {
+        "id": "elf_tunic_tights",
+        "key": "garment:elf_tunic_tights",
+        "labelJa": "エルフのチュニック＋タイツ",
+        "english": "elf tunic and tights",
+        "category": "セット衣装"
+      }
+    ],
+    [
+      {
+        "id": "puffer_snow_bib_set",
+        "key": "garment:puffer_snow_bib_set",
+        "labelJa": "ダウンジャケット＋スノービブ",
+        "english": "puffer jacket and snow bibs",
+        "category": "セット衣装"
+      },
+      {
+        "id": "biker_jacket_set",
+        "key": "garment:biker_jacket_set",
+        "labelJa": "ライダースジャケットセット",
+        "english": "biker jacket outfit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "denim_jacket_set",
+        "key": "garment:denim_jacket_set",
+        "labelJa": "デニムジャケットセット",
+        "english": "denim jacket outfit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "bomber_jacket_set",
+        "key": "garment:bomber_jacket_set",
+        "labelJa": "ボンバージャケットセット",
+        "english": "bomber jacket outfit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "track_suit",
+        "key": "garment:track_suit",
+        "labelJa": "トラックスーツ",
+        "english": "track suit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "martial_arts_gi",
+        "key": "garment:martial_arts_gi",
+        "labelJa": "武道着",
+        "english": "martial arts gi",
+        "category": "セット衣装"
+      },
+      {
+        "id": "cycling_kit",
+        "key": "garment:cycling_kit",
+        "labelJa": "サイクルジャージ＋ビブショーツ",
+        "english": "cycling jersey and bib shorts",
+        "category": "セット衣装"
+      },
+      {
+        "id": "kebaya_sarong",
+        "key": "garment:kebaya_sarong",
+        "labelJa": "クバヤ＋サロン",
+        "english": "kebaya and sarong",
+        "category": "セット衣装"
+      },
+      {
+        "id": "guayabera_set",
+        "key": "garment:guayabera_set",
+        "labelJa": "グアヤベラシャツの装い",
+        "english": "guayabera shirt outfit",
+        "category": "セット衣装"
+      }
+    ],
+    [
+      {
+        "id": "cheerleader_uniform",
+        "key": "garment:cheerleader_uniform",
+        "labelJa": "チアリーダー衣装",
+        "english": "cheerleader uniform",
+        "category": "セット衣装"
+      },
+      {
+        "id": "tabard_tunic",
+        "key": "garment:tabard_tunic",
+        "labelJa": "タバード＋チュニック",
+        "english": "tabard over tunic",
+        "category": "セット衣装"
+      },
+      {
+        "id": "dirndl",
+        "key": "garment:dirndl",
+        "labelJa": "ディアンドル",
+        "english": "dirndl",
+        "category": "セット衣装"
+      },
+      {
+        "id": "santa_suit",
+        "key": "garment:santa_suit",
+        "labelJa": "サンタ衣装",
+        "english": "santa suit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "pastry_chef_uniform",
+        "key": "garment:pastry_chef_uniform",
+        "labelJa": "パティシエ制服",
+        "english": "pastry chef uniform",
+        "category": "セット衣装"
+      },
+      {
+        "id": "scrub_suit",
+        "key": "garment:scrub_suit",
+        "labelJa": "スクラブ",
+        "english": "scrub suit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "firefighter_turnout",
+        "key": "garment:firefighter_turnout",
+        "labelJa": "消防ターンアウトギア",
+        "english": "firefighter turnout suit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "sealed_hazmat_suit",
+        "key": "garment:sealed_hazmat_suit",
+        "labelJa": "密閉型防護服",
+        "english": "sealed hazmat suit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "ski_race_suit",
+        "key": "garment:ski_race_suit",
+        "labelJa": "スキーレーシングスーツ",
+        "english": "ski racing suit",
+        "category": "セット衣装"
+      }
+    ],
+    [
+      {
+        "id": "fencing_uniform",
+        "key": "garment:fencing_uniform",
+        "labelJa": "フェンシングウェア",
+        "english": "fencing uniform",
+        "category": "セット衣装"
+      },
+      {
+        "id": "high_visibility_workwear",
+        "key": "garment:high_visibility_workwear",
+        "labelJa": "高視認性作業服",
+        "english": "high-visibility work outfit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "beekeeping_suit",
+        "key": "garment:beekeeping_suit",
+        "labelJa": "養蜂作業着",
+        "english": "beekeeping suit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "blacksmith_workwear",
+        "key": "garment:blacksmith_workwear",
+        "labelJa": "鍛冶の作業着",
+        "english": "blacksmith work outfit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "hooded_bathrobe",
+        "key": "garment:hooded_bathrobe",
+        "labelJa": "フード付きバスローブ",
+        "english": "hooded bathrobe",
+        "category": "セット衣装"
+      },
+      {
+        "id": "towel_change_poncho",
+        "key": "garment:towel_change_poncho",
+        "labelJa": "タオル地の着替えポンチョ",
+        "english": "hooded towel poncho",
+        "category": "セット衣装"
+      },
+      {
+        "id": "miko_outfit",
+        "key": "garment:miko_outfit",
+        "labelJa": "巫女装束",
+        "english": "shrine maiden outfit",
+        "category": "セット衣装"
+      },
+      {
+        "id": "mermaid_tail",
+        "key": "garment:mermaid_tail",
+        "labelJa": "人魚の尾",
+        "english": "standalone mermaid tail garment, waist-high scaled fabric tube from waist to fin ONLY, no torso or bodice",
+        "category": "セット衣装"
+      },
+      {
+        "id": "ball_gown",
+        "key": "garment:ball_gown",
+        "labelJa": "ボールガウン",
+        "english": "elegant modern formal ball gown with strapless fitted plain ivory bodice and voluminous deep burgundy satin floor-length circular skirt, no panniers or brocade",
+        "category": "基本衣装"
+      }
+    ]
+  ],
+  "review": {
+    "sheets": {
+      "1": {
+        "reviewed": true,
+        "rows": [
+          0,
+          416,
+          834,
+          1254
+        ],
+        "columns": [
+          0,
+          419,
+          834,
+          1254
+        ]
+      },
+      "2": {
+        "reviewed": true,
+        "rows": [
+          0,
+          416,
+          833,
+          1254
+        ],
+        "columns": [
+          0,
+          416,
+          834,
+          1254
+        ]
+      },
+      "3": {
+        "reviewed": true,
+        "rows": [
+          0,
+          416,
+          834,
+          1254
+        ],
+        "columns": [
+          0,
+          419,
+          834,
+          1254
+        ]
+      },
+      "4": {
+        "reviewed": true,
+        "rows": [
+          0,
+          416,
+          834,
+          1254
+        ],
+        "columns": [
+          0,
+          419,
+          834,
+          1254
+        ]
+      },
+      "5": {
+        "reviewed": true,
+        "rows": [
+          0,
+          418,
+          832,
+          1254
+        ],
+        "columns": [
+          0,
+          420,
+          832,
+          1254
+        ]
+      },
+      "10": {
+        "reviewed": true,
+        "rows": [
+          0,
+          415,
+          835,
+          1254
+        ],
+        "columns": [
+          0,
+          420,
+          837,
+          1254
+        ]
+      },
+      "7": {
+        "reviewed": true,
+        "rows": [
+          0,
+          418,
+          811,
+          1254
+        ],
+        "columns": [
+          0,
+          420,
+          837,
+          1254
+        ]
+      },
+      "8": {
+        "reviewed": true,
+        "rows": [
+          0,
+          415,
+          835,
+          1254
+        ],
+        "columns": [
+          0,
+          421,
+          837,
+          1254
+        ]
+      },
+      "11": {
+        "reviewed": true,
+        "rows": [
+          0,
+          418,
+          832,
+          1254
+        ],
+        "columns": [
+          0,
+          420,
+          837,
+          1254
+        ]
+      },
+      "6": {
+        "reviewed": true,
+        "rows": [
+          0,
+          415,
+          832,
+          1254
+        ],
+        "columns": [
+          0,
+          420,
+          837,
+          1254
+        ]
+      },
+      "9": {
+        "reviewed": true,
+        "rows": [
+          0,
+          416,
+          832,
+          1254
+        ],
+        "columns": [
+          0,
+          415,
+          837,
+          1254
+        ]
+      },
+      "14": {
+        "reviewed": true,
+        "rows": [
+          0,
+          418,
+          836,
+          1254
+        ],
+        "columns": [
+          0,
+          420,
+          837,
+          1254
+        ]
+      },
+      "13": {
+        "reviewed": true,
+        "rows": [
+          0,
+          418,
+          834,
+          1254
+        ],
+        "columns": [
+          0,
+          415,
+          834,
+          1254
+        ]
+      },
+      "15": {
+        "reviewed": true,
+        "rows": [
+          0,
+          418,
+          832,
+          1254
+        ],
+        "columns": [
+          0,
+          420,
+          838,
+          1254
+        ]
+      },
+      "16": {
+        "reviewed": true,
+        "rows": [
+          0,
+          418,
+          832,
+          1254
+        ],
+        "columns": [
+          0,
+          416,
+          832,
+          1254
+        ]
+      },
+      "12": {
+        "reviewed": true,
+        "rows": [
+          0,
+          415,
+          834,
+          1254
+        ],
+        "columns": [
+          0,
+          420,
+          833,
+          1254
+        ]
+      }
+    }
+  }
+}

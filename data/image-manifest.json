@@ -683,6 +683,422 @@
         ]
       },
       "sha256": "ad48657fea3d3c95a59da056509002f5e9ab3407963c1e200568080ed170a779"
+    },
+    {
+      "id": "garment-exp-01",
+      "labelJa": "衣装拡充見本 1",
+      "sourceSheet": "garment-sheets/garment-01.png",
+      "rows": 3,
+      "columns": 3,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridBoundaries": {
+        "rows": [
+          0,
+          416,
+          834,
+          1254
+        ],
+        "columns": [
+          0,
+          419,
+          834,
+          1254
+        ]
+      },
+      "sha256": "724d4aab57a6500838f43b603badeeded66f749a0df3172550ab466af73ef1ea"
+    },
+    {
+      "id": "garment-exp-02",
+      "labelJa": "衣装拡充見本 2",
+      "sourceSheet": "garment-sheets/garment-02.png",
+      "rows": 3,
+      "columns": 3,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridBoundaries": {
+        "rows": [
+          0,
+          416,
+          833,
+          1254
+        ],
+        "columns": [
+          0,
+          416,
+          834,
+          1254
+        ]
+      },
+      "sha256": "e7dac0efdd138addcb64f7f1a6a91caad9cc526cfa9198ef521245c61daf8ad2"
+    },
+    {
+      "id": "garment-exp-03",
+      "labelJa": "衣装拡充見本 3",
+      "sourceSheet": "garment-sheets/garment-03.png",
+      "rows": 3,
+      "columns": 3,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridBoundaries": {
+        "rows": [
+          0,
+          416,
+          834,
+          1254
+        ],
+        "columns": [
+          0,
+          419,
+          834,
+          1254
+        ]
+      },
+      "sha256": "dbadd7e4644825cabe261f08927b1e1d16d5edd559064ff232ba7f5a1673cf12"
+    },
+    {
+      "id": "garment-exp-04",
+      "labelJa": "衣装拡充見本 4",
+      "sourceSheet": "garment-sheets/garment-04.png",
+      "rows": 3,
+      "columns": 3,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridBoundaries": {
+        "rows": [
+          0,
+          416,
+          834,
+          1254
+        ],
+        "columns": [
+          0,
+          419,
+          834,
+          1254
+        ]
+      },
+      "sha256": "5be79252d9057eaf7d5bb089e87b7904fc3d0943a304252726f6934a2cd3b24c"
+    },
+    {
+      "id": "garment-exp-05",
+      "labelJa": "衣装拡充見本 5",
+      "sourceSheet": "garment-sheets/garment-05.png",
+      "rows": 3,
+      "columns": 3,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridBoundaries": {
+        "rows": [
+          0,
+          418,
+          832,
+          1254
+        ],
+        "columns": [
+          0,
+          420,
+          832,
+          1254
+        ]
+      },
+      "sha256": "0347182fb96d059aab3efea81233baba483c15824944dac67215b7cab0ef3aad"
+    },
+    {
+      "id": "garment-exp-06",
+      "labelJa": "衣装拡充見本 6",
+      "sourceSheet": "garment-sheets/garment-06.png",
+      "rows": 3,
+      "columns": 3,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridBoundaries": {
+        "rows": [
+          0,
+          415,
+          832,
+          1254
+        ],
+        "columns": [
+          0,
+          420,
+          837,
+          1254
+        ]
+      },
+      "sha256": "cc9cfaba8ff107ea86add0d1cb014acd4f6b66be260862622b9dbd29c9d33b4d"
+    },
+    {
+      "id": "garment-exp-07",
+      "labelJa": "衣装拡充見本 7",
+      "sourceSheet": "garment-sheets/garment-07.png",
+      "rows": 3,
+      "columns": 3,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridBoundaries": {
+        "rows": [
+          0,
+          418,
+          811,
+          1254
+        ],
+        "columns": [
+          0,
+          420,
+          837,
+          1254
+        ]
+      },
+      "sha256": "dbe298ef7f2088f3db6daba15cf10cf55d4ed165c9f3070d2b8558a2b4f971f5"
+    },
+    {
+      "id": "garment-exp-08",
+      "labelJa": "衣装拡充見本 8",
+      "sourceSheet": "garment-sheets/garment-08.png",
+      "rows": 3,
+      "columns": 3,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridBoundaries": {
+        "rows": [
+          0,
+          415,
+          835,
+          1254
+        ],
+        "columns": [
+          0,
+          421,
+          837,
+          1254
+        ]
+      },
+      "sha256": "9d01f1ff71813f0d4e890628d7074e97565ce25adc587752d1ff72032b6c4470"
+    },
+    {
+      "id": "garment-exp-09",
+      "labelJa": "衣装拡充見本 9",
+      "sourceSheet": "garment-sheets/garment-09.png",
+      "rows": 3,
+      "columns": 3,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridBoundaries": {
+        "rows": [
+          0,
+          416,
+          832,
+          1254
+        ],
+        "columns": [
+          0,
+          415,
+          837,
+          1254
+        ]
+      },
+      "sha256": "d6f23b2dd2c80581591d82f11839a4487fa9efe18206cb41ba6171210a3951ed"
+    },
+    {
+      "id": "garment-exp-10",
+      "labelJa": "衣装拡充見本 10",
+      "sourceSheet": "garment-sheets/garment-10.png",
+      "rows": 3,
+      "columns": 3,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridBoundaries": {
+        "rows": [
+          0,
+          415,
+          835,
+          1254
+        ],
+        "columns": [
+          0,
+          420,
+          837,
+          1254
+        ]
+      },
+      "sha256": "adc3e0b333e5156d71a19a790d991748aa16d0ea57891a89188b5c172b6e59a3"
+    },
+    {
+      "id": "garment-exp-11",
+      "labelJa": "衣装拡充見本 11",
+      "sourceSheet": "garment-sheets/garment-11.png",
+      "rows": 3,
+      "columns": 3,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridBoundaries": {
+        "rows": [
+          0,
+          418,
+          832,
+          1254
+        ],
+        "columns": [
+          0,
+          420,
+          837,
+          1254
+        ]
+      },
+      "sha256": "ec51e8a0725c68400fc668f9cc37f15e2ba14d31419b3108326525fc19b822ab"
+    },
+    {
+      "id": "garment-exp-12",
+      "labelJa": "衣装拡充見本 12",
+      "sourceSheet": "garment-sheets/garment-12.png",
+      "rows": 3,
+      "columns": 3,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridBoundaries": {
+        "rows": [
+          0,
+          415,
+          834,
+          1254
+        ],
+        "columns": [
+          0,
+          420,
+          833,
+          1254
+        ]
+      },
+      "sha256": "b18cea44be4323f69a49628de305bc8a2a70f97d069b7e2b2fc43906cd211db6"
+    },
+    {
+      "id": "garment-exp-13",
+      "labelJa": "衣装拡充見本 13",
+      "sourceSheet": "garment-sheets/garment-13.png",
+      "rows": 3,
+      "columns": 3,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridBoundaries": {
+        "rows": [
+          0,
+          418,
+          834,
+          1254
+        ],
+        "columns": [
+          0,
+          415,
+          834,
+          1254
+        ]
+      },
+      "sha256": "40e74007b59e61e4bd04d1df0353d9cae3617429a4957c0fa4d9fc70d322d81e"
+    },
+    {
+      "id": "garment-exp-14",
+      "labelJa": "衣装拡充見本 14",
+      "sourceSheet": "garment-sheets/garment-14.png",
+      "rows": 3,
+      "columns": 3,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridBoundaries": {
+        "rows": [
+          0,
+          418,
+          836,
+          1254
+        ],
+        "columns": [
+          0,
+          420,
+          837,
+          1254
+        ]
+      },
+      "sha256": "c7c354339e7943588647512282492aee4decc9890730b2cf9fa23480a2d24fb5"
+    },
+    {
+      "id": "garment-exp-15",
+      "labelJa": "衣装拡充見本 15",
+      "sourceSheet": "garment-sheets/garment-15.png",
+      "rows": 3,
+      "columns": 3,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridBoundaries": {
+        "rows": [
+          0,
+          418,
+          832,
+          1254
+        ],
+        "columns": [
+          0,
+          420,
+          838,
+          1254
+        ]
+      },
+      "sha256": "5cb618bb9b3492810fd1c9372b83fd8b17ce85e180218582144e45db02dff763"
+    },
+    {
+      "id": "garment-exp-16",
+      "labelJa": "衣装拡充見本 16",
+      "sourceSheet": "garment-sheets/garment-16.png",
+      "rows": 3,
+      "columns": 3,
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "gridBoundaries": {
+        "rows": [
+          0,
+          418,
+          832,
+          1254
+        ],
+        "columns": [
+          0,
+          416,
+          832,
+          1254
+        ]
+      },
+      "sha256": "3e0e9381e09aee58abd08d11f5e7b38a77b4c3e9b84781ed5069209e3e4ffbca"
     }
   ],
   "assets": [
@@ -6578,6 +6994,2846 @@
       "height": 384,
       "exampleOnly": true,
       "category": "完成プリセット"
+    },
+    {
+      "type": "garment",
+      "id": "maid_dress",
+      "key": "garment:maid_dress",
+      "labelJa": "メイドドレス",
+      "image": "assets/garment--maid_dress.webp",
+      "sheetId": "garment-exp-01",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 5,
+        "width": 409,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "classic_maid_dress",
+      "key": "garment:classic_maid_dress",
+      "labelJa": "クラシックメイド",
+      "image": "assets/garment--classic_maid_dress.webp",
+      "sheetId": "garment-exp-01",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 424,
+        "y": 5,
+        "width": 405,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "victorian_maid_dress",
+      "key": "garment:victorian_maid_dress",
+      "labelJa": "ヴィクトリアンメイド",
+      "image": "assets/garment--victorian_maid_dress.webp",
+      "sheetId": "garment-exp-01",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 839,
+        "y": 5,
+        "width": 410,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cafe_maid_outfit",
+      "key": "garment:cafe_maid_outfit",
+      "labelJa": "カフェメイド",
+      "image": "assets/garment--cafe_maid_outfit.webp",
+      "sheetId": "garment-exp-01",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 421,
+        "width": 409,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "gothic_maid_dress",
+      "key": "garment:gothic_maid_dress",
+      "labelJa": "ゴシックメイド",
+      "image": "assets/garment--gothic_maid_dress.webp",
+      "sheetId": "garment-exp-01",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 424,
+        "y": 421,
+        "width": 405,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "shell_top_mermaid_set",
+      "key": "garment:shell_top_mermaid_set",
+      "labelJa": "貝殻トップの人魚装",
+      "image": "assets/garment--shell_top_mermaid_set.webp",
+      "sheetId": "garment-exp-01",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 839,
+        "width": 409,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "sea_silk_mermaid_outfit",
+      "key": "garment:sea_silk_mermaid_outfit",
+      "labelJa": "海絹の人魚衣装",
+      "image": "assets/garment--sea_silk_mermaid_outfit.webp",
+      "sheetId": "garment-exp-01",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 424,
+        "y": 839,
+        "width": 405,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_dress",
+      "key": "garment:cb_dress",
+      "labelJa": "ワンピース",
+      "image": "assets/garment--cb_dress.webp",
+      "sheetId": "garment-exp-01",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 839,
+        "y": 839,
+        "width": 410,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "shirt_dress",
+      "key": "garment:shirt_dress",
+      "labelJa": "シャツワンピース",
+      "image": "assets/garment--shirt_dress.webp",
+      "sheetId": "garment-exp-02",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 5,
+        "width": 406,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "knit_dress",
+      "key": "garment:knit_dress",
+      "labelJa": "ニットワンピース",
+      "image": "assets/garment--knit_dress.webp",
+      "sheetId": "garment-exp-02",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 421,
+        "y": 5,
+        "width": 408,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "tshirt_dress",
+      "key": "garment:tshirt_dress",
+      "labelJa": "Tシャツワンピース",
+      "image": "assets/garment--tshirt_dress.webp",
+      "sheetId": "garment-exp-02",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 839,
+        "y": 5,
+        "width": 410,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "wrap_dress",
+      "key": "garment:wrap_dress",
+      "labelJa": "ラップドレス",
+      "image": "assets/garment--wrap_dress.webp",
+      "sheetId": "garment-exp-02",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 421,
+        "width": 406,
+        "height": 407
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "slip_dress_outer",
+      "key": "garment:slip_dress_outer",
+      "labelJa": "スリップドレス",
+      "image": "assets/garment--slip_dress_outer.webp",
+      "sheetId": "garment-exp-02",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 421,
+        "y": 421,
+        "width": 408,
+        "height": 407
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cocktail_dress",
+      "key": "garment:cocktail_dress",
+      "labelJa": "カクテルドレス",
+      "image": "assets/garment--cocktail_dress.webp",
+      "sheetId": "garment-exp-02",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 839,
+        "y": 421,
+        "width": 410,
+        "height": 407
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "mod_shift_dress",
+      "key": "garment:mod_shift_dress",
+      "labelJa": "シフトドレス",
+      "image": "assets/garment--mod_shift_dress.webp",
+      "sheetId": "garment-exp-02",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 838,
+        "width": 406,
+        "height": 411
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "pinafore_dress",
+      "key": "garment:pinafore_dress",
+      "labelJa": "ピナフォアドレス",
+      "image": "assets/garment--pinafore_dress.webp",
+      "sheetId": "garment-exp-02",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 421,
+        "y": 838,
+        "width": 408,
+        "height": 411
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "witch_coat_dress",
+      "key": "garment:witch_coat_dress",
+      "labelJa": "魔女のコートドレス",
+      "image": "assets/garment--witch_coat_dress.webp",
+      "sheetId": "garment-exp-03",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 5,
+        "width": 409,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "nurse_dress",
+      "key": "garment:nurse_dress",
+      "labelJa": "ナース風ワンピース",
+      "image": "assets/garment--nurse_dress.webp",
+      "sheetId": "garment-exp-03",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 424,
+        "y": 5,
+        "width": 405,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "flamenco",
+      "key": "garment:flamenco",
+      "labelJa": "フラメンコ衣装",
+      "image": "assets/garment--flamenco.webp",
+      "sheetId": "garment-exp-03",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 839,
+        "y": 5,
+        "width": 410,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "classical_tutu",
+      "key": "garment:classical_tutu",
+      "labelJa": "クラシックチュチュ",
+      "image": "assets/garment--classical_tutu.webp",
+      "sheetId": "garment-exp-03",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 421,
+        "width": 409,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "utility_romper",
+      "key": "garment:utility_romper",
+      "labelJa": "ユーティリティロンパース",
+      "image": "assets/garment--utility_romper.webp",
+      "sheetId": "garment-exp-03",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 424,
+        "y": 421,
+        "width": 405,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "work_coveralls",
+      "key": "garment:work_coveralls",
+      "labelJa": "作業つなぎ",
+      "image": "assets/garment--work_coveralls.webp",
+      "sheetId": "garment-exp-03",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 839,
+        "y": 421,
+        "width": 410,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "bib_overalls",
+      "key": "garment:bib_overalls",
+      "labelJa": "オーバーオール",
+      "image": "assets/garment--bib_overalls.webp",
+      "sheetId": "garment-exp-03",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 839,
+        "width": 409,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "flight_suit",
+      "key": "garment:flight_suit",
+      "labelJa": "フライトスーツ",
+      "image": "assets/garment--flight_suit.webp",
+      "sheetId": "garment-exp-03",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 424,
+        "y": 839,
+        "width": 405,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "costume_jumpsuit",
+      "key": "garment:costume_jumpsuit",
+      "labelJa": "仮装ジャンプスーツ",
+      "image": "assets/garment--costume_jumpsuit.webp",
+      "sheetId": "garment-exp-03",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 839,
+        "y": 839,
+        "width": 410,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "stage_unitard",
+      "key": "garment:stage_unitard",
+      "labelJa": "ステージユニタード",
+      "image": "assets/garment--stage_unitard.webp",
+      "sheetId": "garment-exp-04",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 5,
+        "width": 409,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_leotard",
+      "key": "garment:cb_leotard",
+      "labelJa": "レオタード",
+      "image": "assets/garment--cb_leotard.webp",
+      "sheetId": "garment-exp-04",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 424,
+        "y": 5,
+        "width": 405,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "classic_one_piece",
+      "key": "garment:classic_one_piece",
+      "labelJa": "ワンピース水着",
+      "image": "assets/garment--classic_one_piece.webp",
+      "sheetId": "garment-exp-04",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 839,
+        "y": 5,
+        "width": 410,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "competition_swimsuit",
+      "key": "garment:competition_swimsuit",
+      "labelJa": "競泳水着",
+      "image": "assets/garment--competition_swimsuit.webp",
+      "sheetId": "garment-exp-04",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 421,
+        "width": 409,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "full_wetsuit",
+      "key": "garment:full_wetsuit",
+      "labelJa": "フルウェットスーツ",
+      "image": "assets/garment--full_wetsuit.webp",
+      "sheetId": "garment-exp-04",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 424,
+        "y": 421,
+        "width": 405,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "pressure_suit",
+      "key": "garment:pressure_suit",
+      "labelJa": "環状関節の圧力スーツ",
+      "image": "assets/garment--pressure_suit.webp",
+      "sheetId": "garment-exp-04",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 839,
+        "y": 421,
+        "width": 410,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_shirt",
+      "key": "garment:cb_shirt",
+      "labelJa": "シャツ",
+      "image": "assets/garment--cb_shirt.webp",
+      "sheetId": "garment-exp-04",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 839,
+        "width": 409,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_tshirt",
+      "key": "garment:cb_tshirt",
+      "labelJa": "Tシャツ",
+      "image": "assets/garment--cb_tshirt.webp",
+      "sheetId": "garment-exp-04",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 424,
+        "y": 839,
+        "width": 405,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_tank_top",
+      "key": "garment:cb_tank_top",
+      "labelJa": "タンクトップ",
+      "image": "assets/garment--cb_tank_top.webp",
+      "sheetId": "garment-exp-04",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 839,
+        "y": 839,
+        "width": 410,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "virgin_killer_sweater",
+      "key": "garment:virgin_killer_sweater",
+      "labelJa": "童貞を殺すセーター",
+      "image": "assets/garment--virgin_killer_sweater.webp",
+      "sheetId": "garment-exp-05",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 5,
+        "width": 410,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_sweatshirt",
+      "key": "garment:cb_sweatshirt",
+      "labelJa": "スウェット",
+      "image": "assets/garment--cb_sweatshirt.webp",
+      "sheetId": "garment-exp-05",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 5,
+        "width": 402,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "sarong",
+      "key": "garment:sarong",
+      "labelJa": "パレオ",
+      "image": "assets/garment--sarong.webp",
+      "sheetId": "garment-exp-05",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 837,
+        "y": 5,
+        "width": 412,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "culottes",
+      "key": "garment:culottes",
+      "labelJa": "キュロット",
+      "image": "assets/garment--culottes.webp",
+      "sheetId": "garment-exp-05",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 423,
+        "width": 410,
+        "height": 404
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "shorts",
+      "key": "garment:shorts",
+      "labelJa": "ショートパンツ",
+      "image": "assets/garment--shorts.webp",
+      "sheetId": "garment-exp-05",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 423,
+        "width": 402,
+        "height": 404
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_leggings",
+      "key": "garment:cb_leggings",
+      "labelJa": "レギンス",
+      "image": "assets/garment--cb_leggings.webp",
+      "sheetId": "garment-exp-05",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 837,
+        "y": 423,
+        "width": 412,
+        "height": 404
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "swim_trunks",
+      "key": "garment:swim_trunks",
+      "labelJa": "サーフトランクス",
+      "image": "assets/garment--swim_trunks.webp",
+      "sheetId": "garment-exp-05",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 837,
+        "width": 410,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_bolero",
+      "key": "garment:cb_bolero",
+      "labelJa": "ボレロ",
+      "image": "assets/garment--cb_bolero.webp",
+      "sheetId": "garment-exp-05",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 837,
+        "width": 402,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_cardigan",
+      "key": "garment:cb_cardigan",
+      "labelJa": "カーディガン",
+      "image": "assets/garment--cb_cardigan.webp",
+      "sheetId": "garment-exp-05",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 837,
+        "y": 837,
+        "width": 412,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "technical_anorak",
+      "key": "garment:technical_anorak",
+      "labelJa": "テクニカルアノラック",
+      "image": "assets/garment--technical_anorak.webp",
+      "sheetId": "garment-exp-06",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 5,
+        "width": 410,
+        "height": 405
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "fishtail_parka",
+      "key": "garment:fishtail_parka",
+      "labelJa": "モッズパーカ",
+      "image": "assets/garment--fishtail_parka.webp",
+      "sheetId": "garment-exp-06",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 5,
+        "width": 407,
+        "height": 405
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_lab_coat",
+      "key": "garment:cb_lab_coat",
+      "labelJa": "白衣",
+      "image": "assets/garment--cb_lab_coat.webp",
+      "sheetId": "garment-exp-06",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 5,
+        "width": 407,
+        "height": 405
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "venetian_carnival_cloak",
+      "key": "garment:venetian_carnival_cloak",
+      "labelJa": "ヴェネツィアの仮面祭クローク",
+      "image": "assets/garment--venetian_carnival_cloak.webp",
+      "sheetId": "garment-exp-06",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 420,
+        "width": 410,
+        "height": 407
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_surcoat",
+      "key": "garment:cb_surcoat",
+      "labelJa": "サーコート",
+      "image": "assets/garment--cb_surcoat.webp",
+      "sheetId": "garment-exp-06",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 420,
+        "width": 407,
+        "height": 407
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_apron",
+      "key": "garment:cb_apron",
+      "labelJa": "エプロン",
+      "image": "assets/garment--cb_apron.webp",
+      "sheetId": "garment-exp-06",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 420,
+        "width": 407,
+        "height": 407
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_camisole",
+      "key": "garment:cb_camisole",
+      "labelJa": "キャミソール",
+      "image": "assets/garment--cb_camisole.webp",
+      "sheetId": "garment-exp-06",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 837,
+        "width": 410,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_slip",
+      "key": "garment:cb_slip",
+      "labelJa": "スリップ（下着）",
+      "image": "assets/garment--cb_slip.webp",
+      "sheetId": "garment-exp-06",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 837,
+        "width": 407,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "chemise",
+      "key": "garment:chemise",
+      "labelJa": "シュミーズ",
+      "image": "assets/garment--chemise.webp",
+      "sheetId": "garment-exp-06",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 837,
+        "width": 407,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "sleeveless_inner_shirt",
+      "key": "garment:sleeveless_inner_shirt",
+      "labelJa": "ノースリーブのインナーシャツ",
+      "image": "assets/garment--sleeveless_inner_shirt.webp",
+      "sheetId": "garment-exp-07",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 5,
+        "width": 410,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "lace_bodysuit",
+      "key": "garment:lace_bodysuit",
+      "labelJa": "レースボディスーツ",
+      "image": "assets/garment--lace_bodysuit.webp",
+      "sheetId": "garment-exp-07",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 5,
+        "width": 407,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "babydoll",
+      "key": "garment:babydoll",
+      "labelJa": "ベビードール",
+      "image": "assets/garment--babydoll.webp",
+      "sheetId": "garment-exp-07",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 5,
+        "width": 407,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cooling_undersuit",
+      "key": "garment:cooling_undersuit",
+      "labelJa": "冷却チューブの宇宙アンダースーツ",
+      "image": "assets/garment--cooling_undersuit.webp",
+      "sheetId": "garment-exp-07",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 423,
+        "width": 410,
+        "height": 383
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_petticoat",
+      "key": "garment:cb_petticoat",
+      "labelJa": "ペチコート",
+      "image": "assets/garment--cb_petticoat.webp",
+      "sheetId": "garment-exp-07",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 423,
+        "width": 407,
+        "height": 383
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_hoop_skirt",
+      "key": "garment:cb_hoop_skirt",
+      "labelJa": "パニエ・フープスカート",
+      "image": "assets/garment--cb_hoop_skirt.webp",
+      "sheetId": "garment-exp-07",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 423,
+        "width": 407,
+        "height": 383
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_bloomers",
+      "key": "garment:cb_bloomers",
+      "labelJa": "ドロワーズ",
+      "image": "assets/garment--cb_bloomers.webp",
+      "sheetId": "garment-exp-07",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 816,
+        "width": 410,
+        "height": 433
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cb_nagajuban",
+      "key": "garment:cb_nagajuban",
+      "labelJa": "長襦袢",
+      "image": "assets/garment--cb_nagajuban.webp",
+      "sheetId": "garment-exp-07",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 816,
+        "width": 407,
+        "height": 433
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
+    },
+    {
+      "type": "garment",
+      "id": "shirt_and_trousers",
+      "key": "garment:shirt_and_trousers",
+      "labelJa": "シャツ＋トラウザーズ",
+      "image": "assets/garment--shirt_and_trousers.webp",
+      "sheetId": "garment-exp-07",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 816,
+        "width": 407,
+        "height": 433
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "knit_and_skirt",
+      "key": "garment:knit_and_skirt",
+      "labelJa": "ニット＋スカート",
+      "image": "assets/garment--knit_and_skirt.webp",
+      "sheetId": "garment-exp-08",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 5,
+        "width": 411,
+        "height": 405
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "hoodie_and_cargo",
+      "key": "garment:hoodie_and_cargo",
+      "labelJa": "フーディ＋カーゴパンツ",
+      "image": "assets/garment--hoodie_and_cargo.webp",
+      "sheetId": "garment-exp-08",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 426,
+        "y": 5,
+        "width": 406,
+        "height": 405
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "school_uniform",
+      "key": "garment:school_uniform",
+      "labelJa": "学生服",
+      "image": "assets/garment--school_uniform.webp",
+      "sheetId": "garment-exp-08",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 5,
+        "width": 407,
+        "height": 405
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "bikini",
+      "key": "garment:bikini",
+      "labelJa": "ビキニ",
+      "image": "assets/garment--bikini.webp",
+      "sheetId": "garment-exp-08",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 420,
+        "width": 411,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "bra_and_briefs",
+      "key": "garment:bra_and_briefs",
+      "labelJa": "ブラ＋ショーツ",
+      "image": "assets/garment--bra_and_briefs.webp",
+      "sheetId": "garment-exp-08",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 426,
+        "y": 420,
+        "width": 406,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "gakuran_uniform",
+      "key": "garment:gakuran_uniform",
+      "labelJa": "学ラン",
+      "image": "assets/garment--gakuran_uniform.webp",
+      "sheetId": "garment-exp-08",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 420,
+        "width": 407,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "sailor_school_uniform",
+      "key": "garment:sailor_school_uniform",
+      "labelJa": "セーラー服",
+      "image": "assets/garment--sailor_school_uniform.webp",
+      "sheetId": "garment-exp-08",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 840,
+        "width": 411,
+        "height": 409
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "school_blazer_uniform",
+      "key": "garment:school_blazer_uniform",
+      "labelJa": "ブレザー制服",
+      "image": "assets/garment--school_blazer_uniform.webp",
+      "sheetId": "garment-exp-08",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 426,
+        "y": 840,
+        "width": 406,
+        "height": 409
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "simple_tshirt_and_jeans",
+      "key": "garment:simple_tshirt_and_jeans",
+      "labelJa": "Tシャツ＋ジーンズ",
+      "image": "assets/garment--simple_tshirt_and_jeans.webp",
+      "sheetId": "garment-exp-08",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 840,
+        "width": 407,
+        "height": 409
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "simple_shirt_and_ankle_pants",
+      "key": "garment:simple_shirt_and_ankle_pants",
+      "labelJa": "シャツ＋アンクルパンツ",
+      "image": "assets/garment--simple_shirt_and_ankle_pants.webp",
+      "sheetId": "garment-exp-09",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 5,
+        "width": 405,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "crewneck_knit_and_chinos",
+      "key": "garment:crewneck_knit_and_chinos",
+      "labelJa": "クルーネックニット＋チノパン",
+      "image": "assets/garment--crewneck_knit_and_chinos.webp",
+      "sheetId": "garment-exp-09",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 420,
+        "y": 5,
+        "width": 412,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cardigan_and_long_skirt",
+      "key": "garment:cardigan_and_long_skirt",
+      "labelJa": "カーディガン＋ロングスカート",
+      "image": "assets/garment--cardigan_and_long_skirt.webp",
+      "sheetId": "garment-exp-09",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 5,
+        "width": 407,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "sweatshirt_and_joggers",
+      "key": "garment:sweatshirt_and_joggers",
+      "labelJa": "スウェット＋ジョガーパンツ",
+      "image": "assets/garment--sweatshirt_and_joggers.webp",
+      "sheetId": "garment-exp-09",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 421,
+        "width": 405,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "rib_knit_and_wide_pants",
+      "key": "garment:rib_knit_and_wide_pants",
+      "labelJa": "リブニット＋ワイドパンツ",
+      "image": "assets/garment--rib_knit_and_wide_pants.webp",
+      "sheetId": "garment-exp-09",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 420,
+        "y": 421,
+        "width": 412,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "oversized_shirt_and_leggings",
+      "key": "garment:oversized_shirt_and_leggings",
+      "labelJa": "オーバーサイズシャツ＋レギンス",
+      "image": "assets/garment--oversized_shirt_and_leggings.webp",
+      "sheetId": "garment-exp-09",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 421,
+        "width": 407,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "blouse_and_tapered_pants",
+      "key": "garment:blouse_and_tapered_pants",
+      "labelJa": "ブラウス＋テーパードパンツ",
+      "image": "assets/garment--blouse_and_tapered_pants.webp",
+      "sheetId": "garment-exp-09",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 837,
+        "width": 405,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "pastel_fluffy_loungewear",
+      "key": "garment:pastel_fluffy_loungewear",
+      "labelJa": "パステルふわもこルームウェア",
+      "image": "assets/garment--pastel_fluffy_loungewear.webp",
+      "sheetId": "garment-exp-09",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 420,
+        "y": 837,
+        "width": 412,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "oversized_plush_hoodie_set",
+      "key": "garment:oversized_plush_hoodie_set",
+      "labelJa": "オーバーサイズもこもこパーカーセット",
+      "image": "assets/garment--oversized_plush_hoodie_set.webp",
+      "sheetId": "garment-exp-09",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 837,
+        "width": 407,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "fuzzy_cardigan_lounge_set",
+      "key": "garment:fuzzy_cardigan_lounge_set",
+      "labelJa": "ふわふわカーディガンセット",
+      "image": "assets/garment--fuzzy_cardigan_lounge_set.webp",
+      "sheetId": "garment-exp-10",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 5,
+        "width": 410,
+        "height": 405
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "dreamy_pastel_pajamas",
+      "key": "garment:dreamy_pastel_pajamas",
+      "labelJa": "夢かわパステルパジャマ",
+      "image": "assets/garment--dreamy_pastel_pajamas.webp",
+      "sheetId": "garment-exp-10",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 5,
+        "width": 407,
+        "height": 405
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "classic_bunny_suit",
+      "key": "garment:classic_bunny_suit",
+      "labelJa": "クラシックバニー",
+      "image": "assets/garment--classic_bunny_suit.webp",
+      "sheetId": "garment-exp-10",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 5,
+        "width": 407,
+        "height": 405
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "reverse_bunny_suit",
+      "key": "garment:reverse_bunny_suit",
+      "labelJa": "逆バニー",
+      "image": "assets/garment--reverse_bunny_suit.webp",
+      "sheetId": "garment-exp-10",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 420,
+        "width": 410,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "open_front_reverse_bunny_suit",
+      "key": "garment:open_front_reverse_bunny_suit",
+      "labelJa": "前開き逆バニー",
+      "image": "assets/garment--open_front_reverse_bunny_suit.webp",
+      "sheetId": "garment-exp-10",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 420,
+        "width": 407,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "laboratory_coat_outfit",
+      "key": "garment:laboratory_coat_outfit",
+      "labelJa": "白衣",
+      "image": "assets/garment--laboratory_coat_outfit.webp",
+      "sheetId": "garment-exp-10",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 420,
+        "width": 407,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "side_cutout_knitwear",
+      "key": "garment:side_cutout_knitwear",
+      "labelJa": "サイドカットアウトニット",
+      "image": "assets/garment--side_cutout_knitwear.webp",
+      "sheetId": "garment-exp-10",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 840,
+        "width": 410,
+        "height": 409
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "open_back_cutout_knitwear",
+      "key": "garment:open_back_cutout_knitwear",
+      "labelJa": "オープンバックニット",
+      "image": "assets/garment--open_back_cutout_knitwear.webp",
+      "sheetId": "garment-exp-10",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 840,
+        "width": 407,
+        "height": 409
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "modern_kimono_outfit",
+      "key": "garment:modern_kimono_outfit",
+      "labelJa": "現代和装",
+      "image": "assets/garment--modern_kimono_outfit.webp",
+      "sheetId": "garment-exp-10",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 840,
+        "width": 407,
+        "height": 409
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "tankini",
+      "key": "garment:tankini",
+      "labelJa": "タンキニ",
+      "image": "assets/garment--tankini.webp",
+      "sheetId": "garment-exp-11",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 5,
+        "width": 410,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "monokini",
+      "key": "garment:monokini",
+      "labelJa": "モノキニ",
+      "image": "assets/garment--monokini.webp",
+      "sheetId": "garment-exp-11",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 5,
+        "width": 407,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "rash_guard_set",
+      "key": "garment:rash_guard_set",
+      "labelJa": "ラッシュガードセット",
+      "image": "assets/garment--rash_guard_set.webp",
+      "sheetId": "garment-exp-11",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 5,
+        "width": 407,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "swim_dress",
+      "key": "garment:swim_dress",
+      "labelJa": "スイムドレス",
+      "image": "assets/garment--swim_dress.webp",
+      "sheetId": "garment-exp-11",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 423,
+        "width": 410,
+        "height": 404
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "high_waisted_bikini",
+      "key": "garment:high_waisted_bikini",
+      "labelJa": "ハイウエストビキニ",
+      "image": "assets/garment--high_waisted_bikini.webp",
+      "sheetId": "garment-exp-11",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 423,
+        "width": 407,
+        "height": 404
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "swim_briefs",
+      "key": "garment:swim_briefs",
+      "labelJa": "スイムブリーフ",
+      "image": "assets/garment--swim_briefs.webp",
+      "sheetId": "garment-exp-11",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 423,
+        "width": 407,
+        "height": 404
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "camisole_set",
+      "key": "garment:camisole_set",
+      "labelJa": "キャミソールセット",
+      "image": "assets/garment--camisole_set.webp",
+      "sheetId": "garment-exp-11",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 837,
+        "width": 410,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "garter_lingerie_set",
+      "key": "garment:garter_lingerie_set",
+      "labelJa": "ガーター付きセット",
+      "image": "assets/garment--garter_lingerie_set.webp",
+      "sheetId": "garment-exp-11",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 837,
+        "width": 407,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "sari",
+      "key": "garment:sari",
+      "labelJa": "サリー",
+      "image": "assets/garment--sari.webp",
+      "sheetId": "garment-exp-11",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 837,
+        "width": 407,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "lehenga",
+      "key": "garment:lehenga",
+      "labelJa": "レヘンガ",
+      "image": "assets/garment--lehenga.webp",
+      "sheetId": "garment-exp-12",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 5,
+        "width": 410,
+        "height": 405
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "belly_dance",
+      "key": "garment:belly_dance",
+      "labelJa": "ベリーダンス衣装",
+      "image": "assets/garment--belly_dance.webp",
+      "sheetId": "garment-exp-12",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 6,
+        "width": 403,
+        "height": 407
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "carnival",
+      "key": "garment:carnival",
+      "labelJa": "カーニバル衣装",
+      "image": "assets/garment--carnival.webp",
+      "sheetId": "garment-exp-12",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 838,
+        "y": 5,
+        "width": 411,
+        "height": 405
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "oversized_knit_long_skirt",
+      "key": "garment:oversized_knit_long_skirt",
+      "labelJa": "ゆったりニットとロングスカート",
+      "image": "assets/garment--oversized_knit_long_skirt.webp",
+      "sheetId": "garment-exp-12",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 420,
+        "width": 410,
+        "height": 409
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "apron_shirt_outfit",
+      "key": "garment:apron_shirt_outfit",
+      "labelJa": "シャツと作業用エプロン",
+      "image": "assets/garment--apron_shirt_outfit.webp",
+      "sheetId": "garment-exp-12",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 420,
+        "width": 403,
+        "height": 409
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "stand_collar_service_uniform",
+      "key": "garment:stand_collar_service_uniform",
+      "labelJa": "詰襟の接客制服",
+      "image": "assets/garment--stand_collar_service_uniform.webp",
+      "sheetId": "garment-exp-12",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 838,
+        "y": 420,
+        "width": 411,
+        "height": 409
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "kimono_apron",
+      "key": "garment:kimono_apron",
+      "labelJa": "和装風エプロン衣装",
+      "image": "assets/garment--kimono_apron.webp",
+      "sheetId": "garment-exp-12",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 839,
+        "width": 410,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "floating_sash_dance",
+      "key": "garment:floating_sash_dance",
+      "labelJa": "羽衣風の舞装束",
+      "image": "assets/garment--floating_sash_dance.webp",
+      "sheetId": "garment-exp-12",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 839,
+        "width": 403,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "animal_onesie",
+      "key": "garment:animal_onesie",
+      "labelJa": "動物パジャマつなぎ",
+      "image": "assets/garment--animal_onesie.webp",
+      "sheetId": "garment-exp-12",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 838,
+        "y": 839,
+        "width": 411,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "plush_padded_suit",
+      "key": "garment:plush_padded_suit",
+      "labelJa": "ぬいぐるみ風スーツ（顔出し）",
+      "image": "assets/garment--plush_padded_suit.webp",
+      "sheetId": "garment-exp-13",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 5,
+        "width": 405,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "animal_hood_jacket",
+      "key": "garment:animal_hood_jacket",
+      "labelJa": "動物フードジャケット＋パンツ",
+      "image": "assets/garment--animal_hood_jacket.webp",
+      "sheetId": "garment-exp-13",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 420,
+        "y": 5,
+        "width": 409,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "animal_hood_poncho",
+      "key": "garment:animal_hood_poncho",
+      "labelJa": "動物フードポンチョ",
+      "image": "assets/garment--animal_hood_poncho.webp",
+      "sheetId": "garment-exp-13",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 839,
+        "y": 5,
+        "width": 410,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "animal_hood_capelet",
+      "key": "garment:animal_hood_capelet",
+      "labelJa": "動物フードケープ",
+      "image": "assets/garment--animal_hood_capelet.webp",
+      "sheetId": "garment-exp-13",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 423,
+        "width": 405,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "animal_hood_cardigan",
+      "key": "garment:animal_hood_cardigan",
+      "labelJa": "動物フードカーディガン",
+      "image": "assets/garment--animal_hood_cardigan.webp",
+      "sheetId": "garment-exp-13",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 420,
+        "y": 423,
+        "width": 409,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "creature_sack_tunic",
+      "key": "garment:creature_sack_tunic",
+      "labelJa": "袋形の動物チュニック",
+      "image": "assets/garment--creature_sack_tunic.webp",
+      "sheetId": "garment-exp-13",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 839,
+        "y": 423,
+        "width": 410,
+        "height": 406
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "full_mascot_suit",
+      "key": "garment:full_mascot_suit",
+      "labelJa": "完全マスコットスーツ",
+      "image": "assets/garment--full_mascot_suit.webp",
+      "sheetId": "garment-exp-13",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 839,
+        "width": 405,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "object_mascot_suit",
+      "key": "garment:object_mascot_suit",
+      "labelJa": "物体型マスコットスーツ",
+      "image": "assets/garment--object_mascot_suit.webp",
+      "sheetId": "garment-exp-13",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 420,
+        "y": 839,
+        "width": 409,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "elf_tunic_tights",
+      "key": "garment:elf_tunic_tights",
+      "labelJa": "エルフのチュニック＋タイツ",
+      "image": "assets/garment--elf_tunic_tights.webp",
+      "sheetId": "garment-exp-13",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 839,
+        "y": 839,
+        "width": 410,
+        "height": 410
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "puffer_snow_bib_set",
+      "key": "garment:puffer_snow_bib_set",
+      "labelJa": "ダウンジャケット＋スノービブ",
+      "image": "assets/garment--puffer_snow_bib_set.webp",
+      "sheetId": "garment-exp-14",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 5,
+        "width": 410,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "biker_jacket_set",
+      "key": "garment:biker_jacket_set",
+      "labelJa": "ライダースジャケットセット",
+      "image": "assets/garment--biker_jacket_set.webp",
+      "sheetId": "garment-exp-14",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 5,
+        "width": 407,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "denim_jacket_set",
+      "key": "garment:denim_jacket_set",
+      "labelJa": "デニムジャケットセット",
+      "image": "assets/garment--denim_jacket_set.webp",
+      "sheetId": "garment-exp-14",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 5,
+        "width": 407,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "bomber_jacket_set",
+      "key": "garment:bomber_jacket_set",
+      "labelJa": "ボンバージャケットセット",
+      "image": "assets/garment--bomber_jacket_set.webp",
+      "sheetId": "garment-exp-14",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 423,
+        "width": 410,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "track_suit",
+      "key": "garment:track_suit",
+      "labelJa": "トラックスーツ",
+      "image": "assets/garment--track_suit.webp",
+      "sheetId": "garment-exp-14",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 423,
+        "width": 407,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "martial_arts_gi",
+      "key": "garment:martial_arts_gi",
+      "labelJa": "武道着",
+      "image": "assets/garment--martial_arts_gi.webp",
+      "sheetId": "garment-exp-14",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 423,
+        "width": 407,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cycling_kit",
+      "key": "garment:cycling_kit",
+      "labelJa": "サイクルジャージ＋ビブショーツ",
+      "image": "assets/garment--cycling_kit.webp",
+      "sheetId": "garment-exp-14",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 841,
+        "width": 410,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "kebaya_sarong",
+      "key": "garment:kebaya_sarong",
+      "labelJa": "クバヤ＋サロン",
+      "image": "assets/garment--kebaya_sarong.webp",
+      "sheetId": "garment-exp-14",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 841,
+        "width": 407,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "guayabera_set",
+      "key": "garment:guayabera_set",
+      "labelJa": "グアヤベラシャツの装い",
+      "image": "assets/garment--guayabera_set.webp",
+      "sheetId": "garment-exp-14",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 842,
+        "y": 841,
+        "width": 407,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "cheerleader_uniform",
+      "key": "garment:cheerleader_uniform",
+      "labelJa": "チアリーダー衣装",
+      "image": "assets/garment--cheerleader_uniform.webp",
+      "sheetId": "garment-exp-15",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 5,
+        "width": 410,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "tabard_tunic",
+      "key": "garment:tabard_tunic",
+      "labelJa": "タバード＋チュニック",
+      "image": "assets/garment--tabard_tunic.webp",
+      "sheetId": "garment-exp-15",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 5,
+        "width": 408,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "dirndl",
+      "key": "garment:dirndl",
+      "labelJa": "ディアンドル",
+      "image": "assets/garment--dirndl.webp",
+      "sheetId": "garment-exp-15",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 843,
+        "y": 5,
+        "width": 406,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "santa_suit",
+      "key": "garment:santa_suit",
+      "labelJa": "サンタ衣装",
+      "image": "assets/garment--santa_suit.webp",
+      "sheetId": "garment-exp-15",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 423,
+        "width": 410,
+        "height": 404
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "pastry_chef_uniform",
+      "key": "garment:pastry_chef_uniform",
+      "labelJa": "パティシエ制服",
+      "image": "assets/garment--pastry_chef_uniform.webp",
+      "sheetId": "garment-exp-15",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 423,
+        "width": 408,
+        "height": 404
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "scrub_suit",
+      "key": "garment:scrub_suit",
+      "labelJa": "スクラブ",
+      "image": "assets/garment--scrub_suit.webp",
+      "sheetId": "garment-exp-15",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 843,
+        "y": 423,
+        "width": 406,
+        "height": 404
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "firefighter_turnout",
+      "key": "garment:firefighter_turnout",
+      "labelJa": "消防ターンアウトギア",
+      "image": "assets/garment--firefighter_turnout.webp",
+      "sheetId": "garment-exp-15",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 837,
+        "width": 410,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "sealed_hazmat_suit",
+      "key": "garment:sealed_hazmat_suit",
+      "labelJa": "密閉型防護服",
+      "image": "assets/garment--sealed_hazmat_suit.webp",
+      "sheetId": "garment-exp-15",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 425,
+        "y": 837,
+        "width": 408,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "ski_race_suit",
+      "key": "garment:ski_race_suit",
+      "labelJa": "スキーレーシングスーツ",
+      "image": "assets/garment--ski_race_suit.webp",
+      "sheetId": "garment-exp-15",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 843,
+        "y": 837,
+        "width": 406,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "fencing_uniform",
+      "key": "garment:fencing_uniform",
+      "labelJa": "フェンシングウェア",
+      "image": "assets/garment--fencing_uniform.webp",
+      "sheetId": "garment-exp-16",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 5,
+        "width": 406,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "high_visibility_workwear",
+      "key": "garment:high_visibility_workwear",
+      "labelJa": "高視認性作業服",
+      "image": "assets/garment--high_visibility_workwear.webp",
+      "sheetId": "garment-exp-16",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 421,
+        "y": 5,
+        "width": 406,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "beekeeping_suit",
+      "key": "garment:beekeeping_suit",
+      "labelJa": "養蜂作業着",
+      "image": "assets/garment--beekeeping_suit.webp",
+      "sheetId": "garment-exp-16",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 837,
+        "y": 5,
+        "width": 412,
+        "height": 408
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "blacksmith_workwear",
+      "key": "garment:blacksmith_workwear",
+      "labelJa": "鍛冶の作業着",
+      "image": "assets/garment--blacksmith_workwear.webp",
+      "sheetId": "garment-exp-16",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 423,
+        "width": 406,
+        "height": 404
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "hooded_bathrobe",
+      "key": "garment:hooded_bathrobe",
+      "labelJa": "フード付きバスローブ",
+      "image": "assets/garment--hooded_bathrobe.webp",
+      "sheetId": "garment-exp-16",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 421,
+        "y": 423,
+        "width": 406,
+        "height": 404
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "towel_change_poncho",
+      "key": "garment:towel_change_poncho",
+      "labelJa": "タオル地の着替えポンチョ",
+      "image": "assets/garment--towel_change_poncho.webp",
+      "sheetId": "garment-exp-16",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 837,
+        "y": 423,
+        "width": 412,
+        "height": 404
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "miko_outfit",
+      "key": "garment:miko_outfit",
+      "labelJa": "巫女装束",
+      "image": "assets/garment--miko_outfit.webp",
+      "sheetId": "garment-exp-16",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 5,
+        "y": 837,
+        "width": 406,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "mermaid_tail",
+      "key": "garment:mermaid_tail",
+      "labelJa": "人魚の尾",
+      "image": "assets/garment--mermaid_tail.webp",
+      "sheetId": "garment-exp-16",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 421,
+        "y": 837,
+        "width": 406,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "セット衣装"
+    },
+    {
+      "type": "garment",
+      "id": "ball_gown",
+      "key": "garment:ball_gown",
+      "labelJa": "ボールガウン",
+      "image": "assets/garment--ball_gown.webp",
+      "sheetId": "garment-exp-16",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 837,
+        "y": 837,
+        "width": 412,
+        "height": 412
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true,
+      "category": "基本衣装"
     }
   ]
 }
