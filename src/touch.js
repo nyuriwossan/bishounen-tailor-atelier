@@ -1,8 +1,8 @@
-// Ordinary choices activate on a single, stationary touch release. Native click
+// Ordinary choices, accessory categories and memo deletion activate on a single, stationary touch release. Native click
 // remains the path for keyboard, mouse and assistive technology. Do not trap scroll.
 export function installChoiceTouch(app,activate) {
  let pending=null,recent=null;
- const button=e=>e.target?.closest?.('[data-action="choose"]');
+ const button=e=>e.target?.closest?.('[data-action="choose"],[data-action="acc-picker"],[data-action="acc-category"],[data-action="board-remove"]');
  const clear=()=>{pending=null;};
  app.addEventListener('pointerdown',e=>{
   if(e.pointerType!=='touch'){clear();recent=null;return;}

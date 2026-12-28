@@ -41,7 +41,7 @@ test('UI描画・選択・固定・再抽選・保存・全工程のイベント
  nav('palette');assert.match(html,/color-swatch/);select('palette.primary','pure_white');assert.equal(valueOf(state(),'palette.primary'),'pure_white');
  click('palette-tab',{id:'garment'});assert.match(html,/素材/);verifyImages();
  nav('decor');assert.match(html,/装飾見本帳/);verifyImages();
- nav('accessory');assert.match(html,/小物の種類/);change('acc','cb_acc_shoes');assert.match(html,/靴/);verifyImages();
+ nav('accessory');assert.match(html,/小物の種類/);click('acc-picker');click('acc-category',{id:'cb_acc_shoes'});assert.match(html,/靴/);verifyImages();
  nav('styling');assert.match(html,/着こなし/);
  click('open-board');assert.match(html,/class="board open"/);click('close-board');assert.match(html,/class="board "/);
  click('locks');assert.match(dialogHtml,/固定項目一覧/);click('close-dialog');
@@ -81,4 +81,31 @@ test('実際のUIハンドラ：タップ1回でセミ固定・仕立てメモ�
  nav('styling');field('condition.full');select('condition.full','dust_stained');assert.equal(valueOf(state(),'condition.full'),'dust_stained');
  nav('accessory');click('acc-tab',{id:'special'});assert.match(html,/特殊パーツ/);select('special.wings.type','angel_wings');assert.equal(valueOf(state(),'special.wings.type'),'angel_wings');assert.match(html,/天使の翼/);
  change('field','special.wings.size');select('special.wings.size','wing_large');assert.equal(valueOf(state(),'special.wings.size'),'wing_large');nav('result');assert.match(document.getElementById('prompt-text').value,/large angel wings/);
+});
+
+test('小物カテゴリ1タップ、スクロール、互換click抑止・メモ削除・リセット確認と取り消し',()=>{
+ nav('accessory');click('mode',{id:'semi'});click('acc-tab',{id:'normal'});
+ const b=(action,opts={})=>({dataset:{action,...opts},disabled:false,getBoundingClientRect:()=>({left:0,top:0,right:100,bottom:100})});
+ const ev=(button,x=20,y=20,detail=1)=>({target:{closest:()=>button},pointerType:'touch',pointerId:3,isPrimary:true,detail,clientX:x,clientY:y,cancelable:true,preventDefault(){}});
+ const tap=button=>{handlers.pointerdown(ev(button));handlers.pointerup(ev(button));};
+ const before=state(),trigger=b('acc-picker'),shoes=b('acc-category',{id:'cb_acc_shoes'});
+ tap(trigger);assert.match(html,/id="accessory-category"[^>]*aria-expanded="true"/);
+ handlers.click(ev(trigger));assert.match(html,/id="accessory-category"[^>]*aria-expanded="true"/);
+ handlers.pointerdown(ev(shoes));handlers.pointermove(ev(shoes,20,65));handlers.pointercancel(ev(shoes));handlers.pointerup(ev(shoes,20,65));
+ assert.match(html,/id="accessory-category"[^>]*aria-expanded="true"/);
+ tap(shoes);assert.match(html,/id="accessory-category"[^>]*aria-expanded="false"/);
+ assert.match(html,/id="accessory-category-value">靴/);assert.deepEqual(state(),before);
+ handlers.click(ev(trigger));assert.match(html,/id="accessory-category"[^>]*aria-expanded="false"/);
+ const key='accessory.cb_acc_shoes.type',id=choices(state(),key)[0].id;
+ tap(b('choose',{key,id}));assert.equal(valueOf(state(),key),id);assert.ok(locked(state(),key));
+ const anchor='palette.primary',color=choices(state(),anchor)[0].id;
+ nav('palette');select(anchor,color);click('open-board');assert.match(html,/class="board open"/);
+ const saved=state();assert.match(html,/data-action="board-remove" data-key="accessory.cb_acc_shoes.type"/);
+ tap(b('board-remove',{key}));const deleted=state();assert.equal(valueOf(deleted,key),null);assert.ok(!locked(deleted,key));
+ assert.equal(valueOf(deleted,anchor),color);assert.ok(locked(deleted,anchor));assert.match(html,/class="board open"/);
+ handlers.click(ev(b('goto-key',{key:anchor})));assert.deepEqual(state(),deleted);assert.match(html,/class="board open"/);
+ click('close-board');click('undo');assert.deepEqual(state(),saved);
+ click('reset');assert.match(dialogHtml,/現在の衣装・配色・固定をすべて外して/);click('close-dialog');assert.deepEqual(state(),saved);
+ click('reset');click('confirm-reset');assert.deepEqual(state().values,{});assert.deepEqual(state().locks,[]);assert.doesNotMatch(html,/data-action="board-remove"/);
+ click('undo');assert.deepEqual(state(),saved);
 });

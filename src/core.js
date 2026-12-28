@@ -170,14 +170,15 @@ function conflicts(s){
  const bad=['upper','lower','middle',...(full.ensemble?['outer','inner']:[])].filter(slot=>garmentOf(s,slot));
  return bad.map(slot=>['garment.full','garment.'+slot]);
 }
-function prune(s){
+function prune(s,{removeInvalidLocks=false}={}){
  const removed=[];
  let changed=true;
  while(changed){
   changed=false;
   for(const [k,v] of Object.entries(s.values)){
    if(v!==null&&!choices(s,k).some(o=>o.id===v)){
-    if(locked(s,k))return {ok:false,message:'固定中の「'+fieldLabel(k)+'」が新しい設定に適合しません。固定を解除してから変更してください。'};
+    if(locked(s,k)&&!removeInvalidLocks)return {ok:false,message:'固定中の「'+fieldLabel(k)+'」が新しい設定に適合しません。固定を解除してから変更してください。'};
+    if(removeInvalidLocks)s.locks=s.locks.filter(l=>l!==k);
     delete s.values[k];removed.push(k);changed=true;
    }
   }
@@ -206,6 +207,22 @@ export function selectField(original,key,id,{manual=true,autoLock=true}={}){
  const result=prune(s);
  if(!result.ok)return reject(original,result.message);
  return success(s,result.removed.length?'適合しない未固定の設定を'+result.removed.length+'件解除しました。':'');
+}
+// Explicit deletion is different from choosing “none”: never auto-lock a
+// cleared field, and remove dependent settings that cannot exist without it.
+export function removeField(original,key){
+ if(!validFieldKey(key)||valueOf(original,key)===null)return reject(original,'削除する選択項目がありません。');
+ const s=copy(original),[t,x,y,z]=key.split('.');
+ const child=k=>t==='garment'?dependsOnSlot(k,x):
+  t==='decor'&&!z?k.startsWith(key+'.'):
+  (t==='accessory'||t==='special')&&y==='type'?k.startsWith(t+'.'+x+'.')&&k!==key:false;
+ const removing=k=>k===key||child(k);
+ const before=Object.keys(s.values).length;
+ for(const k of Object.keys(s.values))if(removing(k))delete s.values[k];
+ s.locks=s.locks.filter(k=>!removing(k));
+ prune(s,{removeInvalidLocks:true});
+ const count=before-Object.keys(s.values).length-1;
+ return success(s,'削除しました。'+(count>0?'関連する設定も'+count+'件解除しました。':''));
 }
 export function toggleLock(original,key){
  const s=copy(original);if(!validFieldKey(key))return s;if(locked(s,key))s.locks=s.locks.filter(k=>k!==key);else s.locks.push(key);return s;

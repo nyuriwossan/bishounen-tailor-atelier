@@ -1,5 +1,5 @@
-import {catalog,imageManifest,styleDirections,worldviews,styles,styling,STORAGE_KEY,SLOT_ORDER,SLOT_LABEL,ROLE_LABEL,ROLES,MODES,emptyState,initialState,loadState,valueOf,locked,selectedSlots,garmentOf,directionOf,choices,fieldLabel,labelFor,imageFor,selectField,toggleLock,setMode,unlockAll,rerollField,rerollAll,outputPrompts,detailFields,accessoryFields,getGarment,getAccessoryType,contextFields,contextLabels,detailExtras,materialExtras,conditionOptions,specialGroups,specialFields} from './core.js?v=1.1.0-rc.1';
-import {installChoiceTouch} from './touch.js?v=1.1.0-rc.1';
+import {catalog,imageManifest,styleDirections,worldviews,styles,styling,STORAGE_KEY,SLOT_ORDER,SLOT_LABEL,ROLE_LABEL,ROLES,MODES,emptyState,initialState,loadState,valueOf,locked,selectedSlots,garmentOf,directionOf,choices,fieldLabel,labelFor,imageFor,selectField,removeField,toggleLock,setMode,unlockAll,rerollField,rerollAll,outputPrompts,detailFields,accessoryFields,getGarment,getAccessoryType,contextFields,contextLabels,detailExtras,materialExtras,conditionOptions,specialGroups,specialFields} from './core.js?v=1.1.0-rc.2';
+import {installChoiceTouch} from './touch.js?v=1.1.0-rc.2';
 
 const app=document.getElementById('app');
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -41,7 +41,7 @@ const NAV=[
 let state,storageOk=true,history=[];
 try{state=loadState(localStorage.getItem(STORAGE_KEY));}catch{storageOk=false;}
 if(!state)state=initialState();
-const view={section:'garment',field:'garment.outer',slot:'outer',acc:'cb_acc_tie',special:'wings',accTab:'normal',decorNum:'1',paletteTab:'set',search:'',filter:'all',limit:24,output:'detailed',includeContext:true,includeHex:false,boardOpen:false};
+const view={section:'garment',field:'garment.outer',slot:'outer',acc:'cb_acc_tie',accPickerOpen:false,special:'wings',accTab:'normal',decorNum:'1',paletteTab:'set',search:'',filter:'all',limit:24,output:'detailed',includeContext:true,includeHex:false,boardOpen:false};
 let toastTimer=0;
 let touchChoice=false;
 const currentModeHelp=()=>({auto:'仕立て直すと、固定していない項目をおまかせで提案します。',semi:'選んだ項目は自動で固定。残りは仕立て屋におまかせ。',full:'自由に選び、必要な項目だけ鍵で固定できます。'}[state.mode]);
@@ -58,7 +58,7 @@ function commit(next,message=''){
 function apply(result,message=''){if(!result.ok){notice(result.message,true);return;}commit(result.state,result.message||message);}
 function undo(){if(!history.length)return;state=history.pop();save();render();notice('ひとつ前の設定に戻しました。');}
 function resetSearch(){view.search='';view.filter='all';view.limit=24;}
-function setField(key){view.field=key;resetSearch();render();}
+function setField(key){view.accPickerOpen=false;view.field=key;resetSearch();render();}
 function chosenSlot(){const arr=selectedSlots(state);if(!arr.includes(view.slot))view.slot=arr[0]||'outer';return view.slot;}
 function preferredDetail(slot){const list=detailFields(state,slot);return list.find(x=>x.key.includes('.collar.shape'))?.key||list.find(x=>x.key.includes('.sleeves.shape'))?.key||list[0]?.key||null;}
 function normalizeView(){
@@ -80,7 +80,7 @@ function normalizeView(){
  }
 }
 function navTo(section,key=null){
- view.section=section;view.boardOpen=false;
+ view.section=section;view.boardOpen=false;view.accPickerOpen=false;
  if(key)view.field=key;
  else switch(section){
  case 'world':view.field='direction';break;
@@ -121,7 +121,7 @@ function labelWithRole(key){
  return name;
 }
 function renderHeader(){
- return '<header class="topbar"><div class="brand"><div class="brand-mark">'+icon('spool')+'</div><div><h1>美青年衣装仕立て工房</h1><div class="subbrand">Bishounen Tailor Atelier</div></div></div><div class="modes" role="group" aria-label="オーダー方式">'+Object.entries(MODES).map(([id,label])=>'<button type="button" class="mode '+(state.mode===id?'active':'')+'" aria-pressed="'+(state.mode===id)+'" data-action="mode" data-id="'+id+'">'+esc(label)+'</button>').join('')+'</div><button class="icon-button help-button" data-action="help" aria-label="操作ガイド" title="操作ガイド">'+icon('question')+'</button></header>';
+ return '<header class="topbar"><div class="brand"><div class="brand-mark">'+icon('spool')+'</div><div><h1>美青年衣装仕立て工房</h1><div class="subbrand">Bishounen Tailor Atelier</div></div></div><div class="modes" role="group" aria-label="オーダー方式">'+Object.entries(MODES).map(([id,label])=>'<button type="button" class="mode '+(state.mode===id?'active':'')+'" aria-pressed="'+(state.mode===id)+'" data-action="mode" data-id="'+id+'">'+esc(label)+'</button>').join('')+'</div><div class="header-actions"><button type="button" class="icon-button reset-button" data-action="reset" aria-label="設計内容をリセット" title="新しい伝票（リセット）">'+icon('reset')+'<span class="reset-label">リセット</span></button><button type="button" class="icon-button help-button" data-action="help" aria-label="操作ガイド" title="操作ガイド">'+icon('question')+'</button></div></header>';
 }
 function renderNav(){
  return '<nav class="sidebar" aria-label="仕立て工程">'+NAV.map(n=>'<button type="button" class="navbutton '+(view.section===n.id?'active':'')+'" aria-current="'+(view.section===n.id?'page':'false')+'" data-action="nav" data-id="'+n.id+'">'+icon(n.icon)+'<span>'+n.label+'</span></button>').join('')+'<div class="side-bottom"><button data-action="reset">'+icon('file','sm')+'新しい伝票</button><button data-action="locks">'+icon('lock','sm')+'固定項目一覧</button><div class="saved">'+(storageOk?'この端末に自動保存':'端末保存が無効です')+'</div></div></nav>';
@@ -140,6 +140,17 @@ function slotSelector(){
 }
 function fieldSelector(fields,id='field-selector'){
  return '<div class="select-group"><label for="'+id+'">選択項目</label><select id="'+id+'" data-selector="field">'+fields.map(f=>'<option value="'+attr(f.key)+'" '+(view.field===f.key?'selected':'')+'>'+esc(f.label+(valueOf(state,f.key)?' ✓':''))+'</option>').join('')+'</select></div>';
+}
+function renderAccessoryCategory(){
+ const current=getAccessoryType(view.acc),selected=d=>Boolean(valueOf(state,'accessory.'+d.id+'.type'));
+ return '<div class="select-group accessory-picker"><label id="accessory-category-label" for="accessory-category">小物の種類</label><button type="button" id="accessory-category" class="accessory-picker-trigger" data-action="acc-picker" aria-labelledby="accessory-category-label accessory-category-value" aria-expanded="'+view.accPickerOpen+'" aria-controls="accessory-category-options"><span id="accessory-category-value">'+esc(current?.labelJa||'選択')+(current&&selected(current)?' ✓':'')+'</span><svg class="icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div id="accessory-category-options" class="accessory-picker-menu" role="group" aria-label="小物の種類の候補" '+(view.accPickerOpen?'':'hidden')+'>'+catalog.accessoryTypes.map(d=>'<button type="button" data-action="acc-category" data-id="'+attr(d.id)+'" aria-pressed="'+(d.id===view.acc)+'"><span>'+esc(d.labelJa+(selected(d)?' ✓':''))+'</span>'+(d.id===view.acc?icon('check','sm'):'')+'</button>').join('')+'</div></div>';
+}
+function closeAccessoryPicker(){
+ if(!view.accPickerOpen)return;
+ view.accPickerOpen=false;
+ const menu=document.getElementById('accessory-category-options'),trigger=document.getElementById('accessory-category');
+ if(menu)menu.hidden=true;
+ trigger?.setAttribute?.('aria-expanded','false');
 }
 function fieldControls(){
  switch(view.section){
@@ -160,7 +171,7 @@ function fieldControls(){
  case 'accessory':{
   const tabs='<div class="subnav">'+chip('normal','服飾小物',{active:view.accTab==='normal',chosen:false,action:'acc-tab'})+chip('special','特殊パーツ',{active:view.accTab==='special',chosen:false,action:'acc-tab'})+'</div>';
   if(view.accTab==='special')return tabs+'<div class="selector-row"><div class="select-group"><label for="special-category">特殊パーツの種類</label><select id="special-category" data-selector="special">'+specialGroups.map(d=>'<option value="'+attr(d.id)+'" '+(d.id===view.special?'selected':'')+'>'+esc(d.labelJa+(valueOf(state,'special.'+d.id+'.type')?' ✓':''))+'</option>').join('')+'</select></div>'+fieldSelector(specialFields(state,view.special))+'</div><p class="section-note">衣装の補助的な幻想・物語装飾です。種類を選ぶと対応する細部を指定できます。</p>';
-  return tabs+'<div class="selector-row"><div class="select-group"><label for="accessory-category">小物の種類</label><select id="accessory-category" data-selector="acc">'+catalog.accessoryTypes.map(d=>'<option value="'+attr(d.id)+'" '+(d.id===view.acc?'selected':'')+'>'+esc(d.labelJa+(valueOf(state,'accessory.'+d.id+'.type')?' ✓':''))+'</option>').join('')+'</select></div>'+fieldSelector(accessoryFields(state,view.acc))+'</div><p class="section-note">種類を選ぶと細部・素材・色なども設定できます。不要な小物は「指定なし」を選択。</p>';
+  return tabs+'<div class="selector-row">'+renderAccessoryCategory()+fieldSelector(accessoryFields(state,view.acc))+'</div><p class="section-note">種類を選ぶと細部・素材・色なども設定できます。不要な小物は「指定なし」を選択。</p>';
  }
  case 'styling':{
   const g=selectedSlots(state);if(!g.includes(view.slot))view.slot=g[0]||'outer';
@@ -209,18 +220,26 @@ function renderField(){
  return '<div class="field-head"><div class="field-info"><h3 class="field-title">'+esc(currentFieldTitle())+'</h3><div class="field-current">選択中：<strong>'+esc(current)+'</strong></div></div><div class="actions">'+(key==='preset'?'':'<button type="button" class="icon-button lock-btn '+(isLocked?'active':'')+'" data-action="lock" data-key="'+attr(key)+'" aria-label="'+(isLocked?'固定を解除':'この項目を固定')+'" aria-pressed="'+isLocked+'" title="'+(isLocked?'固定を解除':'この項目を固定')+'">'+icon(isLocked?'lock':'unlock')+(isLocked?'固定中':'固定')+'</button>')+'<button class="icon-button roll-btn" data-action="reroll-field" data-key="'+attr(key)+'" '+(isLocked?'disabled':'')+' aria-label="この項目を引き直す" title="この項目を引き直す">'+icon('dice')+'引き直し</button></div></div>'+
  '<div class="filters"><label class="searchbox">'+icon('search')+'<input id="search-choices" type="search" autocomplete="off" aria-label="見本を検索" placeholder="名前で検索" value="'+attr(view.search)+'"></label>'+(hasImages?'<div class="filter-toggle" role="group" aria-label="見本の表示">'+['all','art'].map(v=>'<button data-action="filter" data-id="'+v+'" class="'+(view.filter===v?'active':'')+'" aria-pressed="'+(view.filter===v)+'">'+(v==='all'?'すべて':'絵付き')+'</button>').join('')+'</div>':'')+'</div><div id="choice-list">'+choiceList()+'</div>';
 }
+function boardRemove(key){
+ if(!valueOf(state,key))return '';
+ const label=fieldLabel(key)+'：'+labelFor(state,key);
+ return '<button type="button" class="board-remove" data-action="board-remove" data-key="'+attr(key)+'" aria-label="'+attr(label+'を削除')+'" title="'+attr(label+'を削除')+'">'+icon('close','sm')+'</button>';
+}
 function boardTile(key,{small=false}={}){
  const id=valueOf(state,key),img=imageFor(key,id),label=labelFor(state,key);
- return '<button class="board-tile" data-action="goto-key" data-key="'+attr(key)+'" title="'+attr(label)+'を編集">'+(locked(state,key)?'<span class="tile-lock">'+icon('lock')+'</span>':'')+(img?'<img src="'+attr(imageSrc(img))+'" alt="" width="384" height="384" loading="lazy" decoding="async">':'')+'<span class="tile-label">'+esc(label)+'</span></button>';
+ return '<div class="board-item '+(img?'':'board-item-text')+'"><button type="button" class="board-tile" data-action="goto-key" data-key="'+attr(key)+'" title="'+attr(label)+'を編集">'+(locked(state,key)?'<span class="tile-lock">'+icon('lock')+'</span>':'')+(img?'<img src="'+attr(imageSrc(img))+'" alt="" width="384" height="384" loading="lazy" decoding="async">':'')+'<span class="tile-label">'+esc(label)+'</span></button>'+boardRemove(key)+'</div>';
+}
+function boardStyleRow(key,label){
+ return '<div class="board-style-row"><button type="button" class="board-style-edit" data-action="goto-key" data-key="'+attr(key)+'" title="'+attr(fieldLabel(key)+'を編集')+'">'+esc(label)+'</button>'+boardRemove(key)+'</div>';
 }
 function renderBoard(){
  const d=directionOf(state),dirImg=d&&imageFor('direction',d.id),garments=selectedSlots(state),acc=catalog.accessoryTypes.filter(a=>valueOf(state,'accessory.'+a.id+'.type')),decos=garments.flatMap(s=>['1','2'].map(i=>'decor.'+s+'.'+i).filter(k=>valueOf(state,k)));
  const extraKeys=[...Object.keys(contextFields),...garments.flatMap(slot=>[...Object.keys(detailExtras),...Object.keys(materialExtras),...Object.keys(conditionOptions)].map(k=>k+'.'+slot)),...specialGroups.flatMap(group=>group.axes.map(a=>'special.'+group.id+'.'+a.key))].filter(k=>valueOf(state,k));
  const style=d?.labelJa||'衣装系統：未指定',w=byId(worldviews,valueOf(state,'worldview'))?.labelJa;
  return '<aside id="fitting-board" class="board '+(view.boardOpen?'open':'')+'" aria-label="仕立てメモ"><div class="board-header"><h2>仕立てメモ</h2>'+icon('note','lg')+'<button class="icon-button board-mobile-close" data-action="close-board" aria-label="仕立てメモを閉じる">'+icon('close')+'</button></div><div class="board-body">'+
- '<div class="board-style">'+(dirImg?'<img src="'+attr(imageSrc(dirImg))+'" alt="" width="384" height="384" loading="lazy" decoding="async">':'')+'<div>'+esc(style)+(w?'<small>'+esc(w)+'</small>':'')+'</div></div>'+
+ '<div class="board-style">'+(dirImg?'<img src="'+attr(imageSrc(dirImg))+'" alt="" width="384" height="384" loading="lazy" decoding="async">':'')+'<div class="board-style-labels">'+boardStyleRow('direction',style)+(w?boardStyleRow('worldview',w):'')+'</div></div>'+
  '<div class="board-title"><span>衣装 '+garments.length+'点</span><button data-action="nav" data-id="garment">編集</button></div>'+(garments.length?'<div class="board-grid">'+garments.map(slot=>boardTile('garment.'+slot)).join('')+'</div>':'<div class="board-empty">衣装はまだ選ばれていません。</div>')+
- '<div class="board-title"><span>配色</span><button data-action="nav" data-id="palette">編集</button></div><div class="board-pal">'+ROLES.map(role=>{const id=valueOf(state,'palette.'+role),c=getColor(id);return '<button class="board-color" data-action="goto-key" data-key="palette.'+role+'" title="'+attr(ROLE_LABEL[role]+'：'+(c?.labelJa||'未指定'))+'"><span style="background:'+attr(c?.hex||'#e4d8c2')+'"></span>'+esc(ROLE_LABEL[role])+'</button>';}).join('')+'</div>'+
+ '<div class="board-title"><span>配色</span><button data-action="nav" data-id="palette">編集</button></div><div class="board-pal">'+ROLES.map(role=>{const id=valueOf(state,'palette.'+role),c=getColor(id);return '<div class="board-color-item"><button type="button" class="board-color" data-action="goto-key" data-key="palette.'+role+'" title="'+attr(ROLE_LABEL[role]+'：'+(c?.labelJa||'未指定'))+'"><span style="background:'+attr(c?.hex||'#e4d8c2')+'"></span>'+esc(ROLE_LABEL[role])+'</button>'+boardRemove('palette.'+role)+'</div>';}).join('')+'</div>'+
  '<div class="board-title"><span>装飾 '+decos.length+'点</span><button data-action="nav" data-id="decor">編集</button></div>'+(decos.length?'<div class="board-grid board-small">'+decos.map(k=>boardTile(k,{small:true})).join('')+'</div>':'<div class="board-empty">未指定</div>')+
  '<div class="board-title"><span>小物 '+acc.length+'点</span><button data-action="nav" data-id="accessory">編集</button></div>'+(acc.length?'<div class="board-grid board-small">'+acc.map(d=>boardTile('accessory.'+d.id+'.type',{small:true})).join('')+'</div>':'<div class="board-empty">未指定</div>')+
  (extraKeys.length?'<div class="board-title">追加の仕立て指定</div><div class="board-grid board-small">'+extraKeys.map(k=>boardTile(k,{small:true})).join('')+'</div>':'')+
@@ -249,7 +268,7 @@ function render(){
  if(selectorFocus){document.getElementById(selectorFocus)?.focus?.({preventScroll:true});}
  else if(focused&&document.querySelectorAll){
   const candidates=[...document.querySelectorAll('[data-action]')].filter(e=>e.dataset.action===focused.action&&e.dataset.id===focused.id&&e.dataset.key===focused.key&&!e.disabled);
-  const target=candidates.find(e=>e.className===focused.cls)||candidates[0];
+  const target=candidates.find(e=>e.className===focused.cls)||candidates[0]||(focused.action==='board-remove'?document.querySelector('.board-remove')||document.querySelector('.board-header button'):null);
   target?.focus?.({preventScroll:true});
  }
 }
@@ -263,7 +282,7 @@ function showLocks(){
  dialog(rows||'<p>固定している項目はありません。</p>','固定項目一覧','<button class="secondary-btn" data-action="unlock-all-dialog" '+(!state.locks.length?'disabled':'')+'>すべて解除</button><button class="primary-btn" data-action="close-dialog">閉じる</button>');
 }
 function showHelp(){
- dialog('<p>美青年の衣装を、仕立て屋の見本帳から選びましょう。</p><ol><li><b>おまかせ</b>：仕立て直すボタンで一式を抽選します。</li><li><b>セミオーダー</b>：手で選んだ項目が自動で固定されます。</li><li><b>フルオーダー</b>：自由に選択。鍵は自分で設定します。</li><li>鍵は再抽選から選択を守ります。サイコロはその項目だけ変更します。衣装変更で固定中のパーツが使えなくなる場合は変更しません。</li><li>「仕立て上がり」で衣装プロンプトをコピーします。</li></ol><p>画像は形・装飾・素材の参考例です。配色やパーツ変更は文章に反映され、画像は着せ替わりません。端末内だけに自動保存し、サーバーへ送信しません。</p><p>絵付き見本'+imageManifest.length+'点。ほかの辞書候補も文字カードで選べます。</p>','工房の使い方','<button class="secondary-btn" data-action="reset">'+icon('file','sm')+'新しい伝票</button><button class="primary-btn" data-action="close-dialog">閉じる</button>');
+ dialog('<p>美青年の衣装を、仕立て屋の見本帳から選びましょう。</p><ol><li><b>おまかせ</b>：仕立て直すボタンで一式を抽選します。</li><li><b>セミオーダー</b>：手で選んだ項目が自動で固定されます。</li><li><b>フルオーダー</b>：自由に選択。鍵は自分で設定します。</li><li>鍵は再抽選から選択を守ります。サイコロはその項目だけ変更します。衣装変更で固定中のパーツが使えなくなる場合は変更しません。</li><li>「仕立て上がり」で衣装プロンプトをコピーします。</li></ol><p>画像は形・装飾・素材の参考例です。配色やパーツ変更は文章に反映され、画像は着せ替わりません。端末内だけに自動保存し、サーバーへ送信しません。</p><p>絵付き見本'+imageManifest.length+'点。ほかの辞書候補も文字カードで選べます。</p><p class="section-note">v1.1.0-rc.2（実機確認版）</p>','工房の使い方','<button class="secondary-btn" data-action="reset">'+icon('file','sm')+'新しい伝票</button><button class="primary-btn" data-action="close-dialog">閉じる</button>');
 }
 function showReset(){
  dialog('<p>現在の衣装・配色・固定をすべて外して、新しい伝票を作ります。直後なら「元に戻す」で復元できます。</p>','新しい伝票','<button class="secondary-btn" data-action="close-dialog">キャンセル</button><button class="primary-btn" data-action="confirm-reset">新しく始める</button>');
@@ -281,11 +300,18 @@ function downloadPrompt(){
 }
 function activate(b){
  if(!b||b.disabled)return;const {action,id,key}=b.dataset;
+ if(action!=='acc-picker'&&action!=='acc-category')closeAccessoryPicker();
  switch(action){
  case 'mode':commit(setMode(state,id));break;
  case 'nav':navTo(id);break;
  case 'field':setField(id);break;
  case 'palette-tab':view.paletteTab=id;setField(id==='set'?'palette.primary':'material.'+chosenSlot());break;
+ case 'acc-picker':view.accPickerOpen=!view.accPickerOpen;render();break;
+ case 'acc-category':
+  if(!view.accPickerOpen||!getAccessoryType(id))break;
+  view.acc=id;setField('accessory.'+id+'.type');
+  if(!touchChoice)document.getElementById('accessory-category')?.focus?.({preventScroll:true});
+  break;
  case 'acc-tab':view.accTab=id;setField(id==='special'?'special.'+view.special+'.type':'accessory.'+view.acc+'.type');break;
  case 'decor-num':view.decorNum=id;setField('decor.'+view.slot+'.'+id);break;
  case 'choose':apply(selectField(state,key,id||null));break;
@@ -297,6 +323,7 @@ function activate(b){
  case 'clear-search':resetSearch();render();break;
  case 'more':view.limit+=24;document.getElementById('choice-list').innerHTML=choiceList();break;
  case 'goto-key':navigateKey(key);break;
+ case 'board-remove':apply(removeField(state,key));break;
  case 'open-board':view.boardOpen=true;render();document.querySelector('.board-mobile-close')?.focus?.({preventScroll:true});break;
  case 'close-board':view.boardOpen=false;render();document.querySelector('[data-action="open-board"]')?.focus?.({preventScroll:true});break;
  case 'locks':showLocks();break;
@@ -306,7 +333,7 @@ function activate(b){
  case 'goto-locked':document.getElementById('dialog').close();navigateKey(key);break;
  case 'help':showHelp();break;
  case 'reset':showReset();break;
- case 'confirm-reset':view.section='garment';view.field='garment.outer';resetSearch();commit(emptyState(state.mode),'新しい伝票を作りました。');break;
+ case 'confirm-reset':view.section='garment';view.field='garment.outer';view.boardOpen=false;view.accPickerOpen=false;resetSearch();commit(emptyState(state.mode),'新しい伝票を作りました。');break;
  case 'close-dialog':document.getElementById('dialog').close();break;
  case 'output-tab':view.output=id;render();break;
  case 'copy':copyPrompt();break;
@@ -314,7 +341,7 @@ function activate(b){
  }
 }
 const suppressTouchClick=installChoiceTouch(app,(b)=>{touchChoice=true;try{activate(b);}finally{touchChoice=false;}});
-app.addEventListener('click',e=>{if(!suppressTouchClick(e))activate(e.target.closest('[data-action]'));});
+app.addEventListener('click',e=>{if(suppressTouchClick(e))return;const b=e.target.closest('[data-action]');if(!b&&!e.target.closest('.accessory-picker'))closeAccessoryPicker();activate(b);});
 app.addEventListener('error',e=>{if(e.target?.tagName==='IMG')e.target.hidden=true;},true);
 app.addEventListener('input',e=>{
  if(e.target.id==='search-choices'){view.search=e.target.value;view.limit=24;const list=document.getElementById('choice-list');if(list)list.innerHTML=choiceList();}
@@ -325,12 +352,12 @@ app.addEventListener('change',e=>{
  case 'slot':view.slot=e.target.value;setField(view.section==='detail'?preferredDetail(view.slot):view.section==='decor'?'decor.'+view.slot+'.'+view.decorNum:view.section==='styling'?view.field.split('.')[0]+'.'+view.slot:'material.'+view.slot);break;
  case 'field':setField(e.target.value);break;
  case 'special':view.special=e.target.value;setField('special.'+view.special+'.type');break;
- case 'acc':view.acc=e.target.value;setField('accessory.'+view.acc+'.type');break;
  case 'includeContext':view.includeContext=e.target.checked;render();break;
  case 'includeHex':view.includeHex=e.target.checked;render();break;
  }
 });
 app.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&view.accPickerOpen){e.preventDefault();closeAccessoryPicker();document.getElementById('accessory-category')?.focus?.({preventScroll:true});return;}
  if(e.key==='Escape'&&view.boardOpen&&!document.getElementById('dialog')?.open){view.boardOpen=false;render();document.querySelector('[data-action="open-board"]')?.focus?.({preventScroll:true});}
 });
 window.addEventListener('resize',()=>{const h=document.querySelector('.topbar'),n=document.querySelector('.sidebar');if(h&&n)n.style.top=window.innerWidth<=1000?h.getBoundingClientRect().height+'px':'';});

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><meta charset="utf-8"><title>Atelier browser QA</title>
 <style>body{font:16px system-ui;margin:18px 18px 18px 430px;background:#f4f0e5;color:#253343}pre{white-space:pre-wrap;font-size:15px;background:white;padding:16px;border:1px solid #aaa}#frames{position:fixed;top:0;left:0;z-index:10}iframe{display:block;border:1px solid #555;max-width:none}h1{font-size:22px}button{font:inherit}</style>
-<h1>Browser QA — v1.1.0-rc.1</h1><p>実 Chromium DOM / 390px iframe / synthetic touch pointer events (not iPhone Safari)</p><pre id="report">Running…</pre><div id="frames"></div>
+<h1>Browser QA — v1.1.0-rc.2</h1><p>実 Chromium DOM / 390px iframe / synthetic touch pointer events (not iPhone Safari)</p><pre id="report">Running…</pre><div id="frames"></div>
 <script type=module>
 import * as c from './src/core.js';
 const report=document.querySelector('#report'),frames=document.querySelector('#frames'),lines=[];
@@ -67,9 +67,52 @@ async function run(){
  await sleep(200);let broken=all('.choice-image').find(i=>i.complete&&i.naturalWidth===0);check('loaded choice images not broken',!broken);
  const img=one('.choice-image');img.dispatchEvent(new w.Event('error',{bubbles:false}));check('failed image text fallback',img.hidden&&!!img.parentElement.querySelector('.choice-label')&&img.parentElement.querySelector('.choice-label').textContent.length>0);
  click('.navbutton[data-id="result"]');for(const type of ['detailed','short','ja']){click('[data-action="output-tab"][data-id="'+type+'"]');check('output '+type,one('#prompt-text').value.length>0)}
+
+ // RC.2: accessory category, a specifically reported iPhone path.
+ const tap=(el,pid=10)=>{const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;ptr(el,'pointerdown',x,y,pid);ptr(el,'pointerup',x,y,pid);return {x,y};};
+ const compat=(el,p)=>el.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true,detail:1,clientX:p.x,clientY:p.y}));
+ click('.navbutton[data-id="accessory"]');w.scrollTo({top:0,behavior:'instant'});
+ let trigger=one('#accessory-category');
+ let coord=tap(trigger,11);check('accessory picker opens on one touch',one('#accessory-category').getAttribute('aria-expanded')==='true');
+ compat(one('#accessory-category'),coord);check('accessory trigger compatibility click suppressed',!one('#accessory-category-options').hidden);
+ let cat=one('[data-action="acc-category"][data-id="cb_acc_shoes"]');
+ cat.scrollIntoView({block:'nearest',behavior:'instant'});await sleep(100);
+ let rcat=cat.getBoundingClientRect(),cx=rcat.x+rcat.width/2,cy=rcat.y+rcat.height/2;
+ ptr(cat,'pointerdown',cx,cy,12);ptr(cat,'pointermove',cx,cy-55,12);ptr(cat,'pointercancel',cx,cy-55,12);ptr(cat,'pointerup',cx,cy-55,12);
+ check('accessory category scroll/cancel does not select',!one('#accessory-category-options').hidden);
+ const beforeCategory=state(f);
+ coord=tap(cat,13);check('accessory category shoe commits on one touch',one('#accessory-category').getAttribute('aria-expanded')==='false'&&one('#accessory-category-value').textContent.includes('靴')&&one('.choice[data-key="accessory.cb_acc_shoes.type"]')!==null);
+ compat(one('#accessory-category'),coord);check('category compatibility click does not reopen',one('#accessory-category-options').hidden&&eq(state(f),beforeCategory));
+ const shoeKey='accessory.cb_acc_shoes.type',shoe=all('.choice[data-key="'+shoeKey+'"]').find(b=>b.dataset.id&&b.getAttribute('aria-pressed')==='false');
+ shoe.scrollIntoView({block:'center',behavior:'instant'});const shoeId=shoe.dataset.id;
+ tap(shoe,14);check('shoe card selected on one touch and auto locked',state(f).values[shoeKey]===shoeId&&state(f).locks.includes(shoeKey));
+ click('[data-action="open-board"]');let del=one('.board.open [data-action="board-remove"][data-key="'+shoeKey+'"]');
+ del.scrollIntoView({block:'center',behavior:'instant'});await sleep(100);
+ check('remove and edit buttons separate',del.parentElement.querySelector('[data-action="goto-key"]')!==null&&!del.closest('[data-action="goto-key"]')&&all('button button').length===0);
+ const preDelete=state(f);coord=tap(del,15);let postDelete=state(f);
+ check('memo removal one touch clears selection and lock',!postDelete.values[shoeKey]&&!postDelete.locks.includes(shoeKey)&&!one('.board [data-action="board-remove"][data-key="'+shoeKey+'"]'));
+ const expected={...preDelete,values:{...preDelete.values},locks:preDelete.locks.filter(k=>k!==shoeKey)};delete expected.values[shoeKey];
+ // Shoes can have previously selected direct dependencies; remove only those from expectation.
+ for(const k of Object.keys(expected.values))if(k.startsWith('accessory.cb_acc_shoes.'))delete expected.values[k];
+ expected.locks=expected.locks.filter(k=>!k.startsWith('accessory.cb_acc_shoes.'));
+ check('unrelated selection and lock preserved',eq(postDelete,expected));
+ compat(one('.board-mobile-close'),coord);check('delete compatibility click not double processed',eq(state(f),postDelete)&&!!one('.board.open'));
+ click('.board-mobile-close');click('[data-action="undo"]');check('undo restores deleted selection and lock',eq(state(f),preDelete));
+ click('[data-action="open-board"]');click('.board [data-action="goto-key"][data-key="'+shoeKey+'"]');
+ check('memo edit still navigates to accessory',one('#accessory-category-value').textContent.includes('靴')&&!one('.board.open'));
+ click('.header-actions [data-action="reset"]');check('header reset opens existing confirmation',one('#dialog').open&&one('#dialog-title').textContent==='新しい伝票');
+ click('#dialog [data-action="close-dialog"]');check('reset cancel preserves draft',eq(state(f),preDelete));
+ click('.header-actions [data-action="reset"]');click('[data-action="confirm-reset"]');
+ check('confirmed reset clears all selections and locks',Object.keys(state(f).values).length===0&&state(f).locks.length===0&&!one('.board [data-action="board-remove"]'));
+ click('[data-action="undo"]');check('reset undo restores all',eq(state(f),preDelete));
+ // Browser output updates on deletion; compare actual generated content.
+ click('.navbutton[data-id="result"]');click('[data-action="output-tab"][data-id="detailed"]');const promptBefore=one('#prompt-text').value;
+ click('[data-action="open-board"]');click('.board [data-action="board-remove"][data-key="'+shoeKey+'"]');click('.board-mobile-close');
+ check('live detailed prompt reflects deletion',one('#prompt-text').value!==promptBefore&&one('#prompt-text').value===c.outputPrompts(state(f)).detailed);
+ click('[data-action="undo"]');
  const saved=state(f);f.remove();
  const reload=await load('./index.html');check('saved draft restored after reload',eq(state(reload),saved));
- for(const width of [375,430,1440]){reload.width=width;await sleep(150);check(width+'px no overflow',reload.contentDocument.documentElement.scrollWidth<=width);}
+ for(const width of [320,375,390,430,1440]){reload.width=width;await sleep(150);const doc=reload.contentDocument,brand=doc.querySelector('.brand').getBoundingClientRect(),heading=doc.querySelector('.brand h1').getBoundingClientRect(),actions=doc.querySelector('.header-actions').getBoundingClientRect();check(width+'px no overflow or reset overlap',doc.documentElement.scrollWidth<=width&&heading.right<=actions.left&&actions.right<=width); }
  reload.width=390;
  check('unchanged v1.0.1 saved-data key',c.STORAGE_KEY==='bishounenTailor.v1.draft');
  log('SUMMARY '+passes+' passed / '+failures+' failed');
