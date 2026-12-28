@@ -1,4 +1,4 @@
-import {catalog,styleDirections,worldviews,styles,styling,STORAGE_KEY,SLOT_ORDER,SLOT_LABEL,ROLE_LABEL,ROLES,MODES,emptyState,initialState,loadState,valueOf,locked,selectedSlots,garmentOf,directionOf,choices,fieldLabel,labelFor,imageFor,selectField,toggleLock,setMode,unlockAll,rerollField,rerollAll,outputPrompts,detailFields,accessoryFields,getGarment,getAccessoryType} from './core.js';
+import {catalog,styleDirections,worldviews,styles,styling,STORAGE_KEY,SLOT_ORDER,SLOT_LABEL,ROLE_LABEL,ROLES,MODES,emptyState,initialState,loadState,valueOf,locked,selectedSlots,garmentOf,directionOf,choices,fieldLabel,labelFor,imageFor,selectField,toggleLock,setMode,unlockAll,rerollField,rerollAll,outputPrompts,detailFields,accessoryFields,getGarment,getAccessoryType} from './core.js?v=1.0.1';
 
 const app=document.getElementById('app');
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
