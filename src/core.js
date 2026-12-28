@@ -341,15 +341,35 @@ export function rerollAll(original,rng=Math.random,{firstDirection=null}={}){
  }
  const w=valueOf(base,'worldview')||pick(dir?.worldviewIds||worldviews.map(x=>x.id),rng);
  if(!locked(base,'worldview')&&w)base.values.worldview=w;
- const chosenWorld=valueOf(base,'worldview');
+ let chosenWorld=valueOf(base,'worldview');
  if(!locked(base,'style')){const a=pick(dir?.styleIds||styles.map(x=>x.id),rng);if(a)base.values.style=a;}
  let rs=recipes.filter(r=>!chosenWorld||r.worlds.includes(chosenWorld));
  if(!rs.length)return reject(original,'指定した世界観に対応する仕立て例がありません。フルオーダーで自由に選択できます。');
  const same=rs.filter(r=>r.direction===dir?.id);
  rs=[...shuffled(same,rng),...shuffled(rs.filter(r=>r.direction!==dir?.id),rng)];
+ // If locks exclude all recipes in the proposed world, try a different world
+ // only when the user has not fixed it. Never return a lone outer garment
+ // just because it displaced a complete ensemble.
+ if(!locked(base,'worldview')){
+  const fallback=recipes.filter(r=>!rs.includes(r));
+  rs.push(...shuffled(fallback.filter(r=>r.direction===dir?.id),rng),...shuffled(fallback.filter(r=>r.direction!==dir?.id),rng));
+ }
+ const allowsEmpty=slot=>locked(original,'garment.'+slot)&&!garmentOf(original,slot);
  let s=null;
  for(const rec of rs){
   const candidate=copy(base);
+  if(chosenWorld&&!rec.worlds.includes(chosenWorld)){
+   if(locked(candidate,'worldview'))continue;
+   candidate.values.worldview=pick(rec.worlds,rng);
+  }
+  if(!locked(candidate,'direction')&&rec.direction!==dir?.id){
+   candidate.values.direction=rec.direction;
+   if(!locked(candidate,'style')){
+    const d=byId(styleDirections,rec.direction);
+    const style=pick(d?.styleIds||styles.map(x=>x.id),rng);
+    if(style)candidate.values.style=style;
+   }
+  }
   for(const slot of SLOT_ORDER){
    const k='garment.'+slot;if(locked(candidate,k))continue;
    const dependent=candidate.locks.some(l=>dependsOnSlot(l,slot)&&valueOf(candidate,l)!==null);
@@ -369,9 +389,12 @@ export function rerollAll(original,rng=Math.random,{firstDirection=null}={}){
   if(conflicts(candidate).length)continue;
   const clean=prune(candidate);
   if(!clean.ok||!selectedSlots(candidate).length)continue;
+  const complete=!!garmentOf(candidate,'full')||((!!garmentOf(candidate,'upper')||allowsEmpty('upper'))&&(!!garmentOf(candidate,'lower')||allowsEmpty('lower')));
+  if(!complete)continue;
   s=candidate;break;
  }
  if(!s)return reject(original,'固定項目に合う衣装案を見つけられませんでした。固定を見直すか手動で調整してください。');
+ chosenWorld=valueOf(s,'worldview');
  const effectiveDir=directionOf(s);
  for(const role of ROLES){
   const baseColor=effectiveDir?.palette[role];

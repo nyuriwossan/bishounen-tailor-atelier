@@ -78,3 +78,19 @@ test('全248衣装の手動選択とプロンプト変換',()=>{
  }
  assert.equal(count,c.catalog.singleGarments.length+c.catalog.ensembles.length);
 });
+
+test('固定アウターがセット衣装と競合しても上下衣を揃える',()=>{
+ let s=choose(c.initialState(),'garment.outer','cb_tailcoat');const r=rng(774);
+ for(let i=0;i<250;i++){
+  const a=c.rerollAll(s,r);assert.ok(a.ok,a.message);
+  assert.equal(c.valueOf(a.state,'garment.outer'),'cb_tailcoat');
+  assert.ok(c.garmentOf(a.state,'full')||(c.garmentOf(a.state,'upper')&&c.garmentOf(a.state,'lower')));
+  assert.ok(c.outputPrompts(a.state).valid);
+  s=a.state;
+ }
+});
+test('明示的に固定した空欄は勝手に補わない',()=>{
+ const s=c.toggleLock(c.toggleLock(choose(c.emptyState(),'garment.outer','cb_tailcoat'),'garment.upper'),'garment.lower');
+ const a=c.rerollAll(s,rng(212));assert.ok(a.ok,a.message);
+ assert.equal(c.valueOf(a.state,'garment.upper'),null);assert.equal(c.valueOf(a.state,'garment.lower'),null);
+});
