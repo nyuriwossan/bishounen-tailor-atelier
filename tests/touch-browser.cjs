@@ -24,7 +24,7 @@ const p=require('playwright');
   await page.waitForTimeout(750);assert.deepEqual(await state(),s);
   await page.locator('[data-action="open-board"]').tap();
   await page.locator('.board.open').waitFor();
-  assert.equal(await page.locator('.board.open [data-key="garment.outer"] .tile-lock').count(),1);
+  assert.equal(await page.locator('.board.open [data-action="board-lock"][data-key="garment.outer"][aria-pressed="true"]').count(),1);
   await page.locator('.board-mobile-close').tap();
   await page.locator('.navbutton[data-id="palette"]').tap();
   const color=page.locator('.color-choice[aria-pressed="false"]').first(),cid=await color.getAttribute('data-id');

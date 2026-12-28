@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {STORAGE_KEY,choices,initialState,valueOf,locked} from '../src/core.js';
+import {STORAGE_KEY,choices,initialState,valueOf,locked,outputPrompts} from '../src/core.js';
 
 // A minimal event/DOM adapter for exercising actual application handlers in Node.
 // This does not perform browser layout or native dialog/clipboard validation.
@@ -108,4 +108,38 @@ test('小物カテゴリ1タップ、スクロール、互換click抑止・メ�
  click('reset');assert.match(dialogHtml,/現在の衣装・配色・固定をすべて外して/);click('close-dialog');assert.deepEqual(state(),saved);
  click('reset');click('confirm-reset');assert.deepEqual(state().values,{});assert.deepEqual(state().locks,[]);assert.doesNotMatch(html,/data-action="board-remove"/);
  click('undo');assert.deepEqual(state(),saved);
+});
+
+test('仕立てメモだけで抽選・固定／解除・削除・履歴を操作し、保存とプロンプトを維持',()=>{
+ click('reset');click('confirm-reset');click('mode',{id:'full'});
+ select('garment.outer','long_coat');
+ nav('palette');select('palette.primary','pure_white');
+ nav('world');select('direction','atelier_royal');
+ nav('result');click('open-board');
+ const b=(action,key)=>({dataset:{action,key},disabled:false,getBoundingClientRect:()=>({left:0,top:0,right:100,bottom:100})});
+ const ev=(button,x=20,y=20,detail=1)=>({target:{closest:()=>button},pointerType:'touch',pointerId:4,isPrimary:true,detail,clientX:x,clientY:y,cancelable:true,preventDefault(){}});
+ const tap=button=>{handlers.pointerdown(ev(button));handlers.pointerup(ev(button));};
+ const key='palette.primary',outer='garment.outer',dir='direction',start=state();
+ assert.match(html,/class="board open"/);
+ assert.match(html,/board-toolbar[\s\S]*data-action="board-reroll"[\s\S]*data-action="board-undo"[\s\S]*class="board-body"/);
+ for(const k of [key,outer,dir]){
+  const lock=b('board-lock',k);
+  tap(lock);assert.ok(locked(state(),k));assert.match(html,new RegExp('data-action="board-lock" data-key="'+k+'" aria-pressed="true"'));
+  handlers.click(ev(lock));assert.ok(locked(state(),k));assert.match(html,/class="board open"/);
+ }
+ const fixed=state(),lockButton=b('board-lock',key);
+ handlers.pointerdown(ev(lockButton));handlers.pointermove(ev(lockButton,20,70));handlers.pointercancel(ev(lockButton));handlers.pointerup(ev(lockButton,20,70));
+ assert.deepEqual(state(),fixed);
+ const roll=b('board-reroll');tap(roll);const rerolled=state();
+ assert.notDeepEqual(rerolled,fixed);assert.match(html,/class="board open"/);
+ for(const k of fixed.locks){assert.equal(valueOf(rerolled,k),valueOf(fixed,k));assert.ok(locked(rerolled,k));}
+ assert.equal(document.getElementById('prompt-text').value,outputPrompts(rerolled).detailed);
+ handlers.click(ev(roll));assert.deepEqual(state(),rerolled);
+ const undoBtn=b('board-undo');tap(undoBtn);assert.deepEqual(state(),fixed);assert.match(html,/class="board open"/);
+ handlers.click(ev(undoBtn));assert.deepEqual(state(),fixed);
+ tap(lockButton);assert.ok(!locked(state(),key));assert.ok(locked(state(),outer));assert.ok(locked(state(),dir));
+ tap(b('board-remove',outer));assert.equal(valueOf(state(),outer),null);assert.ok(!locked(state(),outer));assert.ok(locked(state(),dir));assert.match(html,/class="board open"/);
+ tap(undoBtn);assert.equal(valueOf(state(),outer),valueOf(start,outer));assert.ok(locked(state(),outer));assert.ok(!locked(state(),key));
+ // Existing editing/navigation stays separate from the memo buttons.
+ click('goto-key',{key});assert.match(html,/class="board "/);assert.match(html,/色と生地の見本帳/);
 });

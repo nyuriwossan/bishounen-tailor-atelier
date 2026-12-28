@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><meta charset="utf-8"><title>Atelier browser QA</title>
 <style>body{font:16px system-ui;margin:18px 18px 18px 430px;background:#f4f0e5;color:#253343}pre{white-space:pre-wrap;font-size:15px;background:white;padding:16px;border:1px solid #aaa}#frames{position:fixed;top:0;left:0;z-index:10}iframe{display:block;border:1px solid #555;max-width:none}h1{font-size:22px}button{font:inherit}</style>
-<h1>Browser QA — v1.1.0-rc.2</h1><p>実 Chromium DOM / 390px iframe / synthetic touch pointer events (not iPhone Safari)</p><pre id="report">Running…</pre><div id="frames"></div>
+<h1>Browser QA — v1.1.0-rc.3</h1><p>実 Chromium DOM / 390px iframe / synthetic touch pointer events (not iPhone Safari)</p><pre id="report">Running…</pre><div id="frames"></div>
 <script type=module>
 import * as c from './src/core.js';
 const report=document.querySelector('#report'),frames=document.querySelector('#frames'),lines=[];
@@ -41,7 +41,7 @@ async function run(){
  check('single stationary touch pointerup commits',s.values[k]===id&&id!==original.values[k]);
  check('immediate semi lock',s.locks.includes(k)&&one('[data-action="lock"]').getAttribute('aria-pressed')==='true');
  check('selected card rerender',one(chooseSel+'[data-id="'+id+'"]').getAttribute('aria-pressed')==='true');
- check('fitting board immediately updated',!!one('.board [data-key="'+k+'"] .tile-lock')&&one('.board [data-key="'+k+'"]').textContent.includes(card.getAttribute('aria-label')));
+ check('fitting board immediately updated',!!one('.board [data-action="board-lock"][data-key="'+k+'"][aria-pressed="true"]')&&one('.board [data-action="goto-key"][data-key="'+k+'"]').textContent.includes(card.getAttribute('aria-label')));
  const another=all(chooseSel).find(x=>x.dataset.id!==id);another.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true,detail:1,clientX:x,clientY:y}));
  check('compatibility click after rerender suppressed',eq(state(f),s));
  const ar=another.getBoundingClientRect(),ax=ar.x+ar.width/2,ay=ar.y+20;
@@ -50,7 +50,7 @@ async function run(){
  w.scrollTo({top:Math.min(950,d.documentElement.scrollHeight-844),behavior:'instant'});await sleep(220);
  check('mobile viewport actually scrolls',w.scrollY>0,'scrollY='+w.scrollY+'; documentHeight='+d.documentElement.scrollHeight);
  w.scrollTo({top:0,behavior:'instant'});
- click('[data-action="open-board"]');check('mobile fitting memo opens with lock',!!one('.board.open [data-key="'+k+'"] .tile-lock'));click('.board-mobile-close');
+ click('[data-action="open-board"]');check('mobile fitting memo opens with lock',!!one('.board.open [data-action="board-lock"][data-key="'+k+'"][aria-pressed="true"]'));click('.board-mobile-close');
  click('[data-action="reroll-all"]');check('fixed garment preserved on all reroll',state(f).values[k]===id&&state(f).locks.includes(k));
  // Unlock and genuine second intentional pointer tap, not suppressed.
  click('[data-action="lock"]');check('unlock updates display',!state(f).locks.includes(k)&&one('[data-action="lock"]').getAttribute('aria-pressed')==='false');
@@ -110,6 +110,60 @@ async function run(){
  click('[data-action="open-board"]');click('.board [data-action="board-remove"][data-key="'+shoeKey+'"]');click('.board-mobile-close');
  check('live detailed prompt reflects deletion',one('#prompt-text').value!==promptBefore&&one('#prompt-text').value===c.outputPrompts(state(f)).detailed);
  click('[data-action="undo"]');
+
+ // RC.3: all memo actions stay in the memo; verify state/history in actual DOM.
+ click('.header-actions [data-action="reset"]');click('[data-action="confirm-reset"]');
+ click('[data-action="mode"][data-id="full"]');click('.navbutton[data-id="palette"]');
+ click('.choice[data-key="palette.primary"][data-id="pure_white"]');
+ click('.navbutton[data-id="garment"]');click('.choice[data-key="garment.outer"][data-id="long_coat"]');
+ click('[data-action="field"][data-id="garment.upper"]');click('.choice[data-key="garment.upper"][data-id="dress_shirt"]');
+ click('[data-action="field"][data-id="garment.lower"]');click('.choice[data-key="garment.lower"][data-id="cb_trousers"]');
+ click('.navbutton[data-id="world"]');click('.choice[data-key="direction"][data-id="atelier_royal"]');
+ click('.navbutton[data-id="result"]');click('[data-action="output-tab"][data-id="detailed"]');click('[data-action="open-board"]');
+ const boardSel=(action,key)=>'.board.open [data-action="'+action+'"]'+(key?'[data-key="'+key+'"]':'');
+ const boardBtn=(action,key)=>one(boardSel(action,key));
+ const keep=['palette.primary','garment.outer','direction'];
+ check('memo toolbar above scrolling body',one('.board-toolbar').nextElementSibling===one('.board-body')&&one('.board-toolbar').getBoundingClientRect().bottom<=one('.board-body').getBoundingClientRect().top);
+ check('all selected memo items have distinct edit lock and delete buttons',all('.board [data-action="board-remove"]').every(b=>b.parentElement.querySelector('[data-action="board-lock"][data-key="'+b.dataset.key+'"]')&&b.parentElement.querySelector('[data-action="goto-key"][data-key="'+b.dataset.key+'"]'))&&all('button button').length===0);
+ for(let i=0;i<keep.length;i++){
+  let btn=boardBtn('board-lock',keep[i]);btn.scrollIntoView({block:'nearest',behavior:'instant'});
+  const p=tap(btn,20+i);
+  check('one-touch memo lock '+keep[i],state(f).locks.includes(keep[i])&&boardBtn('board-lock',keep[i]).getAttribute('aria-pressed')==='true'&&!!one('.board.open'));
+  compat(boardBtn('board-lock',keep[i]),p);
+  check('memo lock compatibility click suppressed '+keep[i],state(f).locks.includes(keep[i]));
+ }
+ const preRoll=state(f),prePrompt=one('#prompt-text').value,rollButton=boardBtn('board-reroll');
+ const lock=boardBtn('board-lock','palette.primary'),lr=lock.getBoundingClientRect();
+ ptr(lock,'pointerdown',lr.x+10,lr.y+10,24);ptr(lock,'pointermove',lr.x+10,lr.y+65,24);ptr(lock,'pointercancel',lr.x+10,lr.y+65,24);ptr(lock,'pointerup',lr.x+10,lr.y+65,24);
+ check('memo control scroll/cancel preserves state',eq(state(f),preRoll));
+ one('.board-body').scrollTop=Math.min(150,one('.board-body').scrollHeight-one('.board-body').clientHeight);
+ const offset=one('.board-body').scrollTop;
+ const toolbarTop=rollButton.getBoundingClientRect().top;
+ check('toolbar remains visible when memo scrolls',offset>0&&toolbarTop>=0&&rollButton.getBoundingClientRect().bottom<=one('.board-body').getBoundingClientRect().top);
+ const p=tap(rollButton,25);const rolled=state(f);
+ check('one touch memo reroll changes unlocked items, keeps drawer open',!eq(rolled,preRoll)&&!!one('.board.open'));
+ check('all rerolled memo tiles expose direct lock, edit and removal',all('.board [data-action="board-remove"]').every(b=>b.parentElement.querySelector('[data-action="board-lock"][data-key="'+b.dataset.key+'"]')&&b.parentElement.querySelector('[data-action="goto-key"][data-key="'+b.dataset.key+'"]')));
+ check('memo reroll keeps every fixed field',preRoll.locks.every(k=>rolled.values[k]===preRoll.values[k]&&rolled.locks.includes(k)));
+ check('memo reroll updates saved data and live prompt',one('#prompt-text').value!==prePrompt&&one('#prompt-text').value===c.outputPrompts(rolled).detailed);
+ compat(boardBtn('board-reroll'),p);check('reroll compatibility click cannot reroll twice',eq(state(f),rolled));
+ const u=tap(boardBtn('board-undo'),26);
+ check('memo undo restores settings and locks without closing',eq(state(f),preRoll)&&!!one('.board.open')&&one('#prompt-text').value===prePrompt);
+ compat(boardBtn('board-undo'),u);check('undo compatibility click suppressed',eq(state(f),preRoll));
+ tap(boardBtn('board-lock','palette.primary'),27);
+ check('memo lock toggles off without opening editor',!state(f).locks.includes('palette.primary')&&state(f).locks.includes('garment.outer')&&!!one('.board.open'));
+ tap(boardBtn('board-remove','garment.outer'),28);
+ check('memo delete fixed garment removes its lock without closing',!state(f).values['garment.outer']&&!state(f).locks.includes('garment.outer')&&state(f).locks.includes('direction')&&!!one('.board.open'));
+ tap(boardBtn('board-undo'),29);
+ check('memo undo also restores a deleted fixed garment',state(f).values['garment.outer']===preRoll.values['garment.outer']&&state(f).locks.includes('garment.outer')&&!!one('.board.open'));
+ // Verify populated memo controls fit the drawer at all target viewport sizes.
+ for(const width of [320,375,390,430,1100,1440]){
+  f.width=width;await sleep(100);
+  const toolbar=one('.board-toolbar'),body=one('.board-body'),board=one('.board'),bounds=board.getBoundingClientRect();
+  const knobs=all('.board-lock-toggle,.board-remove').filter(b=>b.getBoundingClientRect().width>0);
+  const separate=all('.board-item').every(item=>{const l=item.querySelector('.board-lock-toggle').getBoundingClientRect(),r=item.querySelector('.board-remove').getBoundingClientRect();return l.right<=r.left+1});
+  check(width+'px memo toolbar and controls fit',toolbar.scrollWidth<=toolbar.clientWidth+1&&body.scrollWidth<=body.clientWidth+1&&knobs.every(b=>{const q=b.getBoundingClientRect();return q.left>=bounds.left-1&&q.right<=bounds.right+1})&&separate);
+ }
+ f.width=390;await sleep(120);click('.board-mobile-close');
  const saved=state(f);f.remove();
  const reload=await load('./index.html');check('saved draft restored after reload',eq(state(reload),saved));
  for(const width of [320,375,390,430,1440]){reload.width=width;await sleep(150);const doc=reload.contentDocument,brand=doc.querySelector('.brand').getBoundingClientRect(),heading=doc.querySelector('.brand h1').getBoundingClientRect(),actions=doc.querySelector('.header-actions').getBoundingClientRect();check(width+'px no overflow or reset overlap',doc.documentElement.scrollWidth<=width&&heading.right<=actions.left&&actions.right<=width); }

@@ -75,3 +75,19 @@ button{touch-action:manipulation}
 @media(max-width:1000px){.header-actions{order:1}.reset-label{display:none}.board-remove{width:36px;height:36px}.board-item-text .board-tile{padding-top:38px}.board-style-row .board-remove{width:36px;height:36px}.board-color-item .board-remove{width:30px;height:30px}}
 @media(max-width:540px){.topbar{gap:6px}.header-actions{gap:4px}.topbar .header-actions .icon-button{min-width:36px;min-height:40px;padding:5px}.brand{gap:6px}.brand h1{font-size:clamp(15px,4.5vw,20px);letter-spacing:0}.brand-mark{width:29px;height:29px}.accessory-picker{min-width:130px}.accessory-picker-trigger{font-size:16px}}
 @media(min-width:375px) and (max-width:1000px){.header-actions .reset-label{display:inline}}
+
+/* RC.3: memo controls share the same action/state/history as the work area. */
+.board-toolbar{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:7px;flex:none;padding:11px 0 12px;border-bottom:1px solid var(--line)}
+.board-toolbar button{min-width:0;min-height:44px;padding:8px 5px;font-size:12px;gap:5px;justify-content:center;white-space:nowrap}
+.board-toolbar .icon{width:17px;height:17px}
+.board-lock-toggle{position:absolute;top:2px;left:2px;z-index:1;display:grid;place-items:center;width:30px;height:30px;border:1px solid #cdbca2;border-radius:6px;background:#fffaf3f5;color:var(--burgundy);padding:0;touch-action:manipulation}
+.board-lock-toggle .icon{width:17px;height:17px;stroke-width:1.9}
+.board-lock-toggle.active{color:#fff8e9;background:var(--burgundy);border-color:var(--burgundy-deep)}
+.board-style-row .board-lock-toggle{position:static;flex:none}
+.board-color-item .board-lock-toggle{position:static;width:100%;height:28px;margin-top:3px}
+.board-color-item .board-lock-toggle .icon{width:16px;height:16px}
+.board-item .board-tile:focus-visible,.board-lock-toggle:focus-visible,.board-remove:focus-visible{outline-offset:0}
+.board-item-text .board-tile{padding-top:34px}
+@media(hover:hover) and (pointer:fine){.board-lock-toggle:hover{background:#f0dfd7;border-color:var(--burgundy)}.board-lock-toggle.active:hover{background:var(--burgundy-deep)}}
+@media(max-width:1000px){.board-toolbar button{min-height:44px;font-size:13px}.board-lock-toggle{width:36px;height:36px}.board-color-item .board-lock-toggle{height:36px}.board-item-text .board-tile{padding-top:40px}}
+@media(max-width:360px){.board-toolbar button{font-size:12px;padding-inline:3px}.board-toolbar{gap:5px}.board-small{gap:5px}}
