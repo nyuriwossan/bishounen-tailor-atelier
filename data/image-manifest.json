@@ -1,0 +1,2045 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "nyuriwossan/costume-builder",
+    "commit": "1f2345b7f1a907d32930d921d0464e080dc0765e",
+    "version": "v1.1.1",
+    "legacyRepository": "nyuriwossan/outfit-prompt-workshop",
+    "legacyCommit": "068b1892dc209afb300b8a4eddaa62f825f9f2e0"
+  },
+  "notesJa": "イラストは形や装飾の参考例。描画済みの色・素材・柄は選択データとは独立。未収録項目は文字カード（色はHEXスウォッチ）で代替できる。",
+  "groups": [
+    {
+      "id": "01-style",
+      "labelJa": "世界観・衣装系統",
+      "sourceSheet": "sheets/01-style.png",
+      "rows": 3,
+      "columns": 3
+    },
+    {
+      "id": "02-tops",
+      "labelJa": "上衣",
+      "sourceSheet": "sheets/02-tops.png",
+      "rows": 3,
+      "columns": 3
+    },
+    {
+      "id": "03-outerwear",
+      "labelJa": "アウター",
+      "sourceSheet": "sheets/03-outerwear.png",
+      "rows": 3,
+      "columns": 3
+    },
+    {
+      "id": "04-bottoms",
+      "labelJa": "下衣",
+      "sourceSheet": "sheets/04-bottoms.png",
+      "rows": 3,
+      "columns": 3
+    },
+    {
+      "id": "05-full-length",
+      "labelJa": "全身衣装",
+      "sourceSheet": "sheets/05-full-length.png",
+      "rows": 3,
+      "columns": 3
+    },
+    {
+      "id": "06-collars",
+      "labelJa": "襟",
+      "sourceSheet": "sheets/06-collars.png",
+      "rows": 3,
+      "columns": 3
+    },
+    {
+      "id": "07-sleeves",
+      "labelJa": "袖",
+      "sourceSheet": "sheets/07-sleeves.png",
+      "rows": 3,
+      "columns": 3
+    },
+    {
+      "id": "08-decoration",
+      "labelJa": "装飾",
+      "sourceSheet": "sheets/08-decoration.png",
+      "rows": 3,
+      "columns": 3
+    },
+    {
+      "id": "09-accessories",
+      "labelJa": "装身具",
+      "sourceSheet": "sheets/09-accessories.png",
+      "rows": 3,
+      "columns": 3
+    },
+    {
+      "id": "10-shoes-gloves",
+      "labelJa": "靴・手袋・腰小物",
+      "sourceSheet": "sheets/10-shoes-gloves.png",
+      "rows": 3,
+      "columns": 3
+    },
+    {
+      "id": "11-materials",
+      "labelJa": "生地・素材",
+      "sourceSheet": "sheets/11-materials.png",
+      "rows": 3,
+      "columns": 3
+    }
+  ],
+  "assets": [
+    {
+      "type": "styleDirection",
+      "id": "atelier_royal",
+      "key": "styleDirection:atelier_royal",
+      "labelJa": "王宮・貴族",
+      "image": "assets/styleDirection--atelier_royal.webp",
+      "sheetId": "01-style",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "styleDirection",
+      "id": "atelier_knight",
+      "key": "styleDirection:atelier_knight",
+      "labelJa": "軍装・騎士",
+      "image": "assets/styleDirection--atelier_knight.webp",
+      "sheetId": "01-style",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "styleDirection",
+      "id": "atelier_gothic",
+      "key": "styleDirection:atelier_gothic",
+      "labelJa": "ゴシック",
+      "image": "assets/styleDirection--atelier_gothic.webp",
+      "sheetId": "01-style",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "styleDirection",
+      "id": "atelier_magic",
+      "key": "styleDirection:atelier_magic",
+      "labelJa": "魔法・幻想",
+      "image": "assets/styleDirection--atelier_magic.webp",
+      "sheetId": "01-style",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "styleDirection",
+      "id": "atelier_eastern",
+      "key": "styleDirection:atelier_eastern",
+      "labelJa": "和風・東洋",
+      "image": "assets/styleDirection--atelier_eastern.webp",
+      "sheetId": "01-style",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "styleDirection",
+      "id": "atelier_gentleman",
+      "key": "styleDirection:atelier_gentleman",
+      "labelJa": "現代・紳士",
+      "image": "assets/styleDirection--atelier_gentleman.webp",
+      "sheetId": "01-style",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "styleDirection",
+      "id": "atelier_street",
+      "key": "styleDirection:atelier_street",
+      "labelJa": "ストリート",
+      "image": "assets/styleDirection--atelier_street.webp",
+      "sheetId": "01-style",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "styleDirection",
+      "id": "atelier_future",
+      "key": "styleDirection:atelier_future",
+      "labelJa": "近未来・SF",
+      "image": "assets/styleDirection--atelier_future.webp",
+      "sheetId": "01-style",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "styleDirection",
+      "id": "atelier_stage",
+      "key": "styleDirection:atelier_stage",
+      "labelJa": "舞台・中性的",
+      "image": "assets/styleDirection--atelier_stage.webp",
+      "sheetId": "01-style",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "dress_shirt",
+      "key": "garment:dress_shirt",
+      "labelJa": "ドレスシャツ",
+      "image": "assets/garment--dress_shirt.webp",
+      "sheetId": "02-tops",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "poet_shirt",
+      "key": "garment:poet_shirt",
+      "labelJa": "ポエットシャツ",
+      "image": "assets/garment--poet_shirt.webp",
+      "sheetId": "02-tops",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "pleated_front_shirt",
+      "key": "garment:pleated_front_shirt",
+      "labelJa": "プリーツ胸当てシャツ",
+      "image": "assets/garment--pleated_front_shirt.webp",
+      "sheetId": "02-tops",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "tailored_vest",
+      "key": "garment:tailored_vest",
+      "labelJa": "仕立てベスト",
+      "image": "assets/garment--tailored_vest.webp",
+      "sheetId": "02-tops",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "brocade_vest",
+      "key": "garment:brocade_vest",
+      "labelJa": "織柄ベスト",
+      "image": "assets/garment--brocade_vest.webp",
+      "sheetId": "02-tops",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_doublet",
+      "key": "garment:cb_doublet",
+      "labelJa": "ダブレット",
+      "image": "assets/garment--cb_doublet.webp",
+      "sheetId": "02-tops",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_tunic",
+      "key": "garment:cb_tunic",
+      "labelJa": "チュニック",
+      "image": "assets/garment--cb_tunic.webp",
+      "sheetId": "02-tops",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_sweater",
+      "key": "garment:cb_sweater",
+      "labelJa": "セーター・ニット",
+      "image": "assets/garment--cb_sweater.webp",
+      "sheetId": "02-tops",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_hoodie",
+      "key": "garment:cb_hoodie",
+      "labelJa": "パーカー",
+      "image": "assets/garment--cb_hoodie.webp",
+      "sheetId": "02-tops",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_jacket",
+      "key": "garment:cb_jacket",
+      "labelJa": "ジャケット",
+      "image": "assets/garment--cb_jacket.webp",
+      "sheetId": "03-outerwear",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_tailcoat",
+      "key": "garment:cb_tailcoat",
+      "labelJa": "燕尾服の上着",
+      "image": "assets/garment--cb_tailcoat.webp",
+      "sheetId": "03-outerwear",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "long_coat",
+      "key": "garment:long_coat",
+      "labelJa": "ロングコート",
+      "image": "assets/garment--long_coat.webp",
+      "sheetId": "03-outerwear",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_frock_coat",
+      "key": "garment:cb_frock_coat",
+      "labelJa": "フロックコート",
+      "image": "assets/garment--cb_frock_coat.webp",
+      "sheetId": "03-outerwear",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "sherwani",
+      "key": "garment:sherwani",
+      "labelJa": "シェルワニ",
+      "image": "assets/garment--sherwani.webp",
+      "sheetId": "03-outerwear",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_cape",
+      "key": "garment:cb_cape",
+      "labelJa": "ケープ",
+      "image": "assets/garment--cb_cape.webp",
+      "sheetId": "03-outerwear",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_cloak",
+      "key": "garment:cb_cloak",
+      "labelJa": "マント・外套",
+      "image": "assets/garment--cb_cloak.webp",
+      "sheetId": "03-outerwear",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_haori",
+      "key": "garment:cb_haori",
+      "labelJa": "羽織",
+      "image": "assets/garment--cb_haori.webp",
+      "sheetId": "03-outerwear",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_biker_jacket",
+      "key": "garment:cb_biker_jacket",
+      "labelJa": "ライダースジャケット",
+      "image": "assets/garment--cb_biker_jacket.webp",
+      "sheetId": "03-outerwear",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_trousers",
+      "key": "garment:cb_trousers",
+      "labelJa": "パンツ・トラウザーズ",
+      "image": "assets/garment--cb_trousers.webp",
+      "sheetId": "04-bottoms",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_jeans",
+      "key": "garment:cb_jeans",
+      "labelJa": "ジーンズ",
+      "image": "assets/garment--cb_jeans.webp",
+      "sheetId": "04-bottoms",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cargo_pants",
+      "key": "garment:cargo_pants",
+      "labelJa": "カーゴパンツ",
+      "image": "assets/garment--cargo_pants.webp",
+      "sheetId": "04-bottoms",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_breeches",
+      "key": "garment:cb_breeches",
+      "labelJa": "ブリーチズ（膝丈ズボン）",
+      "image": "assets/garment--cb_breeches.webp",
+      "sheetId": "04-bottoms",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_hakama",
+      "key": "garment:cb_hakama",
+      "labelJa": "袴",
+      "image": "assets/garment--cb_hakama.webp",
+      "sheetId": "04-bottoms",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_skirt",
+      "key": "garment:cb_skirt",
+      "labelJa": "スカート",
+      "image": "assets/garment--cb_skirt.webp",
+      "sheetId": "04-bottoms",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_kilt",
+      "key": "garment:cb_kilt",
+      "labelJa": "キルト",
+      "image": "assets/garment--cb_kilt.webp",
+      "sheetId": "04-bottoms",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "tailored_shorts",
+      "key": "garment:tailored_shorts",
+      "labelJa": "仕立てのよいショーツ",
+      "image": "assets/garment--tailored_shorts.webp",
+      "sheetId": "04-bottoms",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "joggers",
+      "key": "garment:joggers",
+      "labelJa": "ジョガーパンツ",
+      "image": "assets/garment--joggers.webp",
+      "sheetId": "04-bottoms",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cassock",
+      "key": "garment:cassock",
+      "labelJa": "カソック",
+      "image": "assets/garment--cassock.webp",
+      "sheetId": "05-full-length",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "mage_robe",
+      "key": "garment:mage_robe",
+      "labelJa": "魔術師のローブ",
+      "image": "assets/garment--mage_robe.webp",
+      "sheetId": "05-full-length",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "traveling_robe",
+      "key": "garment:traveling_robe",
+      "labelJa": "旅装ローブ",
+      "image": "assets/garment--traveling_robe.webp",
+      "sheetId": "05-full-length",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "kimono",
+      "key": "garment:kimono",
+      "labelJa": "着物",
+      "image": "assets/garment--kimono.webp",
+      "sheetId": "05-full-length",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "changshan",
+      "key": "garment:changshan",
+      "labelJa": "長衫",
+      "image": "assets/garment--changshan.webp",
+      "sheetId": "05-full-length",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "priest_robe",
+      "key": "garment:priest_robe",
+      "labelJa": "司祭風ローブ",
+      "image": "assets/garment--priest_robe.webp",
+      "sheetId": "05-full-length",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "cb_jumpsuit",
+      "key": "garment:cb_jumpsuit",
+      "labelJa": "ジャンプスーツ",
+      "image": "assets/garment--cb_jumpsuit.webp",
+      "sheetId": "05-full-length",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "hanfu",
+      "key": "garment:hanfu",
+      "labelJa": "漢服",
+      "image": "assets/garment--hanfu.webp",
+      "sheetId": "05-full-length",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "garment",
+      "id": "royal_uniform",
+      "key": "garment:royal_uniform",
+      "labelJa": "王族制服",
+      "image": "assets/garment--royal_uniform.webp",
+      "sheetId": "05-full-length",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "high_standing_collar",
+      "owner": "collar",
+      "axis": "shape",
+      "key": "partOption:collar:shape:high_standing_collar",
+      "labelJa": "立ち襟",
+      "image": "assets/partOption--collar--shape--high_standing_collar.webp",
+      "sheetId": "06-collars",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "point_collar",
+      "owner": "collar",
+      "axis": "shape",
+      "key": "partOption:collar:shape:point_collar",
+      "labelJa": "標準のシャツ襟",
+      "image": "assets/partOption--collar--shape--point_collar.webp",
+      "sheetId": "06-collars",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "ruffled_collar",
+      "owner": "collar",
+      "axis": "shape",
+      "key": "partOption:collar:shape:ruffled_collar",
+      "labelJa": "フリル襟",
+      "image": "assets/partOption--collar--shape--ruffled_collar.webp",
+      "sheetId": "06-collars",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "band_collar",
+      "owner": "collar",
+      "axis": "shape",
+      "key": "partOption:collar:shape:band_collar",
+      "labelJa": "バンドカラー",
+      "image": "assets/partOption--collar--shape--band_collar.webp",
+      "sheetId": "06-collars",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "mandarin_collar",
+      "owner": "collar",
+      "axis": "shape",
+      "key": "partOption:collar:shape:mandarin_collar",
+      "labelJa": "マンダリンカラー",
+      "image": "assets/partOption--collar--shape--mandarin_collar.webp",
+      "sheetId": "06-collars",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "wide_lapel",
+      "owner": "collar",
+      "axis": "shape",
+      "key": "partOption:collar:shape:wide_lapel",
+      "labelJa": "広いラペル",
+      "image": "assets/partOption--collar--shape--wide_lapel.webp",
+      "sheetId": "06-collars",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "notched_lapels",
+      "owner": "collar",
+      "axis": "shape",
+      "key": "partOption:collar:shape:notched_lapels",
+      "labelJa": "ノッチドラペル",
+      "image": "assets/partOption--collar--shape--notched_lapels.webp",
+      "sheetId": "06-collars",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "wing_collar",
+      "owner": "collar",
+      "axis": "shape",
+      "key": "partOption:collar:shape:wing_collar",
+      "labelJa": "ウィングカラー",
+      "image": "assets/partOption--collar--shape--wing_collar.webp",
+      "sheetId": "06-collars",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "open_collar",
+      "owner": "collar",
+      "axis": "shape",
+      "key": "partOption:collar:shape:open_collar",
+      "labelJa": "開襟",
+      "image": "assets/partOption--collar--shape--open_collar.webp",
+      "sheetId": "06-collars",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "bishop_sleeves",
+      "owner": "sleeves",
+      "axis": "shape",
+      "key": "partOption:sleeves:shape:bishop_sleeves",
+      "labelJa": "ビショップスリーブ",
+      "image": "assets/partOption--sleeves--shape--bishop_sleeves.webp",
+      "sheetId": "07-sleeves",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "bell_sleeves",
+      "owner": "sleeves",
+      "axis": "shape",
+      "key": "partOption:sleeves:shape:bell_sleeves",
+      "labelJa": "ベル袖",
+      "image": "assets/partOption--sleeves--shape--bell_sleeves.webp",
+      "sheetId": "07-sleeves",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "kimono_sleeves",
+      "owner": "sleeves",
+      "axis": "shape",
+      "key": "partOption:sleeves:shape:kimono_sleeves",
+      "labelJa": "身頃続きの広袖",
+      "image": "assets/partOption--sleeves--shape--kimono_sleeves.webp",
+      "sheetId": "07-sleeves",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "fitted_sleeves",
+      "owner": "sleeves",
+      "axis": "width",
+      "key": "partOption:sleeves:width:fitted_sleeves",
+      "labelJa": "体に沿う袖",
+      "image": "assets/partOption--sleeves--width--fitted_sleeves.webp",
+      "sheetId": "07-sleeves",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "puff_sleeves",
+      "owner": "sleeves",
+      "axis": "shape",
+      "key": "partOption:sleeves:shape:puff_sleeves",
+      "labelJa": "パフスリーブ",
+      "image": "assets/partOption--sleeves--shape--puff_sleeves.webp",
+      "sheetId": "07-sleeves",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "balloon_sleeves",
+      "owner": "sleeves",
+      "axis": "shape",
+      "key": "partOption:sleeves:shape:balloon_sleeves",
+      "labelJa": "バルーンスリーブ",
+      "image": "assets/partOption--sleeves--shape--balloon_sleeves.webp",
+      "sheetId": "07-sleeves",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "layered_sleeves",
+      "owner": "sleeves",
+      "axis": "structure",
+      "key": "partOption:sleeves:structure:layered_sleeves",
+      "labelJa": "重ね袖",
+      "image": "assets/partOption--sleeves--structure--layered_sleeves.webp",
+      "sheetId": "07-sleeves",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "slit_sleeves",
+      "owner": "sleeves",
+      "axis": "structure",
+      "key": "partOption:sleeves:structure:slit_sleeves",
+      "labelJa": "細いスリット入りの袖",
+      "image": "assets/partOption--sleeves--structure--slit_sleeves.webp",
+      "sheetId": "07-sleeves",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "partOption",
+      "id": "straight_sleeves",
+      "owner": "sleeves",
+      "axis": "width",
+      "key": "partOption:sleeves:width:straight_sleeves",
+      "labelJa": "まっすぐな袖",
+      "image": "assets/partOption--sleeves--width--straight_sleeves.webp",
+      "sheetId": "07-sleeves",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "decoration",
+      "id": "gold_embroidery",
+      "key": "decoration:gold_embroidery",
+      "labelJa": "金糸刺繍",
+      "image": "assets/decoration--gold_embroidery.webp",
+      "sheetId": "08-decoration",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "decoration",
+      "id": "lace_trim",
+      "key": "decoration:lace_trim",
+      "labelJa": "レース縁取り",
+      "image": "assets/decoration--lace_trim.webp",
+      "sheetId": "08-decoration",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "decoration",
+      "id": "braided_trim",
+      "key": "decoration:braided_trim",
+      "labelJa": "組紐飾り",
+      "image": "assets/decoration--braided_trim.webp",
+      "sheetId": "08-decoration",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "decoration",
+      "id": "aiguillettes",
+      "key": "decoration:aiguillettes",
+      "labelJa": "飾緒",
+      "image": "assets/decoration--aiguillettes.webp",
+      "sheetId": "08-decoration",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "decoration",
+      "id": "medals",
+      "key": "decoration:medals",
+      "labelJa": "勲章",
+      "image": "assets/decoration--medals.webp",
+      "sheetId": "08-decoration",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "decoration",
+      "id": "chain_details",
+      "key": "decoration:chain_details",
+      "labelJa": "鎖の意匠",
+      "image": "assets/decoration--chain_details.webp",
+      "sheetId": "08-decoration",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "decoration",
+      "id": "heraldic_panels",
+      "key": "decoration:heraldic_panels",
+      "labelJa": "抽象紋章のパネル",
+      "image": "assets/decoration--heraldic_panels.webp",
+      "sheetId": "08-decoration",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "decoration",
+      "id": "brass_buttons",
+      "key": "decoration:brass_buttons",
+      "labelJa": "真鍮ボタン",
+      "image": "assets/decoration--brass_buttons.webp",
+      "sheetId": "08-decoration",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "decoration",
+      "id": "ribbon_bow",
+      "key": "decoration:ribbon_bow",
+      "labelJa": "リボン",
+      "image": "assets/decoration--ribbon_bow.webp",
+      "sheetId": "08-decoration",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "cb_tie_cravat",
+      "owner": "cb_acc_tie",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_tie:type:cb_tie_cravat",
+      "labelJa": "クラバット",
+      "image": "assets/accessoryOption--cb_acc_tie--type--cb_tie_cravat.webp",
+      "sheetId": "09-accessories",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "cb_tie_ribbon",
+      "owner": "cb_acc_tie",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_tie:type:cb_tie_ribbon",
+      "labelJa": "リボンタイ",
+      "image": "assets/accessoryOption--cb_acc_tie--type--cb_tie_ribbon.webp",
+      "sheetId": "09-accessories",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "cb_neck_pendant",
+      "owner": "cb_acc_necklace",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_necklace:type:cb_neck_pendant",
+      "labelJa": "ペンダント",
+      "image": "assets/accessoryOption--cb_acc_necklace--type--cb_neck_pendant.webp",
+      "sheetId": "09-accessories",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "cb_ring_signet",
+      "owner": "cb_acc_ring",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_ring:type:cb_ring_signet",
+      "labelJa": "印台",
+      "image": "assets/accessoryOption--cb_acc_ring--type--cb_ring_signet.webp",
+      "sheetId": "09-accessories",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "cb_ear_drop",
+      "owner": "cb_acc_earrings",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_earrings:type:cb_ear_drop",
+      "labelJa": "しずく型",
+      "image": "assets/accessoryOption--cb_acc_earrings--type--cb_ear_drop.webp",
+      "sheetId": "09-accessories",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "cb_brooch_cameo",
+      "owner": "cb_acc_brooch",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_brooch:type:cb_brooch_cameo",
+      "labelJa": "カメオ",
+      "image": "assets/accessoryOption--cb_acc_brooch--type--cb_brooch_cameo.webp",
+      "sheetId": "09-accessories",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "cb_eye_monocle",
+      "owner": "cb_acc_eyewear",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_eyewear:type:cb_eye_monocle",
+      "labelJa": "モノクル",
+      "image": "assets/accessoryOption--cb_acc_eyewear--type--cb_eye_monocle.webp",
+      "sheetId": "09-accessories",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "circlet",
+      "owner": "cb_acc_headwear",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_headwear:type:circlet",
+      "labelJa": "サークレット",
+      "image": "assets/accessoryOption--cb_acc_headwear--type--circlet.webp",
+      "sheetId": "09-accessories",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "cb_belt_sash",
+      "owner": "cb_acc_belt",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_belt:type:cb_belt_sash",
+      "labelJa": "サッシュベルト",
+      "image": "assets/accessoryOption--cb_acc_belt--type--cb_belt_sash.webp",
+      "sheetId": "09-accessories",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "knee_high_boots",
+      "owner": "cb_acc_shoes",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_shoes:type:knee_high_boots",
+      "labelJa": "ロングブーツ",
+      "image": "assets/accessoryOption--cb_acc_shoes--type--knee_high_boots.webp",
+      "sheetId": "10-shoes-gloves",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "lace_up_boots",
+      "owner": "cb_acc_shoes",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_shoes:type:lace_up_boots",
+      "labelJa": "編み上げブーツ",
+      "image": "assets/accessoryOption--cb_acc_shoes--type--lace_up_boots.webp",
+      "sheetId": "10-shoes-gloves",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "cb_shoe_oxfords",
+      "owner": "cb_acc_shoes",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_shoes:type:cb_shoe_oxfords",
+      "labelJa": "オックスフォード",
+      "image": "assets/accessoryOption--cb_acc_shoes--type--cb_shoe_oxfords.webp",
+      "sheetId": "10-shoes-gloves",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "cb_shoe_loafers",
+      "owner": "cb_acc_shoes",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_shoes:type:cb_shoe_loafers",
+      "labelJa": "ローファー",
+      "image": "assets/accessoryOption--cb_acc_shoes--type--cb_shoe_loafers.webp",
+      "sheetId": "10-shoes-gloves",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "sneakers",
+      "owner": "cb_acc_shoes",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_shoes:type:sneakers",
+      "labelJa": "スニーカー",
+      "image": "assets/accessoryOption--cb_acc_shoes--type--sneakers.webp",
+      "sheetId": "10-shoes-gloves",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "geta",
+      "owner": "cb_acc_shoes",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_shoes:type:geta",
+      "labelJa": "下駄",
+      "image": "assets/accessoryOption--cb_acc_shoes--type--geta.webp",
+      "sheetId": "10-shoes-gloves",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "hand_gloves",
+      "owner": "cb_acc_gloves",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_gloves:type:hand_gloves",
+      "labelJa": "手袋",
+      "image": "assets/accessoryOption--cb_acc_gloves--type--hand_gloves.webp",
+      "sheetId": "10-shoes-gloves",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "hand_gauntlets",
+      "owner": "cb_acc_gloves",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_gloves:type:hand_gauntlets",
+      "labelJa": "ガントレット",
+      "image": "assets/accessoryOption--cb_acc_gloves--type--hand_gauntlets.webp",
+      "sheetId": "10-shoes-gloves",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "accessoryOption",
+      "id": "chain_belt",
+      "owner": "cb_acc_belt",
+      "axis": "type",
+      "key": "accessoryOption:cb_acc_belt:type:chain_belt",
+      "labelJa": "チェーンベルト",
+      "image": "assets/accessoryOption--cb_acc_belt--type--chain_belt.webp",
+      "sheetId": "10-shoes-gloves",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "material",
+      "id": "silk",
+      "key": "material:silk",
+      "labelJa": "絹",
+      "image": "assets/material--silk.webp",
+      "sheetId": "11-materials",
+      "row": 1,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "material",
+      "id": "velvet",
+      "key": "material:velvet",
+      "labelJa": "ベルベット",
+      "image": "assets/material--velvet.webp",
+      "sheetId": "11-materials",
+      "row": 1,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "material",
+      "id": "wool",
+      "key": "material:wool",
+      "labelJa": "ウール",
+      "image": "assets/material--wool.webp",
+      "sheetId": "11-materials",
+      "row": 1,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 0,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "material",
+      "id": "linen",
+      "key": "material:linen",
+      "labelJa": "リネン",
+      "image": "assets/material--linen.webp",
+      "sheetId": "11-materials",
+      "row": 2,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "material",
+      "id": "leather",
+      "key": "material:leather",
+      "labelJa": "革",
+      "image": "assets/material--leather.webp",
+      "sheetId": "11-materials",
+      "row": 2,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "material",
+      "id": "brocade",
+      "key": "material:brocade",
+      "labelJa": "錦・ブロケード",
+      "image": "assets/material--brocade.webp",
+      "sheetId": "11-materials",
+      "row": 2,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 418,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "material",
+      "id": "lace",
+      "key": "material:lace",
+      "labelJa": "レース",
+      "image": "assets/material--lace.webp",
+      "sheetId": "11-materials",
+      "row": 3,
+      "column": 1,
+      "sourceRect": {
+        "x": 0,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "material",
+      "id": "denim",
+      "key": "material:denim",
+      "labelJa": "デニム",
+      "image": "assets/material--denim.webp",
+      "sheetId": "11-materials",
+      "row": 3,
+      "column": 2,
+      "sourceRect": {
+        "x": 418,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    },
+    {
+      "type": "material",
+      "id": "satin",
+      "key": "material:satin",
+      "labelJa": "サテン",
+      "image": "assets/material--satin.webp",
+      "sheetId": "11-materials",
+      "row": 3,
+      "column": 3,
+      "sourceRect": {
+        "x": 836,
+        "y": 836,
+        "width": 418,
+        "height": 418
+      },
+      "width": 384,
+      "height": 384,
+      "exampleOnly": true
+    }
+  ]
+}

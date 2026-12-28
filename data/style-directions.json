@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "nyuriwossan/costume-builder",
+    "commit": "1f2345b7f1a907d32930d921d0464e080dc0765e",
+    "version": "v1.1.1",
+    "legacyRepository": "nyuriwossan/outfit-prompt-workshop",
+    "legacyCommit": "068b1892dc209afb300b8a4eddaa62f825f9f2e0"
+  },
+  "notesJa": "世界観と様式の推奨候補・パレット例。衣装候補は抽選重み付け用候補であり、全点を同時に着用するレシピではない。和風と中華などの文化区分は選択した世界観ごとに絞る。",
+  "styleDirections": [
+    {
+      "id": "atelier_royal",
+      "labelJa": "王宮・貴族",
+      "worldviewIds": [
+        "western_fantasy",
+        "historical_western"
+      ],
+      "styleIds": [
+        "royal",
+        "baroque",
+        "ceremonial"
+      ],
+      "preferGarmentIds": [
+        "royal_uniform",
+        "long_coat",
+        "brocade_vest",
+        "dress_shirt",
+        "cb_trousers",
+        "cb_tailcoat",
+        "tailcoat_suit"
+      ],
+      "preferMaterialIds": [
+        "brocade",
+        "silk",
+        "velvet",
+        "wool"
+      ],
+      "preferDecorationIds": [
+        "gold_embroidery",
+        "aiguillettes",
+        "epaulette_ornaments",
+        "heraldic_panels",
+        "brass_buttons"
+      ],
+      "palette": {
+        "primary": "deep_navy",
+        "secondary": "warm_ivory",
+        "accent": "burgundy",
+        "metal": "antique_gold",
+        "gem": "sapphire_blue"
+      }
+    },
+    {
+      "id": "atelier_knight",
+      "labelJa": "軍装・騎士",
+      "worldviewIds": [
+        "western_fantasy",
+        "historical_western"
+      ],
+      "styleIds": [
+        "military",
+        "ceremonial"
+      ],
+      "preferGarmentIds": [
+        "royal_uniform",
+        "cb_breastplate",
+        "quilted_gambeson",
+        "chainmail_tunic",
+        "cb_surcoat",
+        "cb_trousers",
+        "cb_breeches",
+        "lamellar_armor_set"
+      ],
+      "preferMaterialIds": [
+        "leather",
+        "wool",
+        "plate_armor",
+        "chainmail"
+      ],
+      "preferDecorationIds": [
+        "aiguillettes",
+        "medals",
+        "generic_badges",
+        "epaulette_ornaments",
+        "buckles"
+      ],
+      "palette": {
+        "primary": "deep_navy",
+        "secondary": "charcoal_gray",
+        "accent": "burgundy",
+        "metal": "polished_silver",
+        "gem": "ruby_red"
+      }
+    },
+    {
+      "id": "atelier_gothic",
+      "labelJa": "ゴシック",
+      "worldviewIds": [
+        "dark_fantasy",
+        "historical_western",
+        "urban_fantasy"
+      ],
+      "styleIds": [
+        "gothic",
+        "romantic_goth",
+        "victorian"
+      ],
+      "preferGarmentIds": [
+        "cb_frock_coat",
+        "cb_tailcoat",
+        "poet_shirt",
+        "brocade_vest",
+        "cassock",
+        "cb_cloak",
+        "cb_trousers",
+        "cb_skirt"
+      ],
+      "preferMaterialIds": [
+        "velvet",
+        "lace",
+        "silk",
+        "leather"
+      ],
+      "preferDecorationIds": [
+        "lace_trim",
+        "silver_embroidery",
+        "chain_details",
+        "cross_ornament",
+        "ribbon_bow"
+      ],
+      "palette": {
+        "primary": "jet_black",
+        "secondary": "burgundy",
+        "accent": "warm_ivory",
+        "metal": "oxidized_silver",
+        "gem": "garnet"
+      }
+    },
+    {
+      "id": "atelier_magic",
+      "labelJa": "魔法・幻想",
+      "worldviewIds": [
+        "western_fantasy",
+        "mythic_world",
+        "fairy_tale",
+        "academic_fantasy"
+      ],
+      "styleIds": [
+        "fantasy_adventurer",
+        "romantic",
+        "ceremonial"
+      ],
+      "preferGarmentIds": [
+        "mage_robe",
+        "traveling_robe",
+        "priest_robe",
+        "cb_cape",
+        "cb_cloak",
+        "cb_tunic",
+        "adventurer_outfit",
+        "elf_tunic_tights"
+      ],
+      "preferMaterialIds": [
+        "silk",
+        "linen",
+        "brocade",
+        "velvet"
+      ],
+      "preferDecorationIds": [
+        "gold_embroidery",
+        "moon_charms",
+        "star_charms",
+        "crystal_embroidery",
+        "tassels"
+      ],
+      "palette": {
+        "primary": "teal",
+        "secondary": "warm_ivory",
+        "accent": "forest_green",
+        "metal": "antique_gold",
+        "gem": "emerald_green"
+      }
+    },
+    {
+      "id": "atelier_eastern",
+      "labelJa": "和風・東洋",
+      "worldviewIds": [
+        "japanese",
+        "chinese"
+      ],
+      "styleIds": [
+        "classical",
+        "ceremonial"
+      ],
+      "preferGarmentIds": [
+        "kimono",
+        "cb_hakama",
+        "cb_haori",
+        "haori_hakama",
+        "changshan",
+        "hanfu",
+        "modern_chinese_outfit",
+        "kariginu"
+      ],
+      "preferMaterialIds": [
+        "silk",
+        "linen",
+        "brocade",
+        "cotton"
+      ],
+      "preferDecorationIds": [
+        "embroidery",
+        "knot_buttons",
+        "frog_closures",
+        "tassels"
+      ],
+      "palette": {
+        "primary": "deep_navy",
+        "secondary": "warm_ivory",
+        "accent": "deep_crimson",
+        "metal": "antique_gold",
+        "gem": "jade"
+      }
+    },
+    {
+      "id": "atelier_gentleman",
+      "labelJa": "現代・紳士",
+      "worldviewIds": [
+        "modern"
+      ],
+      "styleIds": [
+        "smart_casual",
+        "old_money",
+        "quiet_luxury",
+        "classical",
+        "minimal"
+      ],
+      "preferGarmentIds": [
+        "business_suit",
+        "tuxedo",
+        "dress_shirt",
+        "tailored_vest",
+        "cb_jacket",
+        "cb_trousers",
+        "cb_tailcoat",
+        "cb_sweater"
+      ],
+      "preferMaterialIds": [
+        "wool",
+        "cotton",
+        "silk",
+        "leather",
+        "cashmere"
+      ],
+      "preferDecorationIds": [
+        "decorative_buttons",
+        "piping",
+        "brass_buttons"
+      ],
+      "palette": {
+        "primary": "charcoal_gray",
+        "secondary": "pure_white",
+        "accent": "burgundy",
+        "metal": "antique_gold",
+        "gem": "onyx_black"
+      }
+    },
+    {
+      "id": "atelier_street",
+      "labelJa": "ストリート",
+      "worldviewIds": [
+        "modern",
+        "urban_fantasy"
+      ],
+      "styleIds": [
+        "street",
+        "casual",
+        "utility",
+        "grunge"
+      ],
+      "preferGarmentIds": [
+        "cb_hoodie",
+        "cargo_pants",
+        "cb_jeans",
+        "cb_tshirt",
+        "cb_bomber_jacket",
+        "cb_denim_jacket",
+        "joggers",
+        "hoodie_and_cargo"
+      ],
+      "preferMaterialIds": [
+        "cotton",
+        "denim",
+        "jersey",
+        "fleece",
+        "leather"
+      ],
+      "preferDecorationIds": [
+        "zippers",
+        "contrast_stitching",
+        "metal_studs",
+        "generic_badges"
+      ],
+      "palette": {
+        "primary": "sage_green",
+        "secondary": "warm_ivory",
+        "accent": "charcoal_gray",
+        "metal": "gunmetal",
+        "gem": "onyx_black"
+      }
+    },
+    {
+      "id": "atelier_future",
+      "labelJa": "近未来・SF",
+      "worldviewIds": [
+        "sci_fi",
+        "retro_future",
+        "post_apocalypse"
+      ],
+      "styleIds": [
+        "techwear",
+        "cyberpunk",
+        "futuristic",
+        "utility"
+      ],
+      "preferGarmentIds": [
+        "technical_anorak",
+        "armored_vest",
+        "cb_jumpsuit",
+        "flight_suit",
+        "cb_biker_jacket",
+        "cargo_pants",
+        "cb_leggings",
+        "light_combat_outfit"
+      ],
+      "preferMaterialIds": [
+        "nylon",
+        "neoprene",
+        "rubberized_fabric",
+        "polished_metal",
+        "leather"
+      ],
+      "preferDecorationIds": [
+        "reflective_tape",
+        "zippers",
+        "metal_plates",
+        "buckles"
+      ],
+      "palette": {
+        "primary": "charcoal_gray",
+        "secondary": "slate_gray",
+        "accent": "teal",
+        "metal": "gunmetal",
+        "gem": "aquamarine"
+      }
+    },
+    {
+      "id": "atelier_stage",
+      "labelJa": "舞台・中性的",
+      "worldviewIds": [
+        "modern",
+        "western_fantasy",
+        "urban_fantasy"
+      ],
+      "styleIds": [
+        "theatrical",
+        "idol_stage",
+        "avant_garde",
+        "romantic",
+        "lolita"
+      ],
+      "preferGarmentIds": [
+        "idol_stage_outfit",
+        "stage_magician_outfit",
+        "poet_shirt",
+        "cb_blouse",
+        "cb_bolero",
+        "brocade_vest",
+        "cb_skirt",
+        "culottes",
+        "cb_trousers"
+      ],
+      "preferMaterialIds": [
+        "satin",
+        "silk",
+        "lace",
+        "velvet",
+        "organza"
+      ],
+      "preferDecorationIds": [
+        "ribbon_bow",
+        "lace_trim",
+        "sequins",
+        "pearl_details",
+        "chain_details"
+      ],
+      "palette": {
+        "primary": "warm_ivory",
+        "secondary": "jet_black",
+        "accent": "burgundy",
+        "metal": "antique_gold",
+        "gem": "amethyst_violet"
+      }
+    }
+  ]
+}

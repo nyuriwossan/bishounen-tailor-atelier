@@ -1,0 +1,4362 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "nyuriwossan/costume-builder",
+    "commit": "1f2345b7f1a907d32930d921d0464e080dc0765e",
+    "version": "v1.1.1",
+    "legacyRepository": "nyuriwossan/outfit-prompt-workshop",
+    "legacyCommit": "068b1892dc209afb300b8a4eddaa62f825f9f2e0"
+  },
+  "worldviews": [
+    {
+      "id": "modern",
+      "labelJa": "現代",
+      "shortPrompt": "modern",
+      "detailedPrompt": "contemporary modern setting",
+      "tags": [
+        "modern",
+        "realistic"
+      ],
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "shirt_and_trousers"
+        ],
+        "materials": [
+          "cotton",
+          "wool"
+        ],
+        "styles": [
+          "contemporary"
+        ],
+        "silhouette": {
+          "fit": [
+            "regular_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "western_fantasy",
+      "labelJa": "西洋ファンタジー",
+      "shortPrompt": "fantasy",
+      "detailedPrompt": "western fantasy setting",
+      "tags": [
+        "fantasy",
+        "ornate"
+      ],
+      "recommended": {
+        "garments": [
+          "mage_robe",
+          "long_coat"
+        ],
+        "materials": [
+          "velvet",
+          "silk"
+        ],
+        "styles": [
+          "fantasy_adventurer"
+        ],
+        "decorations": [
+          "medallions"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "historical_western",
+      "labelJa": "歴史西洋風",
+      "shortPrompt": "historical european style",
+      "detailedPrompt": "historical european-inspired setting",
+      "tags": [
+        "historical",
+        "classical"
+      ],
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dark_fantasy",
+      "labelJa": "ダークファンタジー",
+      "shortPrompt": "dark fantasy",
+      "detailedPrompt": "dark fantasy setting",
+      "tags": [
+        "fantasy",
+        "dark",
+        "gothic"
+      ],
+      "recommended": {
+        "garments": [
+          "mage_robe",
+          "long_coat"
+        ],
+        "materials": [
+          "velvet",
+          "silk"
+        ],
+        "styles": [
+          "fantasy_adventurer"
+        ],
+        "decorations": [
+          "medallions"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "japanese",
+      "labelJa": "和風",
+      "shortPrompt": "japanese style",
+      "detailedPrompt": "japanese-inspired setting",
+      "tags": [
+        "japanese",
+        "traditional"
+      ],
+      "recommended": {
+        "garments": [
+          "priest_robe",
+          "royal_uniform"
+        ],
+        "materials": [
+          "brocade",
+          "silk"
+        ],
+        "styles": [
+          "ceremonial"
+        ],
+        "decorations": [
+          "silver_embroidery"
+        ],
+        "styling": [
+          "neatly_arranged"
+        ]
+      }
+    },
+    {
+      "id": "chinese",
+      "labelJa": "中華風",
+      "shortPrompt": "chinese style",
+      "detailedPrompt": "chinese-inspired setting",
+      "tags": [
+        "chinese",
+        "traditional"
+      ],
+      "recommended": {
+        "garments": [
+          "priest_robe",
+          "royal_uniform"
+        ],
+        "materials": [
+          "brocade",
+          "silk"
+        ],
+        "styles": [
+          "ceremonial"
+        ],
+        "decorations": [
+          "silver_embroidery"
+        ],
+        "styling": [
+          "neatly_arranged"
+        ]
+      }
+    },
+    {
+      "id": "sci_fi",
+      "labelJa": "近未来・SF",
+      "shortPrompt": "futuristic",
+      "detailedPrompt": "near-future science fiction setting",
+      "tags": [
+        "futuristic",
+        "techwear"
+      ],
+      "recommended": {
+        "garments": [
+          "long_coat",
+          "work_coveralls"
+        ],
+        "materials": [
+          "nylon",
+          "holographic_fabric"
+        ],
+        "styles": [
+          "futuristic"
+        ],
+        "parts": {
+          "construction_detail": [
+            "modular_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "fairy_tale",
+      "labelJa": "童話世界",
+      "shortPrompt": "fairy tale",
+      "detailedPrompt": "storybook fairy tale setting",
+      "tags": [
+        "fairy",
+        "storybook"
+      ],
+      "recommended": {
+        "garments": [
+          "cocktail_dress",
+          "cape_coat"
+        ],
+        "materials": [
+          "silk",
+          "crepe"
+        ],
+        "styles": [
+          "romantic"
+        ],
+        "parts": {
+          "construction_detail": [
+            "draped_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "urban_fantasy",
+      "labelJa": "都市幻想",
+      "shortPrompt": "urban fantasy",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "shirt_and_trousers"
+        ],
+        "materials": [
+          "cotton",
+          "wool"
+        ],
+        "styles": [
+          "contemporary"
+        ],
+        "silhouette": {
+          "fit": [
+            "regular_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "post_apocalypse",
+      "labelJa": "文明崩壊後",
+      "shortPrompt": "post apocalypse",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "retro_future",
+      "labelJa": "レトロフューチャー",
+      "shortPrompt": "retro future",
+      "recommended": {
+        "garments": [
+          "long_coat",
+          "work_coveralls"
+        ],
+        "materials": [
+          "nylon",
+          "holographic_fabric"
+        ],
+        "styles": [
+          "futuristic"
+        ],
+        "parts": {
+          "construction_detail": [
+            "modular_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mythic_world",
+      "labelJa": "神話世界",
+      "shortPrompt": "mythic world",
+      "recommended": {
+        "garments": [
+          "priest_robe",
+          "royal_uniform"
+        ],
+        "materials": [
+          "brocade",
+          "silk"
+        ],
+        "styles": [
+          "ceremonial"
+        ],
+        "decorations": [
+          "silver_embroidery"
+        ],
+        "styling": [
+          "neatly_arranged"
+        ]
+      }
+    },
+    {
+      "id": "ocean_fantasy",
+      "labelJa": "海洋幻想",
+      "shortPrompt": "ocean fantasy",
+      "recommended": {
+        "garments": [
+          "cocktail_dress",
+          "cape_coat"
+        ],
+        "materials": [
+          "silk",
+          "crepe"
+        ],
+        "styles": [
+          "romantic"
+        ],
+        "parts": {
+          "construction_detail": [
+            "draped_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "desert_fantasy",
+      "labelJa": "砂漠幻想",
+      "shortPrompt": "desert fantasy",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "academic_fantasy",
+      "labelJa": "学術幻想",
+      "shortPrompt": "academic fantasy",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "long_coat",
+          "mage_robe"
+        ],
+        "materials": [
+          "wool",
+          "tweed"
+        ],
+        "styles": [
+          "dark_academia"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ],
+          "collar": [
+            "notched_lapels"
+          ]
+        },
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "gothic",
+      "labelJa": "ゴシック",
+      "shortPrompt": "gothic",
+      "tags": [
+        "dark",
+        "ornate"
+      ],
+      "groupJa": "定番様式"
+    },
+    {
+      "id": "lolita",
+      "adjEn": "lolita",
+      "labelJa": "ロリータ",
+      "shortPrompt": "lolita fashion",
+      "tags": [
+        "frilled",
+        "ornate"
+      ],
+      "groupJa": "定番様式"
+    },
+    {
+      "id": "victorian",
+      "labelJa": "ヴィクトリアン",
+      "shortPrompt": "victorian",
+      "tags": [
+        "historical",
+        "ornate"
+      ],
+      "groupJa": "歴史・レトロ"
+    },
+    {
+      "id": "baroque",
+      "labelJa": "バロック",
+      "shortPrompt": "baroque",
+      "tags": [
+        "ornate",
+        "royal"
+      ],
+      "groupJa": "歴史・レトロ"
+    },
+    {
+      "id": "minimal",
+      "labelJa": "ミニマル",
+      "shortPrompt": "minimalist",
+      "tags": [
+        "plain"
+      ],
+      "groupJa": "定番様式"
+    },
+    {
+      "id": "maximalist",
+      "labelJa": "マキシマリスト",
+      "shortPrompt": "maximalist",
+      "tags": [
+        "ornate"
+      ],
+      "groupJa": "定番様式"
+    },
+    {
+      "id": "punk",
+      "labelJa": "パンク",
+      "shortPrompt": "punk",
+      "tags": [
+        "rough",
+        "dark"
+      ],
+      "groupJa": "定番様式"
+    },
+    {
+      "id": "techwear",
+      "labelJa": "テックウェア",
+      "shortPrompt": "techwear",
+      "tags": [
+        "futuristic",
+        "functional"
+      ],
+      "groupJa": "定番様式"
+    },
+    {
+      "id": "military",
+      "labelJa": "ミリタリー",
+      "shortPrompt": "military-style",
+      "tags": [
+        "functional",
+        "structured"
+      ],
+      "groupJa": "定番様式"
+    },
+    {
+      "id": "classical",
+      "adjEn": "classical",
+      "labelJa": "クラシカル",
+      "shortPrompt": "classical",
+      "tags": [
+        "draped",
+        "historical"
+      ],
+      "groupJa": "歴史・レトロ"
+    },
+    {
+      "id": "street",
+      "adjEn": "street",
+      "labelJa": "ストリート",
+      "shortPrompt": "streetwear",
+      "tags": [
+        "modern",
+        "casual"
+      ],
+      "groupJa": "定番様式"
+    },
+    {
+      "id": "royal",
+      "labelJa": "王族様式",
+      "shortPrompt": "royal",
+      "tags": [
+        "ornate",
+        "structured"
+      ],
+      "groupJa": "定番様式"
+    },
+    {
+      "id": "casual",
+      "labelJa": "カジュアル",
+      "shortPrompt": "casual",
+      "groupJa": "現代",
+      "tags": [
+        "modern"
+      ]
+    },
+    {
+      "id": "smart_casual",
+      "labelJa": "スマートカジュアル",
+      "shortPrompt": "smart casual",
+      "groupJa": "現代",
+      "tags": [
+        "modern"
+      ]
+    },
+    {
+      "id": "contemporary",
+      "labelJa": "コンテンポラリー",
+      "shortPrompt": "contemporary",
+      "groupJa": "現代",
+      "tags": [
+        "modern"
+      ]
+    },
+    {
+      "id": "preppy",
+      "labelJa": "プレッピー",
+      "shortPrompt": "preppy",
+      "groupJa": "現代",
+      "tags": [
+        "modern"
+      ]
+    },
+    {
+      "id": "workwear",
+      "labelJa": "ワークウェア",
+      "shortPrompt": "workwear-inspired",
+      "groupJa": "現代",
+      "tags": [
+        "modern"
+      ]
+    },
+    {
+      "id": "utility",
+      "labelJa": "ユーティリティ",
+      "shortPrompt": "utility-style",
+      "groupJa": "現代",
+      "tags": [
+        "modern"
+      ]
+    },
+    {
+      "id": "resort",
+      "labelJa": "リゾート",
+      "shortPrompt": "resort-style",
+      "groupJa": "現代",
+      "tags": [
+        "modern"
+      ]
+    },
+    {
+      "id": "athleisure",
+      "labelJa": "アスレジャー",
+      "shortPrompt": "athleisure",
+      "groupJa": "現代",
+      "tags": [
+        "modern"
+      ]
+    },
+    {
+      "id": "sports_inspired",
+      "labelJa": "スポーツ風",
+      "shortPrompt": "sports-inspired",
+      "groupJa": "現代",
+      "tags": [
+        "modern"
+      ]
+    },
+    {
+      "id": "old_money",
+      "labelJa": "オールドマネー風",
+      "shortPrompt": "old-money-inspired",
+      "groupJa": "現代",
+      "tags": [
+        "modern"
+      ]
+    },
+    {
+      "id": "quiet_luxury",
+      "labelJa": "控えめな上質感",
+      "shortPrompt": "quiet-luxury-inspired",
+      "groupJa": "現代",
+      "tags": [
+        "modern"
+      ]
+    },
+    {
+      "id": "grunge",
+      "labelJa": "グランジ",
+      "shortPrompt": "grunge",
+      "groupJa": "サブカル・創作",
+      "tags": [
+        "creative"
+      ]
+    },
+    {
+      "id": "romantic_goth",
+      "labelJa": "ロマンティックゴス",
+      "shortPrompt": "romantic goth",
+      "groupJa": "サブカル・創作",
+      "tags": [
+        "creative"
+      ]
+    },
+    {
+      "id": "cyberpunk",
+      "labelJa": "サイバーパンク",
+      "shortPrompt": "cyberpunk",
+      "groupJa": "サブカル・創作",
+      "tags": [
+        "creative"
+      ]
+    },
+    {
+      "id": "steampunk",
+      "labelJa": "スチームパンク",
+      "shortPrompt": "steampunk",
+      "groupJa": "サブカル・創作",
+      "tags": [
+        "creative"
+      ]
+    },
+    {
+      "id": "dieselpunk",
+      "labelJa": "ディーゼルパンク",
+      "shortPrompt": "dieselpunk",
+      "groupJa": "サブカル・創作",
+      "tags": [
+        "creative"
+      ]
+    },
+    {
+      "id": "futuristic",
+      "labelJa": "未来的",
+      "shortPrompt": "futuristic",
+      "groupJa": "サブカル・創作",
+      "tags": [
+        "creative"
+      ]
+    },
+    {
+      "id": "avant_garde",
+      "labelJa": "アヴァンギャルド",
+      "shortPrompt": "avant-garde",
+      "groupJa": "サブカル・創作",
+      "tags": [
+        "creative"
+      ]
+    },
+    {
+      "id": "dark_academia",
+      "labelJa": "ダークアカデミア",
+      "shortPrompt": "dark academia",
+      "groupJa": "学術・自然",
+      "tags": [
+        "soft"
+      ]
+    },
+    {
+      "id": "light_academia",
+      "labelJa": "ライトアカデミア",
+      "shortPrompt": "light academia",
+      "groupJa": "学術・自然",
+      "tags": [
+        "soft"
+      ]
+    },
+    {
+      "id": "cottagecore",
+      "labelJa": "コテージコア",
+      "shortPrompt": "cottagecore",
+      "groupJa": "学術・自然",
+      "tags": [
+        "soft"
+      ]
+    },
+    {
+      "id": "fairycore",
+      "labelJa": "フェアリーコア",
+      "shortPrompt": "fairycore",
+      "groupJa": "学術・自然",
+      "tags": [
+        "soft"
+      ]
+    },
+    {
+      "id": "forest",
+      "labelJa": "森を思わせる様式",
+      "shortPrompt": "forest-inspired",
+      "groupJa": "学術・自然",
+      "tags": [
+        "soft"
+      ]
+    },
+    {
+      "id": "botanical",
+      "labelJa": "ボタニカル",
+      "shortPrompt": "botanical",
+      "groupJa": "学術・自然",
+      "tags": [
+        "soft"
+      ]
+    },
+    {
+      "id": "nautical",
+      "labelJa": "ノーティカル",
+      "shortPrompt": "nautical",
+      "groupJa": "学術・自然",
+      "tags": [
+        "soft"
+      ]
+    },
+    {
+      "id": "edwardian",
+      "labelJa": "エドワーディアン風",
+      "shortPrompt": "Edwardian-inspired",
+      "groupJa": "歴史・レトロ",
+      "tags": [
+        "historical"
+      ]
+    },
+    {
+      "id": "art_nouveau",
+      "labelJa": "アールヌーヴォー風",
+      "shortPrompt": "Art Nouveau-inspired",
+      "groupJa": "歴史・レトロ",
+      "tags": [
+        "historical"
+      ]
+    },
+    {
+      "id": "art_deco",
+      "labelJa": "アールデコ風",
+      "shortPrompt": "Art Deco-inspired",
+      "groupJa": "歴史・レトロ",
+      "tags": [
+        "historical"
+      ]
+    },
+    {
+      "id": "fifties",
+      "labelJa": "1950年代風",
+      "shortPrompt": "1950s-inspired",
+      "groupJa": "歴史・レトロ",
+      "tags": [
+        "historical"
+      ]
+    },
+    {
+      "id": "sixties",
+      "labelJa": "1960年代風",
+      "shortPrompt": "1960s-inspired",
+      "groupJa": "歴史・レトロ",
+      "tags": [
+        "historical"
+      ]
+    },
+    {
+      "id": "seventies",
+      "labelJa": "1970年代風",
+      "shortPrompt": "1970s-inspired",
+      "groupJa": "歴史・レトロ",
+      "tags": [
+        "historical"
+      ]
+    },
+    {
+      "id": "eighties",
+      "labelJa": "1980年代風",
+      "shortPrompt": "1980s-inspired",
+      "groupJa": "歴史・レトロ",
+      "tags": [
+        "historical"
+      ]
+    },
+    {
+      "id": "nineties",
+      "labelJa": "1990年代風",
+      "shortPrompt": "1990s-inspired",
+      "groupJa": "歴史・レトロ",
+      "tags": [
+        "historical"
+      ]
+    },
+    {
+      "id": "y2k",
+      "labelJa": "Y2K風",
+      "shortPrompt": "Y2K-inspired",
+      "groupJa": "歴史・レトロ",
+      "tags": [
+        "historical"
+      ]
+    },
+    {
+      "id": "retro",
+      "labelJa": "レトロ",
+      "shortPrompt": "retro",
+      "groupJa": "歴史・レトロ",
+      "tags": [
+        "historical"
+      ]
+    },
+    {
+      "id": "vintage",
+      "labelJa": "ヴィンテージ風",
+      "shortPrompt": "vintage-inspired",
+      "groupJa": "歴史・レトロ",
+      "tags": [
+        "historical"
+      ]
+    },
+    {
+      "id": "bohemian",
+      "labelJa": "ボヘミアン",
+      "shortPrompt": "bohemian",
+      "groupJa": "舞台・雰囲気",
+      "tags": [
+        "ornate"
+      ]
+    },
+    {
+      "id": "romantic",
+      "labelJa": "ロマンティック",
+      "shortPrompt": "romantic",
+      "groupJa": "舞台・雰囲気",
+      "tags": [
+        "ornate"
+      ]
+    },
+    {
+      "id": "ceremonial",
+      "labelJa": "儀礼的",
+      "shortPrompt": "ceremonial",
+      "groupJa": "舞台・雰囲気",
+      "tags": [
+        "ornate"
+      ]
+    },
+    {
+      "id": "theatrical",
+      "labelJa": "演劇的",
+      "shortPrompt": "theatrical",
+      "groupJa": "舞台・雰囲気",
+      "tags": [
+        "ornate"
+      ]
+    },
+    {
+      "id": "idol_stage",
+      "labelJa": "アイドルステージ風",
+      "shortPrompt": "idol-stage",
+      "groupJa": "舞台・雰囲気",
+      "tags": [
+        "ornate"
+      ]
+    },
+    {
+      "id": "fantasy_adventurer",
+      "labelJa": "幻想冒険者風",
+      "shortPrompt": "fantasy-adventurer",
+      "groupJa": "舞台・雰囲気",
+      "tags": [
+        "ornate"
+      ]
+    }
+  ],
+  "styling": [
+    {
+      "id": "sleeves_rolled_up",
+      "labelJa": "袖をまくる",
+      "shortPrompt": "sleeves rolled up",
+      "detailFragment": "the sleeves rolled up",
+      "requiresFeature": "sleeves",
+      "exclusiveGroup": "sleeve_wear",
+      "groupJa": "袖"
+    },
+    {
+      "id": "sleeves_pushed_up",
+      "labelJa": "袖をたくし上げる",
+      "shortPrompt": "sleeves pushed up",
+      "detailFragment": "the sleeves pushed up",
+      "requiresFeature": "sleeves",
+      "exclusiveGroup": "sleeve_wear",
+      "groupJa": "袖"
+    },
+    {
+      "id": "cuffs_folded_back",
+      "labelJa": "袖口を折り返す",
+      "shortPrompt": "cuffs folded back",
+      "detailFragment": "the cuffs folded back",
+      "requiresFeature": "cuffs",
+      "exclusiveGroup": "sleeve_wear",
+      "groupJa": "袖"
+    },
+    {
+      "id": "fully_tucked",
+      "labelJa": "全て裾を入れる",
+      "shortPrompt": "top fully tucked in",
+      "detailFragment": "the top fully tucked in",
+      "requiresFeature": "tuckable",
+      "exclusiveGroup": "tucking",
+      "groupJa": "トップス"
+    },
+    {
+      "id": "half_tucked",
+      "labelJa": "片側だけ裾を入れる",
+      "shortPrompt": "shirt half-tucked",
+      "detailFragment": "the shirt half-tucked",
+      "requiresFeature": "shirt_tuckable",
+      "exclusiveGroup": "tucking",
+      "groupJa": "トップス"
+    },
+    {
+      "id": "loosely_tucked",
+      "labelJa": "ゆるく裾を入れる",
+      "shortPrompt": "top loosely tucked",
+      "detailFragment": "the top loosely tucked",
+      "requiresFeature": "tuckable",
+      "exclusiveGroup": "tucking",
+      "groupJa": "トップス"
+    },
+    {
+      "id": "untucked",
+      "labelJa": "裾を出す",
+      "shortPrompt": "top untucked",
+      "detailFragment": "the top untucked",
+      "requiresFeature": "tuckable",
+      "exclusiveGroup": "tucking",
+      "groupJa": "トップス"
+    },
+    {
+      "id": "partially_unbuttoned",
+      "labelJa": "ボタンを一部外す",
+      "shortPrompt": "partially unbuttoned",
+      "detailFragment": "some buttons left undone",
+      "requiresFeature": "buttons",
+      "exclusiveGroup": "buttoning",
+      "groupJa": "トップス"
+    },
+    {
+      "id": "fully_buttoned",
+      "labelJa": "ボタンを全て留める",
+      "shortPrompt": "fully buttoned",
+      "detailFragment": "all buttons fastened",
+      "requiresFeature": "buttons",
+      "exclusiveGroup": "buttoning",
+      "groupJa": "トップス"
+    },
+    {
+      "id": "top_button_undone",
+      "labelJa": "一番上のボタンを外す",
+      "shortPrompt": "top button undone",
+      "detailFragment": "the top button undone",
+      "requiresFeature": "buttons",
+      "exclusiveGroup": "buttoning",
+      "groupJa": "トップス"
+    },
+    {
+      "id": "collar_loosened",
+      "labelJa": "襟元をゆるめる",
+      "shortPrompt": "collar loosened",
+      "detailFragment": "the collar loosened",
+      "requiresFeature": "collar",
+      "exclusiveGroup": "collar_wear",
+      "groupJa": "襟・ネクタイ"
+    },
+    {
+      "id": "collar_turned_up",
+      "labelJa": "襟を立てる",
+      "shortPrompt": "collar turned up",
+      "detailFragment": "the collar turned up",
+      "requiresFeature": "collar",
+      "exclusiveGroup": "collar_wear",
+      "groupJa": "襟・ネクタイ"
+    },
+    {
+      "id": "tie_loosened",
+      "labelJa": "ネクタイをゆるめる",
+      "shortPrompt": "tie loosened",
+      "detailFragment": "the tie loosened",
+      "requiresFeature": "tie",
+      "exclusiveGroup": "tie_wear",
+      "groupJa": "襟・ネクタイ"
+    },
+    {
+      "id": "tie_neatly_fastened",
+      "labelJa": "ネクタイを整える",
+      "shortPrompt": "tie neatly fastened",
+      "detailFragment": "the tie neatly fastened",
+      "requiresFeature": "tie",
+      "exclusiveGroup": "tie_wear",
+      "groupJa": "襟・ネクタイ"
+    },
+    {
+      "id": "jacket_worn_open",
+      "labelJa": "ジャケットを開ける",
+      "shortPrompt": "jacket worn open",
+      "detailFragment": "the jacket worn open",
+      "requiresFeature": "jacket",
+      "exclusiveGroup": "outer_wear",
+      "groupJa": "アウター"
+    },
+    {
+      "id": "coat_worn_open",
+      "labelJa": "コートを開ける",
+      "shortPrompt": "coat worn open",
+      "detailFragment": "the coat worn open",
+      "requiresFeature": "coat",
+      "exclusiveGroup": "outer_wear",
+      "groupJa": "アウター"
+    },
+    {
+      "id": "cardigan_worn_open",
+      "labelJa": "カーディガンを開ける",
+      "shortPrompt": "cardigan worn open",
+      "detailFragment": "the cardigan worn open",
+      "requiresFeature": "cardigan",
+      "exclusiveGroup": "outer_wear",
+      "groupJa": "アウター"
+    },
+    {
+      "id": "jacket_draped",
+      "labelJa": "ジャケットを肩掛け",
+      "shortPrompt": "jacket draped over the shoulders",
+      "detailFragment": "the jacket draped over the shoulders",
+      "requiresFeature": "jacket",
+      "exclusiveGroup": "outer_wear",
+      "groupJa": "アウター"
+    },
+    {
+      "id": "coat_draped",
+      "labelJa": "コートを肩掛け",
+      "shortPrompt": "coat draped over the shoulders",
+      "detailFragment": "the coat draped over the shoulders",
+      "requiresFeature": "coat",
+      "exclusiveGroup": "outer_wear",
+      "groupJa": "アウター"
+    },
+    {
+      "id": "jacket_tied_at_waist",
+      "labelJa": "ジャケットを腰に結ぶ",
+      "shortPrompt": "jacket tied around the waist",
+      "detailFragment": "the jacket tied around the waist",
+      "requiresFeature": "jacket",
+      "exclusiveGroup": "outer_wear",
+      "groupJa": "アウター"
+    },
+    {
+      "id": "casually_layered",
+      "labelJa": "気軽に重ね着",
+      "shortPrompt": "casually layered",
+      "detailFragment": "casually arranged layers",
+      "requiresFeature": "layers",
+      "exclusiveGroup": "layer_wear",
+      "groupJa": "レイヤー"
+    },
+    {
+      "id": "visible_underlayer",
+      "labelJa": "下の衣服を見せる",
+      "shortPrompt": "visible underlayer",
+      "detailFragment": "a visible underlayer",
+      "requiresFeature": "layers",
+      "exclusiveGroup": "layer_wear",
+      "groupJa": "レイヤー"
+    },
+    {
+      "id": "loosely_layered",
+      "labelJa": "ゆるく重ね着",
+      "shortPrompt": "loosely layered",
+      "detailFragment": "loosely arranged layers",
+      "requiresFeature": "layers",
+      "exclusiveGroup": "layer_wear",
+      "groupJa": "レイヤー"
+    },
+    {
+      "id": "layer_hanging_open",
+      "labelJa": "一枚を開いたまま",
+      "shortPrompt": "one layer hanging open",
+      "detailFragment": "one layer hanging open",
+      "requiresFeature": "open_layer",
+      "exclusiveGroup": "layer_wear",
+      "groupJa": "レイヤー"
+    },
+    {
+      "id": "scarf_loosely_wrapped",
+      "labelJa": "スカーフをゆるく巻く",
+      "shortPrompt": "scarf loosely wrapped",
+      "detailFragment": "the scarf loosely wrapped",
+      "requiresFeature": "scarf",
+      "exclusiveGroup": "scarf_wear",
+      "groupJa": "スカーフ・フード"
+    },
+    {
+      "id": "scarf_draped",
+      "labelJa": "スカーフを首に垂らす",
+      "shortPrompt": "scarf draped around the neck",
+      "detailFragment": "the scarf draped around the neck",
+      "requiresFeature": "scarf",
+      "exclusiveGroup": "scarf_wear",
+      "groupJa": "スカーフ・フード"
+    },
+    {
+      "id": "hood_up",
+      "labelJa": "フードをかぶる",
+      "shortPrompt": "hood worn up",
+      "detailFragment": "the hood worn up",
+      "requiresFeature": "hood",
+      "exclusiveGroup": "hood_wear",
+      "groupJa": "スカーフ・フード"
+    },
+    {
+      "id": "hood_down",
+      "labelJa": "フードを下ろす",
+      "shortPrompt": "hood worn down",
+      "detailFragment": "the hood worn down",
+      "requiresFeature": "hood",
+      "exclusiveGroup": "hood_wear",
+      "groupJa": "スカーフ・フード"
+    },
+    {
+      "id": "belt_loose",
+      "labelJa": "ベルトをゆるく留める",
+      "shortPrompt": "belt loosely fastened",
+      "detailFragment": "the belt loosely fastened",
+      "requiresFeature": "belt",
+      "exclusiveGroup": "belt_wear",
+      "groupJa": "その他"
+    },
+    {
+      "id": "sash_loose",
+      "labelJa": "帯をゆるく結ぶ",
+      "shortPrompt": "sash loosely tied",
+      "detailFragment": "the sash loosely tied",
+      "requiresFeature": "sash",
+      "exclusiveGroup": "sash_wear",
+      "groupJa": "その他"
+    },
+    {
+      "id": "asymmetrically_worn",
+      "labelJa": "左右をずらして着る",
+      "shortPrompt": "asymmetrically worn",
+      "detailFragment": "an asymmetrically arranged outfit",
+      "requiresFeature": "",
+      "exclusiveGroup": "arrangement",
+      "groupJa": "その他"
+    },
+    {
+      "id": "disheveled",
+      "labelJa": "意図的に着崩す",
+      "shortPrompt": "deliberately disheveled styling",
+      "detailFragment": "deliberately disheveled styling",
+      "requiresFeature": "",
+      "exclusiveGroup": "arrangement",
+      "groupJa": "その他"
+    },
+    {
+      "id": "neatly_arranged",
+      "labelJa": "きちんと整えて着る",
+      "shortPrompt": "neatly arranged styling",
+      "detailFragment": "neatly arranged styling",
+      "requiresFeature": "",
+      "exclusiveGroup": "arrangement",
+      "groupJa": "その他"
+    },
+    {
+      "id": "casually_worn",
+      "labelJa": "気軽に着る",
+      "shortPrompt": "casually worn",
+      "detailFragment": "casually arranged clothing",
+      "requiresFeature": "",
+      "exclusiveGroup": "arrangement",
+      "groupJa": "その他"
+    }
+  ],
+  "eras": [
+    {
+      "id": "ancient",
+      "labelJa": "古代",
+      "shortPrompt": "ancient",
+      "recommended": {
+        "garments": [
+          "priest_robe",
+          "royal_uniform"
+        ],
+        "materials": [
+          "brocade",
+          "silk"
+        ],
+        "styles": [
+          "ceremonial"
+        ],
+        "decorations": [
+          "silver_embroidery"
+        ],
+        "styling": [
+          "neatly_arranged"
+        ]
+      }
+    },
+    {
+      "id": "medieval",
+      "labelJa": "中世",
+      "shortPrompt": "medieval",
+      "recommended": {
+        "garments": [
+          "mage_robe",
+          "long_coat"
+        ],
+        "materials": [
+          "velvet",
+          "silk"
+        ],
+        "styles": [
+          "fantasy_adventurer"
+        ],
+        "decorations": [
+          "medallions"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "renaissance",
+      "labelJa": "ルネサンス",
+      "shortPrompt": "renaissance",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "baroque_era",
+      "labelJa": "バロック期",
+      "shortPrompt": "baroque era",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "victorian_era",
+      "labelJa": "ヴィクトリア朝",
+      "shortPrompt": "victorian era",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "long_coat",
+          "mage_robe"
+        ],
+        "materials": [
+          "wool",
+          "tweed"
+        ],
+        "styles": [
+          "dark_academia"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ],
+          "collar": [
+            "notched_lapels"
+          ]
+        },
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "early_showa",
+      "labelJa": "大正・昭和初期",
+      "shortPrompt": "taisho era",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "long_coat",
+          "mage_robe"
+        ],
+        "materials": [
+          "wool",
+          "tweed"
+        ],
+        "styles": [
+          "dark_academia"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ],
+          "collar": [
+            "notched_lapels"
+          ]
+        },
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "contemporary",
+      "labelJa": "現代",
+      "shortPrompt": "contemporary",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "shirt_and_trousers"
+        ],
+        "materials": [
+          "cotton",
+          "wool"
+        ],
+        "styles": [
+          "contemporary"
+        ],
+        "silhouette": {
+          "fit": [
+            "regular_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "near_future",
+      "labelJa": "近未来",
+      "shortPrompt": "near-future",
+      "recommended": {
+        "garments": [
+          "long_coat",
+          "work_coveralls"
+        ],
+        "materials": [
+          "nylon",
+          "holographic_fabric"
+        ],
+        "styles": [
+          "futuristic"
+        ],
+        "parts": {
+          "construction_detail": [
+            "modular_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "classical_period",
+      "labelJa": "古典期",
+      "shortPrompt": "classical period",
+      "recommended": {
+        "garments": [
+          "priest_robe",
+          "royal_uniform"
+        ],
+        "materials": [
+          "brocade",
+          "silk"
+        ],
+        "styles": [
+          "ceremonial"
+        ],
+        "decorations": [
+          "silver_embroidery"
+        ],
+        "styling": [
+          "neatly_arranged"
+        ]
+      }
+    },
+    {
+      "id": "rococo_era",
+      "labelJa": "ロココ期",
+      "shortPrompt": "rococo era",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "regency",
+      "labelJa": "リージェンシー",
+      "shortPrompt": "regency",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "belle_epoque",
+      "labelJa": "ベル・エポック",
+      "shortPrompt": "belle epoque",
+      "recommended": {
+        "garments": [
+          "cocktail_dress",
+          "cape_coat"
+        ],
+        "materials": [
+          "silk",
+          "crepe"
+        ],
+        "styles": [
+          "romantic"
+        ],
+        "parts": {
+          "construction_detail": [
+            "draped_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "edwardian_era",
+      "labelJa": "エドワーディアン",
+      "shortPrompt": "edwardian era",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "long_coat",
+          "mage_robe"
+        ],
+        "materials": [
+          "wool",
+          "tweed"
+        ],
+        "styles": [
+          "dark_academia"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ],
+          "collar": [
+            "notched_lapels"
+          ]
+        },
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nineteen_twenties",
+      "labelJa": "1920年代",
+      "shortPrompt": "nineteen twenties",
+      "recommended": {
+        "garments": [
+          "stage_magician_outfit",
+          "idol_stage_outfit"
+        ],
+        "materials": [
+          "satin",
+          "taffeta"
+        ],
+        "styles": [
+          "theatrical"
+        ],
+        "decorations": [
+          "sequins"
+        ],
+        "silhouette": {
+          "upperVolume": [
+            "structured"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nineteen_thirties",
+      "labelJa": "1930年代",
+      "shortPrompt": "nineteen thirties",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "shirt_and_trousers"
+        ],
+        "materials": [
+          "cotton",
+          "wool"
+        ],
+        "styles": [
+          "contemporary"
+        ],
+        "silhouette": {
+          "fit": [
+            "regular_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nineteen_forties",
+      "labelJa": "1940年代",
+      "shortPrompt": "nineteen forties",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "light_combat_outfit"
+        ],
+        "materials": [
+          "twill",
+          "wool"
+        ],
+        "styles": [
+          "military"
+        ],
+        "decorations": [
+          "buckles"
+        ],
+        "silhouette": {
+          "fit": [
+            "structured_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nineteen_fifties",
+      "labelJa": "1950年代",
+      "shortPrompt": "nineteen fifties",
+      "recommended": {
+        "garments": [
+          "cocktail_dress",
+          "cape_coat"
+        ],
+        "materials": [
+          "silk",
+          "crepe"
+        ],
+        "styles": [
+          "romantic"
+        ],
+        "parts": {
+          "construction_detail": [
+            "draped_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nineteen_sixties",
+      "labelJa": "1960年代",
+      "shortPrompt": "nineteen sixties",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "shirt_and_trousers"
+        ],
+        "materials": [
+          "cotton",
+          "wool"
+        ],
+        "styles": [
+          "contemporary"
+        ],
+        "silhouette": {
+          "fit": [
+            "regular_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nineteen_seventies",
+      "labelJa": "1970年代",
+      "shortPrompt": "nineteen seventies",
+      "recommended": {
+        "garments": [
+          "cocktail_dress",
+          "cape_coat"
+        ],
+        "materials": [
+          "silk",
+          "crepe"
+        ],
+        "styles": [
+          "romantic"
+        ],
+        "parts": {
+          "construction_detail": [
+            "draped_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nineteen_eighties",
+      "labelJa": "1980年代",
+      "shortPrompt": "nineteen eighties",
+      "recommended": {
+        "garments": [
+          "stage_magician_outfit",
+          "idol_stage_outfit"
+        ],
+        "materials": [
+          "satin",
+          "taffeta"
+        ],
+        "styles": [
+          "theatrical"
+        ],
+        "decorations": [
+          "sequins"
+        ],
+        "silhouette": {
+          "upperVolume": [
+            "structured"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nineteen_nineties",
+      "labelJa": "1990年代",
+      "shortPrompt": "nineteen nineties",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "shirt_and_trousers"
+        ],
+        "materials": [
+          "cotton",
+          "wool"
+        ],
+        "styles": [
+          "contemporary"
+        ],
+        "silhouette": {
+          "fit": [
+            "regular_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "y2k_era",
+      "labelJa": "Y2K",
+      "shortPrompt": "y2k era",
+      "recommended": {
+        "garments": [
+          "long_coat",
+          "work_coveralls"
+        ],
+        "materials": [
+          "nylon",
+          "holographic_fabric"
+        ],
+        "styles": [
+          "futuristic"
+        ],
+        "parts": {
+          "construction_detail": [
+            "modular_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "far_future",
+      "labelJa": "遠未来",
+      "shortPrompt": "far future",
+      "recommended": {
+        "garments": [
+          "long_coat",
+          "work_coveralls"
+        ],
+        "materials": [
+          "nylon",
+          "holographic_fabric"
+        ],
+        "styles": [
+          "futuristic"
+        ],
+        "parts": {
+          "construction_detail": [
+            "modular_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "retro_future_era",
+      "labelJa": "レトロフューチャー",
+      "shortPrompt": "retro future era",
+      "recommended": {
+        "garments": [
+          "long_coat",
+          "work_coveralls"
+        ],
+        "materials": [
+          "nylon",
+          "holographic_fabric"
+        ],
+        "styles": [
+          "futuristic"
+        ],
+        "parts": {
+          "construction_detail": [
+            "modular_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "timeless_fantasy",
+      "labelJa": "時代不詳ファンタジー",
+      "shortPrompt": "timeless fantasy",
+      "recommended": {
+        "garments": [
+          "mage_robe",
+          "long_coat"
+        ],
+        "materials": [
+          "velvet",
+          "silk"
+        ],
+        "styles": [
+          "fantasy_adventurer"
+        ],
+        "decorations": [
+          "medallions"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        }
+      }
+    }
+  ],
+  "occasions": [
+    {
+      "id": "daily",
+      "labelJa": "日常",
+      "shortPrompt": "everyday wear",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "shirt_and_trousers"
+        ],
+        "materials": [
+          "cotton",
+          "wool"
+        ],
+        "styles": [
+          "contemporary"
+        ],
+        "silhouette": {
+          "fit": [
+            "regular_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "work",
+      "labelJa": "仕事",
+      "shortPrompt": "workwear",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "ceremonial",
+      "labelJa": "式典",
+      "shortPrompt": "ceremonial",
+      "recommended": {
+        "garments": [
+          "priest_robe",
+          "royal_uniform"
+        ],
+        "materials": [
+          "brocade",
+          "silk"
+        ],
+        "styles": [
+          "ceremonial"
+        ],
+        "decorations": [
+          "silver_embroidery"
+        ],
+        "styling": [
+          "neatly_arranged"
+        ]
+      }
+    },
+    {
+      "id": "battle",
+      "labelJa": "戦闘",
+      "shortPrompt": "combat-ready",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "light_combat_outfit"
+        ],
+        "materials": [
+          "twill",
+          "wool"
+        ],
+        "styles": [
+          "military"
+        ],
+        "decorations": [
+          "buckles"
+        ],
+        "silhouette": {
+          "fit": [
+            "structured_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ritual",
+      "labelJa": "儀式",
+      "shortPrompt": "ritual",
+      "recommended": {
+        "garments": [
+          "priest_robe",
+          "royal_uniform"
+        ],
+        "materials": [
+          "brocade",
+          "silk"
+        ],
+        "styles": [
+          "ceremonial"
+        ],
+        "decorations": [
+          "silver_embroidery"
+        ],
+        "styling": [
+          "neatly_arranged"
+        ]
+      }
+    },
+    {
+      "id": "party",
+      "labelJa": "祝祭・パーティー",
+      "shortPrompt": "festive",
+      "recommended": {
+        "garments": [
+          "stage_magician_outfit",
+          "idol_stage_outfit"
+        ],
+        "materials": [
+          "satin",
+          "taffeta"
+        ],
+        "styles": [
+          "theatrical"
+        ],
+        "decorations": [
+          "sequins"
+        ],
+        "silhouette": {
+          "upperVolume": [
+            "structured"
+          ]
+        }
+      }
+    },
+    {
+      "id": "travel",
+      "labelJa": "旅",
+      "shortPrompt": "travel-worn",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "rest",
+      "labelJa": "休息・私室",
+      "shortPrompt": "private indoor",
+      "recommended": {
+        "garments": [
+          "cocktail_dress",
+          "cape_coat"
+        ],
+        "materials": [
+          "silk",
+          "crepe"
+        ],
+        "styles": [
+          "romantic"
+        ],
+        "parts": {
+          "construction_detail": [
+            "draped_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "beach",
+      "labelJa": "海・プール",
+      "shortPrompt": "beachside",
+      "recommended": {
+        "garments": [
+          "cocktail_dress",
+          "cape_coat"
+        ],
+        "materials": [
+          "silk",
+          "crepe"
+        ],
+        "styles": [
+          "romantic"
+        ],
+        "parts": {
+          "construction_detail": [
+            "draped_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "school",
+      "labelJa": "通学",
+      "shortPrompt": "school",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "shirt_and_trousers"
+        ],
+        "materials": [
+          "cotton",
+          "wool"
+        ],
+        "styles": [
+          "contemporary"
+        ],
+        "silhouette": {
+          "fit": [
+            "regular_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "exploration",
+      "labelJa": "探索",
+      "shortPrompt": "exploration",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "expedition",
+      "labelJa": "遠征",
+      "shortPrompt": "expedition",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "voyage",
+      "labelJa": "航海",
+      "shortPrompt": "voyage",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "duel",
+      "labelJa": "決闘",
+      "shortPrompt": "duel",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "light_combat_outfit"
+        ],
+        "materials": [
+          "twill",
+          "wool"
+        ],
+        "styles": [
+          "military"
+        ],
+        "decorations": [
+          "buckles"
+        ],
+        "silhouette": {
+          "fit": [
+            "structured_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "guard_duty",
+      "labelJa": "護衛任務",
+      "shortPrompt": "guard duty",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "light_combat_outfit"
+        ],
+        "materials": [
+          "twill",
+          "wool"
+        ],
+        "styles": [
+          "military"
+        ],
+        "decorations": [
+          "buckles"
+        ],
+        "silhouette": {
+          "fit": [
+            "structured_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "infiltration",
+      "labelJa": "潜入",
+      "shortPrompt": "infiltration",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "investigation",
+      "labelJa": "捜査",
+      "shortPrompt": "investigation",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "long_coat",
+          "mage_robe"
+        ],
+        "materials": [
+          "wool",
+          "tweed"
+        ],
+        "styles": [
+          "dark_academia"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ],
+          "collar": [
+            "notched_lapels"
+          ]
+        },
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "festival_occasion",
+      "labelJa": "祭礼",
+      "shortPrompt": "festival occasion",
+      "recommended": {
+        "garments": [
+          "priest_robe",
+          "royal_uniform"
+        ],
+        "materials": [
+          "brocade",
+          "silk"
+        ],
+        "styles": [
+          "ceremonial"
+        ],
+        "decorations": [
+          "silver_embroidery"
+        ],
+        "styling": [
+          "neatly_arranged"
+        ]
+      }
+    },
+    {
+      "id": "coronation_occasion",
+      "labelJa": "戴冠式",
+      "shortPrompt": "coronation occasion",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ball",
+      "labelJa": "舞踏会",
+      "shortPrompt": "ball",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "banquet",
+      "labelJa": "晩餐会",
+      "shortPrompt": "banquet",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "masked_ball",
+      "labelJa": "仮面舞踏会",
+      "shortPrompt": "masked ball",
+      "recommended": {
+        "garments": [
+          "stage_magician_outfit",
+          "idol_stage_outfit"
+        ],
+        "materials": [
+          "satin",
+          "taffeta"
+        ],
+        "styles": [
+          "theatrical"
+        ],
+        "decorations": [
+          "sequins"
+        ],
+        "silhouette": {
+          "upperVolume": [
+            "structured"
+          ]
+        }
+      }
+    },
+    {
+      "id": "funeral",
+      "labelJa": "葬送",
+      "shortPrompt": "funeral",
+      "recommended": {
+        "garments": [
+          "priest_robe",
+          "royal_uniform"
+        ],
+        "materials": [
+          "brocade",
+          "silk"
+        ],
+        "styles": [
+          "ceremonial"
+        ],
+        "decorations": [
+          "silver_embroidery"
+        ],
+        "styling": [
+          "neatly_arranged"
+        ]
+      }
+    },
+    {
+      "id": "mourning",
+      "labelJa": "喪",
+      "shortPrompt": "mourning",
+      "recommended": {
+        "garments": [
+          "priest_robe",
+          "royal_uniform"
+        ],
+        "materials": [
+          "brocade",
+          "silk"
+        ],
+        "styles": [
+          "ceremonial"
+        ],
+        "decorations": [
+          "silver_embroidery"
+        ],
+        "styling": [
+          "neatly_arranged"
+        ]
+      }
+    },
+    {
+      "id": "wedding",
+      "labelJa": "結婚式",
+      "shortPrompt": "wedding",
+      "recommended": {
+        "garments": [
+          "cocktail_dress",
+          "cape_coat"
+        ],
+        "materials": [
+          "silk",
+          "crepe"
+        ],
+        "styles": [
+          "romantic"
+        ],
+        "parts": {
+          "construction_detail": [
+            "draped_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "parade_occasion",
+      "labelJa": "パレード",
+      "shortPrompt": "parade occasion",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "light_combat_outfit"
+        ],
+        "materials": [
+          "twill",
+          "wool"
+        ],
+        "styles": [
+          "military"
+        ],
+        "decorations": [
+          "buckles"
+        ],
+        "silhouette": {
+          "fit": [
+            "structured_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "stage_occasion",
+      "labelJa": "舞台",
+      "shortPrompt": "stage occasion",
+      "recommended": {
+        "garments": [
+          "stage_magician_outfit",
+          "idol_stage_outfit"
+        ],
+        "materials": [
+          "satin",
+          "taffeta"
+        ],
+        "styles": [
+          "theatrical"
+        ],
+        "decorations": [
+          "sequins"
+        ],
+        "silhouette": {
+          "upperVolume": [
+            "structured"
+          ]
+        }
+      }
+    },
+    {
+      "id": "concert_occasion",
+      "labelJa": "コンサート",
+      "shortPrompt": "concert occasion",
+      "recommended": {
+        "garments": [
+          "stage_magician_outfit",
+          "idol_stage_outfit"
+        ],
+        "materials": [
+          "satin",
+          "taffeta"
+        ],
+        "styles": [
+          "theatrical"
+        ],
+        "decorations": [
+          "sequins"
+        ],
+        "silhouette": {
+          "upperVolume": [
+            "structured"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dance_performance",
+      "labelJa": "ダンス公演",
+      "shortPrompt": "dance performance",
+      "recommended": {
+        "garments": [
+          "stage_magician_outfit",
+          "idol_stage_outfit"
+        ],
+        "materials": [
+          "satin",
+          "taffeta"
+        ],
+        "styles": [
+          "theatrical"
+        ],
+        "decorations": [
+          "sequins"
+        ],
+        "silhouette": {
+          "upperVolume": [
+            "structured"
+          ]
+        }
+      }
+    },
+    {
+      "id": "diplomacy",
+      "labelJa": "外交",
+      "shortPrompt": "diplomacy",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pilgrimage",
+      "labelJa": "巡礼",
+      "shortPrompt": "pilgrimage",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "research",
+      "labelJa": "研究",
+      "shortPrompt": "research",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "long_coat",
+          "mage_robe"
+        ],
+        "materials": [
+          "wool",
+          "tweed"
+        ],
+        "styles": [
+          "dark_academia"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ],
+          "collar": [
+            "notched_lapels"
+          ]
+        },
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "outdoors",
+      "labelJa": "野外活動",
+      "shortPrompt": "outdoors",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "tea_party",
+      "labelJa": "茶会",
+      "shortPrompt": "tea party",
+      "recommended": {
+        "garments": [
+          "cocktail_dress",
+          "cape_coat"
+        ],
+        "materials": [
+          "silk",
+          "crepe"
+        ],
+        "styles": [
+          "romantic"
+        ],
+        "parts": {
+          "construction_detail": [
+            "draped_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "court_event",
+      "labelJa": "宮廷行事",
+      "shortPrompt": "court event",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    }
+  ],
+  "seasons": [
+    {
+      "id": "spring",
+      "labelJa": "春",
+      "shortPrompt": "spring"
+    },
+    {
+      "id": "summer",
+      "labelJa": "夏",
+      "shortPrompt": "summer"
+    },
+    {
+      "id": "autumn",
+      "labelJa": "秋",
+      "shortPrompt": "autumn"
+    },
+    {
+      "id": "winter",
+      "labelJa": "冬",
+      "shortPrompt": "winter"
+    }
+  ],
+  "roles": [
+    {
+      "id": "commoner",
+      "labelJa": "市井の人",
+      "shortPrompt": "commoner",
+      "recommendedWorldviews": [
+        "modern",
+        "fairy_tale"
+      ],
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "student",
+      "adjEn": "school",
+      "labelJa": "学生",
+      "shortPrompt": "student",
+      "recommendedWorldviews": [
+        "modern"
+      ],
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "long_coat",
+          "mage_robe"
+        ],
+        "materials": [
+          "wool",
+          "tweed"
+        ],
+        "styles": [
+          "dark_academia"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ],
+          "collar": [
+            "notched_lapels"
+          ]
+        },
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "office_worker",
+      "labelJa": "会社員",
+      "shortPrompt": "office worker",
+      "recommendedWorldviews": [
+        "modern"
+      ],
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "shirt_and_trousers"
+        ],
+        "materials": [
+          "cotton",
+          "wool"
+        ],
+        "styles": [
+          "contemporary"
+        ],
+        "silhouette": {
+          "fit": [
+            "regular_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "royal_prince",
+      "adjEn": "royal",
+      "labelJa": "王族",
+      "shortPrompt": "royal",
+      "recommendedWorldviews": [
+        "western_fantasy",
+        "historical_western"
+      ],
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "noble",
+      "adjEn": "noble",
+      "labelJa": "貴族",
+      "shortPrompt": "noble",
+      "recommendedWorldviews": [
+        "western_fantasy",
+        "historical_western"
+      ],
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "maid",
+      "adjEn": "maid",
+      "labelJa": "メイド・執事",
+      "shortPrompt": "maid",
+      "recommendedWorldviews": [
+        "historical_western",
+        "dark_fantasy"
+      ],
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "shirt_and_trousers"
+        ],
+        "materials": [
+          "cotton",
+          "wool"
+        ],
+        "styles": [
+          "contemporary"
+        ],
+        "silhouette": {
+          "fit": [
+            "regular_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "officer",
+      "adjEn": "officer",
+      "labelJa": "軍人・将校",
+      "shortPrompt": "military officer",
+      "recommendedWorldviews": [
+        "historical_western",
+        "sci_fi"
+      ],
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "light_combat_outfit"
+        ],
+        "materials": [
+          "twill",
+          "wool"
+        ],
+        "styles": [
+          "military"
+        ],
+        "decorations": [
+          "buckles"
+        ],
+        "silhouette": {
+          "fit": [
+            "structured_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "knight",
+      "adjEn": "knight",
+      "labelJa": "騎士",
+      "shortPrompt": "knight",
+      "recommendedWorldviews": [
+        "western_fantasy"
+      ],
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "light_combat_outfit"
+        ],
+        "materials": [
+          "twill",
+          "wool"
+        ],
+        "styles": [
+          "military"
+        ],
+        "decorations": [
+          "buckles"
+        ],
+        "silhouette": {
+          "fit": [
+            "structured_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cleric",
+      "adjEn": "clerical",
+      "labelJa": "聖職者",
+      "shortPrompt": "cleric",
+      "recommendedWorldviews": [
+        "western_fantasy",
+        "dark_fantasy"
+      ],
+      "recommended": {
+        "garments": [
+          "priest_robe",
+          "royal_uniform"
+        ],
+        "materials": [
+          "brocade",
+          "silk"
+        ],
+        "styles": [
+          "ceremonial"
+        ],
+        "decorations": [
+          "silver_embroidery"
+        ],
+        "styling": [
+          "neatly_arranged"
+        ]
+      }
+    },
+    {
+      "id": "mage",
+      "adjEn": "mage",
+      "labelJa": "魔術師",
+      "shortPrompt": "mage",
+      "recommendedWorldviews": [
+        "western_fantasy",
+        "dark_fantasy"
+      ],
+      "recommended": {
+        "garments": [
+          "mage_robe",
+          "long_coat"
+        ],
+        "materials": [
+          "velvet",
+          "silk"
+        ],
+        "styles": [
+          "fantasy_adventurer"
+        ],
+        "decorations": [
+          "medallions"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "adventurer",
+      "adjEn": "adventurer",
+      "labelJa": "冒険者",
+      "shortPrompt": "adventurer",
+      "recommendedWorldviews": [
+        "western_fantasy"
+      ],
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "assassin",
+      "adjEn": "assassin",
+      "labelJa": "暗殺者",
+      "shortPrompt": "assassin",
+      "recommendedWorldviews": [
+        "dark_fantasy",
+        "sci_fi"
+      ],
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "light_combat_outfit"
+        ],
+        "materials": [
+          "twill",
+          "wool"
+        ],
+        "styles": [
+          "military"
+        ],
+        "decorations": [
+          "buckles"
+        ],
+        "silhouette": {
+          "fit": [
+            "structured_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shrine_maiden",
+      "adjEn": "shrine maiden",
+      "labelJa": "神職・巫女",
+      "shortPrompt": "shrine attendant",
+      "recommendedWorldviews": [
+        "japanese"
+      ],
+      "recommended": {
+        "garments": [
+          "priest_robe",
+          "royal_uniform"
+        ],
+        "materials": [
+          "brocade",
+          "silk"
+        ],
+        "styles": [
+          "ceremonial"
+        ],
+        "decorations": [
+          "silver_embroidery"
+        ],
+        "styling": [
+          "neatly_arranged"
+        ]
+      }
+    },
+    {
+      "id": "courtier_cn",
+      "adjEn": "courtly",
+      "labelJa": "宮廷人（中華風）",
+      "shortPrompt": "imperial courtier",
+      "recommendedWorldviews": [
+        "chinese"
+      ],
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "idol",
+      "adjEn": "stage",
+      "labelJa": "舞台衣装・アイドル",
+      "shortPrompt": "stage performer",
+      "recommendedWorldviews": [
+        "modern",
+        "sci_fi"
+      ],
+      "recommended": {
+        "garments": [
+          "stage_magician_outfit",
+          "idol_stage_outfit"
+        ],
+        "materials": [
+          "satin",
+          "taffeta"
+        ],
+        "styles": [
+          "theatrical"
+        ],
+        "decorations": [
+          "sequins"
+        ],
+        "silhouette": {
+          "upperVolume": [
+            "structured"
+          ]
+        }
+      }
+    },
+    {
+      "id": "traveler",
+      "adjEn": "traveler",
+      "labelJa": "旅人",
+      "shortPrompt": "traveler",
+      "recommendedWorldviews": [
+        "western_fantasy",
+        "fairy_tale"
+      ],
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "monarch",
+      "labelJa": "君主",
+      "shortPrompt": "monarch",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "heir",
+      "labelJa": "王位継承者",
+      "shortPrompt": "heir",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "courtier",
+      "labelJa": "宮廷人",
+      "shortPrompt": "courtier",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "diplomat",
+      "labelJa": "外交官",
+      "shortPrompt": "diplomat",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "envoy",
+      "labelJa": "使節",
+      "shortPrompt": "envoy",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chamberlain",
+      "labelJa": "侍従",
+      "shortPrompt": "chamberlain",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "ball_gown"
+        ],
+        "materials": [
+          "silk",
+          "brocade"
+        ],
+        "styles": [
+          "royal"
+        ],
+        "decorations": [
+          "gold_embroidery"
+        ],
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "royal_guard",
+      "labelJa": "近衛",
+      "shortPrompt": "royal guard",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "light_combat_outfit"
+        ],
+        "materials": [
+          "twill",
+          "wool"
+        ],
+        "styles": [
+          "military"
+        ],
+        "decorations": [
+          "buckles"
+        ],
+        "silhouette": {
+          "fit": [
+            "structured_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "commander",
+      "labelJa": "指揮官",
+      "shortPrompt": "commander",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "light_combat_outfit"
+        ],
+        "materials": [
+          "twill",
+          "wool"
+        ],
+        "styles": [
+          "military"
+        ],
+        "decorations": [
+          "buckles"
+        ],
+        "silhouette": {
+          "fit": [
+            "structured_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mercenary",
+      "labelJa": "傭兵",
+      "shortPrompt": "mercenary",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "light_combat_outfit"
+        ],
+        "materials": [
+          "twill",
+          "wool"
+        ],
+        "styles": [
+          "military"
+        ],
+        "decorations": [
+          "buckles"
+        ],
+        "silhouette": {
+          "fit": [
+            "structured_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ranger",
+      "labelJa": "レンジャー",
+      "shortPrompt": "ranger",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "hunter",
+      "labelJa": "狩人",
+      "shortPrompt": "hunter",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "bodyguard",
+      "labelJa": "護衛",
+      "shortPrompt": "bodyguard",
+      "recommended": {
+        "garments": [
+          "royal_uniform",
+          "light_combat_outfit"
+        ],
+        "materials": [
+          "twill",
+          "wool"
+        ],
+        "styles": [
+          "military"
+        ],
+        "decorations": [
+          "buckles"
+        ],
+        "silhouette": {
+          "fit": [
+            "structured_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "witch",
+      "labelJa": "魔女",
+      "shortPrompt": "witch",
+      "recommended": {
+        "garments": [
+          "mage_robe",
+          "long_coat"
+        ],
+        "materials": [
+          "velvet",
+          "silk"
+        ],
+        "styles": [
+          "fantasy_adventurer"
+        ],
+        "decorations": [
+          "medallions"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "alchemist",
+      "labelJa": "錬金術師",
+      "shortPrompt": "alchemist",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "long_coat",
+          "mage_robe"
+        ],
+        "materials": [
+          "wool",
+          "tweed"
+        ],
+        "styles": [
+          "dark_academia"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ],
+          "collar": [
+            "notched_lapels"
+          ]
+        },
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "summoner",
+      "labelJa": "召喚士",
+      "shortPrompt": "summoner",
+      "recommended": {
+        "garments": [
+          "mage_robe",
+          "long_coat"
+        ],
+        "materials": [
+          "velvet",
+          "silk"
+        ],
+        "styles": [
+          "fantasy_adventurer"
+        ],
+        "decorations": [
+          "medallions"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shaman",
+      "labelJa": "呪術師",
+      "shortPrompt": "shaman",
+      "recommended": {
+        "garments": [
+          "mage_robe",
+          "long_coat"
+        ],
+        "materials": [
+          "velvet",
+          "silk"
+        ],
+        "styles": [
+          "fantasy_adventurer"
+        ],
+        "decorations": [
+          "medallions"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "oracle_role",
+      "labelJa": "神託者",
+      "shortPrompt": "oracle role",
+      "recommended": {
+        "garments": [
+          "priest_robe",
+          "royal_uniform"
+        ],
+        "materials": [
+          "brocade",
+          "silk"
+        ],
+        "styles": [
+          "ceremonial"
+        ],
+        "decorations": [
+          "silver_embroidery"
+        ],
+        "styling": [
+          "neatly_arranged"
+        ]
+      }
+    },
+    {
+      "id": "healer",
+      "labelJa": "治癒師",
+      "shortPrompt": "healer",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "necromancer",
+      "labelJa": "ネクロマンサー",
+      "shortPrompt": "necromancer",
+      "recommended": {
+        "garments": [
+          "mage_robe",
+          "long_coat"
+        ],
+        "materials": [
+          "velvet",
+          "silk"
+        ],
+        "styles": [
+          "fantasy_adventurer"
+        ],
+        "decorations": [
+          "medallions"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        }
+      }
+    },
+    {
+      "id": "scholar",
+      "labelJa": "学者",
+      "shortPrompt": "scholar",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "long_coat",
+          "mage_robe"
+        ],
+        "materials": [
+          "wool",
+          "tweed"
+        ],
+        "styles": [
+          "dark_academia"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ],
+          "collar": [
+            "notched_lapels"
+          ]
+        },
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "researcher",
+      "labelJa": "研究者",
+      "shortPrompt": "researcher",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "long_coat",
+          "mage_robe"
+        ],
+        "materials": [
+          "wool",
+          "tweed"
+        ],
+        "styles": [
+          "dark_academia"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ],
+          "collar": [
+            "notched_lapels"
+          ]
+        },
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "librarian",
+      "labelJa": "図書館員",
+      "shortPrompt": "librarian",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "long_coat",
+          "mage_robe"
+        ],
+        "materials": [
+          "wool",
+          "tweed"
+        ],
+        "styles": [
+          "dark_academia"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ],
+          "collar": [
+            "notched_lapels"
+          ]
+        },
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "apothecary",
+      "labelJa": "薬師",
+      "shortPrompt": "apothecary",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "doctor",
+      "labelJa": "医師",
+      "shortPrompt": "doctor",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "shirt_and_trousers"
+        ],
+        "materials": [
+          "cotton",
+          "wool"
+        ],
+        "styles": [
+          "contemporary"
+        ],
+        "silhouette": {
+          "fit": [
+            "regular_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "engineer",
+      "labelJa": "技師",
+      "shortPrompt": "engineer",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "mechanic",
+      "labelJa": "機械士",
+      "shortPrompt": "mechanic",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "inventor",
+      "labelJa": "発明家",
+      "shortPrompt": "inventor",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "long_coat",
+          "mage_robe"
+        ],
+        "materials": [
+          "wool",
+          "tweed"
+        ],
+        "styles": [
+          "dark_academia"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ],
+          "collar": [
+            "notched_lapels"
+          ]
+        },
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "astronomer",
+      "labelJa": "天文学者",
+      "shortPrompt": "astronomer",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "long_coat",
+          "mage_robe"
+        ],
+        "materials": [
+          "wool",
+          "tweed"
+        ],
+        "styles": [
+          "dark_academia"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ],
+          "collar": [
+            "notched_lapels"
+          ]
+        },
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "merchant",
+      "labelJa": "商人",
+      "shortPrompt": "merchant",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "shirt_and_trousers"
+        ],
+        "materials": [
+          "cotton",
+          "wool"
+        ],
+        "styles": [
+          "contemporary"
+        ],
+        "silhouette": {
+          "fit": [
+            "regular_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sailor",
+      "labelJa": "船乗り",
+      "shortPrompt": "sailor",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "navigator",
+      "labelJa": "航海士",
+      "shortPrompt": "navigator",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "artisan",
+      "labelJa": "職人",
+      "shortPrompt": "artisan",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "tailor",
+      "labelJa": "仕立て屋",
+      "shortPrompt": "tailor",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "shirt_and_trousers"
+        ],
+        "materials": [
+          "cotton",
+          "wool"
+        ],
+        "styles": [
+          "contemporary"
+        ],
+        "silhouette": {
+          "fit": [
+            "regular_fit"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chef",
+      "labelJa": "料理人",
+      "shortPrompt": "chef",
+      "recommended": {
+        "garments": [
+          "traveling_robe",
+          "adventurer_outfit",
+          "work_coveralls"
+        ],
+        "materials": [
+          "linen",
+          "canvas"
+        ],
+        "styles": [
+          "utility"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ]
+        },
+        "styling": [
+          "casually_worn"
+        ]
+      }
+    },
+    {
+      "id": "actor",
+      "labelJa": "舞台俳優",
+      "shortPrompt": "actor",
+      "recommended": {
+        "garments": [
+          "stage_magician_outfit",
+          "idol_stage_outfit"
+        ],
+        "materials": [
+          "satin",
+          "taffeta"
+        ],
+        "styles": [
+          "theatrical"
+        ],
+        "decorations": [
+          "sequins"
+        ],
+        "silhouette": {
+          "upperVolume": [
+            "structured"
+          ]
+        }
+      }
+    },
+    {
+      "id": "dancer",
+      "labelJa": "ダンサー",
+      "shortPrompt": "dancer",
+      "recommended": {
+        "garments": [
+          "stage_magician_outfit",
+          "idol_stage_outfit"
+        ],
+        "materials": [
+          "satin",
+          "taffeta"
+        ],
+        "styles": [
+          "theatrical"
+        ],
+        "decorations": [
+          "sequins"
+        ],
+        "silhouette": {
+          "upperVolume": [
+            "structured"
+          ]
+        }
+      }
+    },
+    {
+      "id": "musician",
+      "labelJa": "音楽家",
+      "shortPrompt": "musician",
+      "recommended": {
+        "garments": [
+          "stage_magician_outfit",
+          "idol_stage_outfit"
+        ],
+        "materials": [
+          "satin",
+          "taffeta"
+        ],
+        "styles": [
+          "theatrical"
+        ],
+        "decorations": [
+          "sequins"
+        ],
+        "silhouette": {
+          "upperVolume": [
+            "structured"
+          ]
+        }
+      }
+    },
+    {
+      "id": "illusionist",
+      "labelJa": "奇術師",
+      "shortPrompt": "illusionist",
+      "recommended": {
+        "garments": [
+          "stage_magician_outfit",
+          "idol_stage_outfit"
+        ],
+        "materials": [
+          "satin",
+          "taffeta"
+        ],
+        "styles": [
+          "theatrical"
+        ],
+        "decorations": [
+          "sequins"
+        ],
+        "silhouette": {
+          "upperVolume": [
+            "structured"
+          ]
+        }
+      }
+    },
+    {
+      "id": "detective",
+      "labelJa": "探偵",
+      "shortPrompt": "detective",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "long_coat",
+          "mage_robe"
+        ],
+        "materials": [
+          "wool",
+          "tweed"
+        ],
+        "styles": [
+          "dark_academia"
+        ],
+        "parts": {
+          "construction_detail": [
+            "layered_panels"
+          ],
+          "collar": [
+            "notched_lapels"
+          ]
+        },
+        "silhouette": {
+          "fit": [
+            "tailored"
+          ]
+        }
+      }
+    },
+    {
+      "id": "journalist",
+      "labelJa": "ジャーナリスト",
+      "shortPrompt": "journalist",
+      "recommended": {
+        "garments": [
+          "business_suit",
+          "shirt_and_trousers"
+        ],
+        "materials": [
+          "cotton",
+          "wool"
+        ],
+        "styles": [
+          "contemporary"
+        ],
+        "silhouette": {
+          "fit": [
+            "regular_fit"
+          ]
+        }
+      }
+    }
+  ]
+}

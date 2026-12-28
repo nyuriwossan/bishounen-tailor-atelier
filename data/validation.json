@@ -1,0 +1,34 @@
+{
+  "source": {
+    "repository": "nyuriwossan/costume-builder",
+    "commit": "1f2345b7f1a907d32930d921d0464e080dc0765e",
+    "version": "v1.1.1",
+    "legacyRepository": "nyuriwossan/outfit-prompt-workshop",
+    "legacyCommit": "068b1892dc209afb300b8a4eddaa62f825f9f2e0"
+  },
+  "counts": {
+    "singleGarments": 123,
+    "ensembles": 125,
+    "partTypes": 14,
+    "accessoryTypes": 19,
+    "colors": 128,
+    "materials": 50,
+    "patterns": 35,
+    "decorations": 89,
+    "worldviews": 15,
+    "styles": 54,
+    "styling": 34,
+    "presets": 210
+  },
+  "assetCount": 99,
+  "sheetCount": 11,
+  "uniqueKeys": 99,
+  "uniquePaths": 99,
+  "allDictionaryReferencesResolved": true,
+  "styleDirectionReferencesResolved": true,
+  "allThumbnails384x384": true,
+  "originalSourceFiles": 25,
+  "gitBlobShaAllMatch": true,
+  "materialSheetVisualInspection": "全11シートの項目順と切り出し後99点の一覧を目視確認。技術図面ではなく参考例。",
+  "webAssetBytes": 1577024
+}
