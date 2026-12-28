@@ -1,0 +1,2006 @@
+{
+  "source": "nyuriwossan/outfit-prompt-workshop@068b1892dc209afb300b8a4eddaa62f825f9f2e0",
+  "imported": [
+    {
+      "id": "daily_casual",
+      "labelJa": "デイリーカジュアル",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "office_business",
+      "labelJa": "オフィス・ビジネス",
+      "omitted": [
+        "palette.scheme",
+        "parts.inner_shirt",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "royalty",
+      "labelJa": "王族・貴族",
+      "omitted": [
+        "palette.scheme",
+        "materials.secondary",
+        "materials.trim",
+        "parts.inner_shirt",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "maid_butler",
+      "labelJa": "メイド・執事",
+      "omitted": [
+        "palette.scheme",
+        "materials.secondary",
+        "parts.legwear",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "knight",
+      "labelJa": "騎士",
+      "omitted": [
+        "palette.scheme",
+        "materials.secondary",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "mage",
+      "labelJa": "魔術師",
+      "omitted": [
+        "palette.scheme",
+        "materials.secondary",
+        "materials.trim",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "techwear",
+      "labelJa": "テックウェア",
+      "omitted": [
+        "palette.scheme",
+        "materials.secondary",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "gakuran_student",
+      "labelJa": "学ラン",
+      "omitted": [
+        "palette.scheme",
+        "parts.bottoms",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "sailor_student",
+      "labelJa": "セーラー服",
+      "omitted": [
+        "palette.scheme",
+        "parts.skirt_shape",
+        "parts.legwear",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "classic_maid",
+      "labelJa": "クラシックメイド",
+      "omitted": [
+        "palette.scheme",
+        "materials.secondary",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "gothic_maid",
+      "labelJa": "ゴシックメイド",
+      "omitted": [
+        "palette.scheme",
+        "silhouette.waist",
+        "materials.secondary",
+        "parts.legwear",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "modern_basic",
+      "labelJa": "現代ベーシック",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "dreamy_loungewear",
+      "labelJa": "夢かわルームウェア",
+      "omitted": [
+        "palette.scheme",
+        "materials.secondary",
+        "parts.footwear",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "classic_bunny",
+      "labelJa": "クラシックバニー",
+      "omitted": [
+        "palette.scheme",
+        "parts.legwear",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "reverse_bunny",
+      "labelJa": "前開き逆バニー",
+      "omitted": [
+        "palette.scheme",
+        "parts.legwear",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "lab_coat",
+      "labelJa": "白衣",
+      "omitted": [
+        "palette.scheme",
+        "parts.inner_shirt",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "fictional_police",
+      "labelJa": "架空の警察官風",
+      "omitted": [
+        "palette.scheme",
+        "silhouette.waist",
+        "parts.bottoms",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "mafia_suit",
+      "labelJa": "マフィア風",
+      "omitted": [
+        "palette.scheme",
+        "materials.secondary",
+        "parts.inner_shirt",
+        "parts.bottoms",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "qipao_style",
+      "labelJa": "旗袍（チャイナドレス）",
+      "omitted": [
+        "palette.scheme",
+        "materials.secondary",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "nun_style",
+      "labelJa": "シスター",
+      "omitted": [
+        "palette.scheme",
+        "materials.secondary",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "mermaid",
+      "labelJa": "人魚",
+      "omitted": [
+        "concept.attribute",
+        "palette.scheme",
+        "materials.secondary",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "cutout_knit",
+      "labelJa": "童貞を殺すセーター",
+      "omitted": [
+        "silhouette.lowerVolume",
+        "parts.bottoms（形状の一部）",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "battle_worn_combat",
+      "labelJa": "戦闘後の傷んだ衣装",
+      "omitted": [
+        "palette.scheme",
+        "materials.secondary",
+        "decorations.density",
+        "condition.items.battle_worn.detail",
+        "condition.items.torn_places"
+      ],
+      "complete": true
+    },
+    {
+      "id": "rain_soaked_uniform",
+      "labelJa": "雨に濡れた制服",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density",
+        "condition.items.rain_soaked.detail"
+      ],
+      "complete": true
+    },
+    {
+      "id": "muddy_adventurer",
+      "labelJa": "泥に汚れた冒険者",
+      "omitted": [
+        "palette.scheme",
+        "materials.secondary",
+        "decorations.density",
+        "condition.items.mud_splattered.detail",
+        "condition.items.worn"
+      ],
+      "complete": true
+    },
+    {
+      "id": "well_worn_workwear",
+      "labelJa": "使い込まれた作業着",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density",
+        "condition.items.worn.detail",
+        "condition.items.oil_stained"
+      ],
+      "complete": true
+    },
+    {
+      "id": "bloodstained_labcoat",
+      "labelJa": "血痕の付いた白衣",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density",
+        "condition.items.blood_stain_small.detail"
+      ],
+      "complete": true
+    },
+    {
+      "id": "droplet_mermaid",
+      "labelJa": "水滴をまとった人魚",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density",
+        "condition.items.water_droplets.detail"
+      ],
+      "complete": true
+    },
+    {
+      "id": "scorched_mage",
+      "labelJa": "焦げた魔法衣装",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density",
+        "condition.items.singed.detail",
+        "condition.items.soot_stained",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "mended_traveler",
+      "labelJa": "補修された旅装",
+      "omitted": [
+        "palette.scheme",
+        "silhouette.length",
+        "decorations.density",
+        "condition.items.patched.detail",
+        "condition.items.dust_stained",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "knit_long_skirt",
+      "labelJa": "ゆったりニットとロングスカート",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "suspender_holiday",
+      "labelJa": "サスペンダーの休日服",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "winter_long_coat",
+      "labelJa": "冬のお出かけロングコート",
+      "omitted": [
+        "palette.scheme",
+        "silhouette.length",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "summer_linen",
+      "labelJa": "リネンシャツとワイドパンツ",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "silk_pajamas",
+      "labelJa": "シルクのパジャマセット",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "cafe_waistcoat",
+      "labelJa": "ベスト付きカフェ店員",
+      "omitted": [
+        "palette.scheme",
+        "parts.inner_shirt",
+        "parts.vest",
+        "parts.bottoms",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "florist_apron",
+      "labelJa": "エプロン姿の花屋",
+      "omitted": [
+        "palette.scheme",
+        "parts.bottoms",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "hotel_stand_collar",
+      "labelJa": "詰襟のホテルスタッフ",
+      "omitted": [
+        "palette.scheme",
+        "parts.bottoms",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "pilot_flight",
+      "labelJa": "飛行服のパイロット",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "school_cape",
+      "labelJa": "ケープ付き学園制服",
+      "omitted": [
+        "palette.scheme",
+        "parts.inner_shirt",
+        "parts.cover_up",
+        "parts.bottoms",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "three_piece_butler",
+      "labelJa": "三つ揃えの正統派執事",
+      "omitted": [
+        "palette.scheme",
+        "parts.inner_shirt",
+        "parts.vest",
+        "parts.bottoms",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "court_tailcoat",
+      "labelJa": "燕尾服の宮廷従者",
+      "omitted": [
+        "palette.scheme",
+        "parts.inner_shirt",
+        "parts.bottoms",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "kimono_server",
+      "labelJa": "和装エプロンの給仕",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "short_cape_maid",
+      "labelJa": "短いケープのメイド",
+      "omitted": [
+        "palette.scheme",
+        "parts.cover_up",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "long_vest_attendant",
+      "labelJa": "ロングベストの従者",
+      "omitted": [
+        "palette.scheme",
+        "parts.vest",
+        "parts.inner_shirt",
+        "parts.bottoms",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "star_astronomer",
+      "labelJa": "星読みの天文学者",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.items[1].style",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "ritual_priest",
+      "labelJa": "司祭の儀礼服",
+      "omitted": [
+        "palette.scheme",
+        "parts.cover_up（形状の一部）",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "desert_traveler",
+      "labelJa": "砂漠の旅人",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "prince_half_cape",
+      "labelJa": "片肩マントの王子",
+      "omitted": [
+        "palette.scheme",
+        "parts.asymmetry_detail",
+        "parts.bottoms",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "forest_herbalist",
+      "labelJa": "森の薬草師",
+      "omitted": [
+        "palette.scheme",
+        "parts.cover_up",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "haori_student",
+      "labelJa": "羽織と袴の書生風",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "layered_ceremony",
+      "labelJa": "薄衣を重ねた創作祭祀装束",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "eastern_long_coat",
+      "labelJa": "中華風の長衣と外套",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "kimono_corset",
+      "labelJa": "着物にコルセットベルト",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "hagoromo_dance",
+      "labelJa": "羽衣を重ねた創作舞装束",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "gothic_tailcoat",
+      "labelJa": "ゴシックな燕尾服",
+      "omitted": [
+        "palette.scheme",
+        "parts.inner_shirt",
+        "parts.bottoms",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "clockwork_suit",
+      "labelJa": "歯車金具のスチームパンク服",
+      "omitted": [
+        "palette.scheme",
+        "parts.vest",
+        "parts.bottoms",
+        "decorations.items[0].style",
+        "decorations.items[1].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "dark_academia_coat",
+      "labelJa": "ダークアカデミアのロングコート",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "cyber_multi_belt",
+      "labelJa": "多層ベルトのサイバーパンク服",
+      "omitted": [
+        "palette.scheme",
+        "parts.vest",
+        "parts.bottoms",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "asymmetric_mode",
+      "labelJa": "左右非対称のモード服",
+      "omitted": [
+        "palette.scheme",
+        "parts.sleeves",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "prince_idol",
+      "labelJa": "王子系アイドル衣装",
+      "omitted": [
+        "palette.scheme",
+        "parts.cover_up",
+        "parts.bottoms",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "circus_ringmaster",
+      "labelJa": "サーカスの団長服",
+      "omitted": [
+        "palette.scheme",
+        "parts.bottoms",
+        "decorations.items[0].style",
+        "decorations.items[1].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "masquerade_gown",
+      "labelJa": "仮面舞踏会のドレス",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "sequin_stage_suit",
+      "labelJa": "スパンコールのステージスーツ",
+      "omitted": [
+        "palette.scheme",
+        "parts.bottoms",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "cape_magician",
+      "labelJa": "マント付きマジシャン衣装",
+      "omitted": [
+        "palette.scheme",
+        "parts.cover_up",
+        "parts.inner_shirt",
+        "parts.vest",
+        "parts.bottoms",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "snow_winter_coat",
+      "labelJa": "雪を払った冬の外套",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density",
+        "condition.items.snow_damp.detail",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "dust_travel_clothes",
+      "labelJa": "砂埃の旅装",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density",
+        "condition.items.dust_covered.detail"
+      ],
+      "complete": true
+    },
+    {
+      "id": "painter_workwear",
+      "labelJa": "絵の具が付いた画家の作業着",
+      "omitted": [
+        "palette.scheme",
+        "parts.bottoms",
+        "decorations.density",
+        "condition.items.paint_splattered.detail"
+      ],
+      "complete": true
+    },
+    {
+      "id": "frayed_ceremonial",
+      "labelJa": "擦り切れた儀礼服",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density",
+        "condition.items.frayed_edges.detail"
+      ],
+      "complete": true
+    },
+    {
+      "id": "patched_cape",
+      "labelJa": "継ぎ当てのあるマント",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density",
+        "condition.items.patched.detail",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "recipe_slim_suit",
+      "labelJa": "細身のスーツ",
+      "omitted": [
+        "palette.scheme",
+        "parts.inner_shirt",
+        "parts.bottoms"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_open_collar_suit",
+      "labelJa": "ノーネクタイのスーツ",
+      "omitted": [
+        "palette.scheme",
+        "parts.inner_shirt",
+        "parts.bottoms"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_double_breasted",
+      "labelJa": "ダブルのスーツ",
+      "omitted": [
+        "palette.scheme",
+        "parts.inner_shirt",
+        "parts.bottoms"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_trench_suit",
+      "labelJa": "トレンチコートとスーツ",
+      "omitted": [
+        "palette.scheme",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "recipe_cardigan",
+      "labelJa": "カーディガンとシャツ",
+      "omitted": [
+        "palette.scheme",
+        "parts.cover_up"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_turtleneck_jacket",
+      "labelJa": "タートルネックとジャケット",
+      "omitted": [
+        "palette.scheme",
+        "parts.inner_shirt",
+        "parts.bottoms"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_sweater_scarf",
+      "labelJa": "セーターとマフラー",
+      "omitted": [
+        "palette.scheme"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_aloha",
+      "labelJa": "開襟アロハシャツ",
+      "omitted": [
+        "palette.scheme",
+        "parts.footwear"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_oversized_tee_wide",
+      "labelJa": "オーバーサイズTシャツとワイドパンツ",
+      "omitted": [
+        "palette.scheme"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_zip_hoodie_tee",
+      "labelJa": "ジップパーカーと無地のTシャツ",
+      "omitted": [
+        "palette.scheme"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_camp_collar_shirt",
+      "labelJa": "開襟シャツとTシャツ",
+      "omitted": [
+        "palette.scheme"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_military_dress",
+      "labelJa": "軍の礼装",
+      "omitted": [
+        "palette.scheme",
+        "parts.bottoms"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_field_uniform",
+      "labelJa": "野戦服",
+      "omitted": [
+        "palette.scheme"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_naval_uniform",
+      "labelJa": "海軍士官服",
+      "omitted": [
+        "palette.scheme",
+        "parts.bottoms"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_police_detective",
+      "labelJa": "刑事のコート",
+      "omitted": [
+        "palette.scheme",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "recipe_fallen_angel",
+      "labelJa": "堕天の装束",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "recipe_loose_kimono",
+      "labelJa": "着崩した着物",
+      "omitted": [
+        "palette.scheme"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_ryukyu_kariyushi",
+      "labelJa": "かりゆし",
+      "omitted": [
+        "palette.scheme",
+        "parts.footwear"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_dragon_robe",
+      "labelJa": "龍袍",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_ottoman_kaftan",
+      "labelJa": "オスマンのカフタン",
+      "omitted": [
+        "palette.scheme"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_kente_stole",
+      "labelJa": "ケンテ織りのストール",
+      "omitted": [
+        "palette.scheme",
+        "parts.footwear"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_batik_shirt",
+      "labelJa": "バティックシャツ",
+      "omitted": [
+        "palette.scheme",
+        "parts.footwear"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_slavic_kaftan",
+      "labelJa": "スラヴの刺繍カフタン",
+      "omitted": [
+        "palette.scheme"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_celtic_cloak",
+      "labelJa": "ケルトのマント",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "recipe_space_captain",
+      "labelJa": "宇宙艦長の制服",
+      "omitted": [
+        "palette.scheme",
+        "parts.cover_up",
+        "parts.bottoms"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_string_bikini",
+      "labelJa": "紐ビキニ",
+      "omitted": [
+        "palette.scheme",
+        "parts.swim_form",
+        "parts.coverage",
+        "parts.footwear"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_harness_shirt",
+      "labelJa": "ハーネスと開襟シャツ",
+      "omitted": [
+        "palette.scheme"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_utility_vest",
+      "labelJa": "都会派ユーティリティベスト",
+      "omitted": [
+        "palette.scheme",
+        "parts.inner_shirt",
+        "parts.vest",
+        "parts.bottoms"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_minimal_blazer",
+      "labelJa": "ミニマルなジャケットの装い",
+      "omitted": [
+        "palette.scheme",
+        "parts.inner_shirt",
+        "parts.bottoms"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_art_nouveau_formal",
+      "labelJa": "曲線意匠の礼服",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "parts.bottoms"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_bandhgala",
+      "labelJa": "バンドガラ",
+      "omitted": [
+        "palette.scheme",
+        "parts.inner_shirt",
+        "parts.bottoms"
+      ],
+      "complete": true
+    },
+    {
+      "id": "recipe_orbital_diplomat",
+      "labelJa": "軌道都市の外交官礼装",
+      "omitted": [
+        "palette.scheme",
+        "parts.bottoms"
+      ],
+      "complete": true
+    },
+    {
+      "id": "santa_classic",
+      "labelJa": "サンタクロース",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "materials.trim",
+        "decorations.items[0].placements[1+]",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "santa_skirt",
+      "labelJa": "ミニスカサンタ風",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "silhouette.length",
+        "materials.trim",
+        "parts.bottoms",
+        "parts.legwear",
+        "decorations.items[0].placements[1+]",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "christmas_elf",
+      "labelJa": "クリスマスのエルフ",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "christmas_tailored_suit",
+      "labelJa": "クリスマスのテーラードスーツ",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "parts.inner_shirt",
+        "parts.bottoms",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "nutcracker_parade",
+      "labelJa": "くるみ割り人形のパレード制服",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "parts.bottoms",
+        "decorations.items[0].style",
+        "decorations.items[1].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "advent_choir",
+      "labelJa": "アドベントの聖歌隊",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "materials.secondary",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "winter_puffer_bib",
+      "labelJa": "雪遊びのダウンとビブ",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "reindeer_antler_coat",
+      "labelJa": "トナカイ枝角ボタンの冬コート",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "halloween_witch",
+      "labelJa": "ハロウィンの魔女",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "pumpkin_patch_overalls",
+      "labelJa": "パンプキンパッチのオーバーオール",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "skeleton_jumpsuit",
+      "labelJa": "スケルトンのジャンプスーツ",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "witch_hunter_tabard",
+      "labelJa": "魔女狩りのタバード",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "materials.secondary",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "harvest_dirndl",
+      "labelJa": "収穫祭のディアンドル",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "harvest_lederhosen",
+      "labelJa": "収穫祭のレーダーホーゼン",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "materials.secondary",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "scarecrow_overalls",
+      "labelJa": "つぎはぎ案山子のオーバーオール",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.density",
+        "condition.items.patched.detail"
+      ],
+      "complete": true
+    },
+    {
+      "id": "easter_pinafore",
+      "labelJa": "イースターのピナフォア",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "easter_rabbit_tailcoat",
+      "labelJa": "イースターラビットの燕尾服",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.items[0].placements",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "spring_happi",
+      "labelJa": "春祭りの法被",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "hanami_furisode",
+      "labelJa": "花見の振袖",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "maypole_dirndl",
+      "labelJa": "春祭りの花冠エプロンドレス",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "summer_jinbei",
+      "labelJa": "夏祭りの甚平",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "fireworks_yukata",
+      "labelJa": "花火の浴衣",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "tanabata_tabard",
+      "labelJa": "七夕の短冊タバード",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "sarong_swim_set",
+      "labelJa": "サロンを巻いた水着",
+      "omitted": [
+        "palette.scheme",
+        "parts.cover_up",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "surf_towel_poncho",
+      "labelJa": "サーフのタオルポンチョ",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "guayabera_resort",
+      "labelJa": "リゾートのグアヤベラ",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "wetsuit_diver",
+      "labelJa": "フルウェットスーツ",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "valentine_chocolatier",
+      "labelJa": "バレンタインのショコラティエ",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "valentine_heart_lolita",
+      "labelJa": "バレンタインのハートロリータ",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.items[0].placements[1+]",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "white_day_tailcoat",
+      "labelJa": "ホワイトデーの給仕燕尾服",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "new_year_miko",
+      "labelJa": "初詣の巫女装束",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "new_year_montsuki",
+      "labelJa": "年始の紋付羽織袴",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "birthday_cake_apron",
+      "labelJa": "誕生日ケーキのエプロンドレス",
+      "omitted": [
+        "concept.primaryThemeMotif",
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.items[1].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "harlequin_jester",
+      "labelJa": "菱形パネルの道化",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "drum_major_coat",
+      "labelJa": "ドラムメジャーの舞台コート",
+      "omitted": [
+        "palette.scheme",
+        "parts.bottoms",
+        "decorations.items[0].style",
+        "decorations.items[1].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "heraldic_tabard",
+      "labelJa": "抽象紋章のタバード",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].placements[1+]",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "ballet_tutu",
+      "labelJa": "平板チュチュのバレエ衣装",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "aerialist_unitard",
+      "labelJa": "ケープ付き空中演技ユニタード",
+      "omitted": [
+        "palette.scheme",
+        "parts.cover_up（形状の一部）",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "cheerleader",
+      "labelJa": "チアリーダー",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].placements",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "nurse_costume",
+      "labelJa": "ナース風の衣装",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "beekeeper",
+      "labelJa": "養蜂家",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "blacksmith",
+      "labelJa": "鍛冶職人",
+      "omitted": [
+        "palette.scheme",
+        "materials.secondary",
+        "decorations.density",
+        "condition.items.soot_stained.detail"
+      ],
+      "complete": true
+    },
+    {
+      "id": "space_undersuit",
+      "labelJa": "宇宙作業の冷却アンダースーツ",
+      "omitted": [
+        "palette.scheme",
+        "materials.secondary",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "pressure_suit_astronaut",
+      "labelJa": "環状関節の宇宙飛行士",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "venetian_carnival",
+      "labelJa": "ヴェネツィアの仮面祭",
+      "omitted": [
+        "palette.scheme",
+        "materials.secondary",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "firefighter",
+      "labelJa": "消防士",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].placements[1+]",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "gambeson_guard",
+      "labelJa": "キルティング胴着の衛兵",
+      "omitted": [
+        "palette.scheme",
+        "parts.waist",
+        "parts.bottoms（形状の一部）",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "shinobi",
+      "labelJa": "忍び",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "onmyoji_kariginu",
+      "labelJa": "狩衣の陰陽師",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "pirate_captain",
+      "labelJa": "海賊船長",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "priest_cassock",
+      "labelJa": "神父のカソック",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "doublet_bard",
+      "labelJa": "吟遊詩人のダブレット",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "tuxedo_formal",
+      "labelJa": "タキシードの正装",
+      "omitted": [
+        "palette.scheme",
+        "materials.secondary",
+        "parts.bottoms",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "biker_leather",
+      "labelJa": "レザーライダース",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "denim_jacket_daily",
+      "labelJa": "デニムジャケット",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "mods_parka",
+      "labelJa": "モッズパーカ",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "track_suit_sport",
+      "labelJa": "トラックスーツ",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "bomber_jacket",
+      "labelJa": "フライトジャケット",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "bathrobe_rest",
+      "labelJa": "フード付きバスローブ",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "sherwani_formal",
+      "labelJa": "シェルワニの礼装",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].placements[1+]",
+        "decorations.items[0].style",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "kurta_casual",
+      "labelJa": "クルタ",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "andean_poncho",
+      "labelJa": "織りのポンチョ",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "greek_chiton",
+      "labelJa": "キトンとヒマティオン",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "steppe_deel",
+      "labelJa": "デール（草原の装束）",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "chef_whites",
+      "labelJa": "シェフコート",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "scrubs_medical",
+      "labelJa": "スクラブ",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "hazmat_worker",
+      "labelJa": "密閉型防護服",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "fencing_whites",
+      "labelJa": "フェンシングウェア",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "bunny_ear_lounge",
+      "labelJa": "うさ耳カチューシャのルームウェア",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].placements",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "cat_ear_street",
+      "labelJa": "猫耳ニット帽のストリート",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].placements",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "fox_ear_stole",
+      "labelJa": "狐耳と尾のストール",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].style",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    },
+    {
+      "id": "bear_ear_beret_set",
+      "labelJa": "クマ耳ベレーのもこもこセット",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "zebra_tailored_suit",
+      "labelJa": "シマウマ縞のテーラード",
+      "omitted": [
+        "palette.scheme",
+        "parts.inner_shirt",
+        "parts.bottoms",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "peacock_fan_gown",
+      "labelJa": "クジャク扇パネルのイブニング",
+      "omitted": [
+        "palette.scheme",
+        "decorations.items[0].placements[1+]",
+        "decorations.items[0].style",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "koi_wave_wrap",
+      "labelJa": "コイと波の和装",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "serpent_scale_techwear",
+      "labelJa": "ヘビ鱗のテックウェア",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "butterfly_cape_dress",
+      "labelJa": "チョウのプリーツケープドレス",
+      "omitted": [
+        "palette.scheme",
+        "parts.cover_up（形状の一部）",
+        "decorations.density"
+      ],
+      "complete": true
+    },
+    {
+      "id": "frog_rain_set",
+      "labelJa": "カエルの雨具セット",
+      "omitted": [
+        "palette.scheme",
+        "decorations.density",
+        "衣装構成（原本の主衣装のみ）"
+      ],
+      "complete": false
+    }
+  ],
+  "skipped": [
+    {
+      "id": "gothic",
+      "labelJa": "ゴシック",
+      "reason": "原本に具体的な主衣装がない"
+    },
+    {
+      "id": "lolita",
+      "labelJa": "ロリータ",
+      "reason": "原本に具体的な主衣装がない"
+    },
+    {
+      "id": "reindeer_onesie",
+      "labelJa": "トナカイの着ぐるみパジャマ",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "snowman_onesie",
+      "labelJa": "雪だるまのフードつなぎ",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "pumpkin_mascot",
+      "labelJa": "カボチャの完全マスコット",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "shark_hood_poncho",
+      "labelJa": "サメ背びれのフードポンチョ",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "dinosaur_hood_jacket",
+      "labelJa": "恐竜背びれのフードジャケット",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "penguin_hood_capelet",
+      "labelJa": "ペンギンのフードケープ",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "dragon_hood_cloak",
+      "labelJa": "ドラゴン角のフードケープ",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "sheep_hood_cardigan",
+      "labelJa": "ヒツジのフードカーディガン",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "red_panda_hoodie",
+      "labelJa": "レッサーパンダのフードジャケット",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "rabbit_onesie",
+      "labelJa": "ウサギのフランネル寝つなぎ",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "cat_onesie",
+      "labelJa": "ネコの前ファスナーつなぎ",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "axolotl_onesie",
+      "labelJa": "ウーパールーパーのつなぎ",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "dinosaur_sleeper",
+      "labelJa": "恐竜のスリーパーつなぎ",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "panda_onesie",
+      "labelJa": "パンダ配色のつなぎ",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "fox_onesie",
+      "labelJa": "キツネの寝つなぎ",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "capybara_plush_suit",
+      "labelJa": "カピバラのぬいぐるみスーツ",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "bumblebee_plush_suit",
+      "labelJa": "マルハナバチのぬいぐるみスーツ",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "koala_plush_suit",
+      "labelJa": "コアラのぬいぐるみスーツ",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "rabbit_mascot",
+      "labelJa": "ウサギの完全マスコット",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "wolf_mascot",
+      "labelJa": "オオカミの完全マスコット",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "shark_mascot",
+      "labelJa": "サメの完全マスコット",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "penguin_mascot",
+      "labelJa": "ペンギンの完全マスコット",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "dragon_mascot",
+      "labelJa": "ドラゴンの完全マスコット",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "elephant_mascot",
+      "labelJa": "ゾウの完全マスコット",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "strawberry_mascot",
+      "labelJa": "イチゴの完全マスコット",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "hamburger_mascot",
+      "labelJa": "ハンバーガーの完全マスコット",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "sushi_mascot",
+      "labelJa": "にぎり寿司の完全マスコット",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    },
+    {
+      "id": "cupcake_mascot",
+      "labelJa": "カップケーキの完全マスコット",
+      "reason": "題材差し込みを伴う動物／完全マスコット専用構造は未対応"
+    }
+  ]
+}

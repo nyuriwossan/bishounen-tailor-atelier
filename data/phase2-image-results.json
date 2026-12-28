@@ -1,0 +1,1431 @@
+{
+  "legacyCount": 99,
+  "newCount": 197,
+  "totalCount": 296,
+  "legacyBytes": 1577024,
+  "totalBytes": 5756474,
+  "addedBytes": 4179450,
+  "counts": {
+    "基本衣装": 35,
+    "セット衣装": 35,
+    "ディテール": 41,
+    "装飾": 25,
+    "小物": 25,
+    "素材・柄": 14,
+    "特殊パーツ": 14,
+    "完成プリセット": 8
+  },
+  "decisions": [
+    {
+      "key": "garment:pannier_court_gown",
+      "status": "accepted",
+      "sheetId": "ext-01",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "garment:gothic_dress",
+      "status": "accepted",
+      "sheetId": "ext-01",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "garment:lolita_dress",
+      "status": "accepted",
+      "sheetId": "ext-01",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "garment:qipao",
+      "status": "accepted",
+      "sheetId": "ext-01",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "garment:cb_kirtle",
+      "status": "accepted",
+      "sheetId": "ext-01",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "garment:furisode",
+      "status": "accepted",
+      "sheetId": "ext-01",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "garment:yukata",
+      "status": "accepted",
+      "sheetId": "ext-01",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "garment:kaftan",
+      "status": "accepted",
+      "sheetId": "ext-01",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "garment:deel",
+      "status": "accepted",
+      "sheetId": "ext-01",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "garment:boubou",
+      "status": "accepted",
+      "sheetId": "ext-02",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "garment:houppelande",
+      "status": "accepted",
+      "sheetId": "ext-02",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "garment:bib_front_shirt",
+      "status": "accepted",
+      "sheetId": "ext-02",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "garment:cb_blouse",
+      "status": "accepted",
+      "sheetId": "ext-02",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "garment:casual_shirt",
+      "status": "accepted",
+      "sheetId": "ext-02",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "garment:overbust_corset",
+      "status": "accepted",
+      "sheetId": "ext-02",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "garment:double_breasted_vest",
+      "status": "accepted",
+      "sheetId": "ext-02",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "garment:longline_vest",
+      "status": "accepted",
+      "sheetId": "ext-02",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "garment:knitted_vest",
+      "status": "accepted",
+      "sheetId": "ext-02",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "garment:utility_vest",
+      "status": "accepted",
+      "sheetId": "ext-03",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "garment:quilted_gambeson",
+      "status": "accepted",
+      "sheetId": "ext-03",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "garment:chainmail_tunic",
+      "status": "accepted",
+      "sheetId": "ext-03",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "garment:cb_breastplate",
+      "status": "accepted",
+      "sheetId": "ext-03",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "garment:armored_vest",
+      "status": "accepted",
+      "sheetId": "ext-03",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "garment:culottes",
+      "status": "rejected",
+      "sheetId": "ext-03",
+      "row": 2,
+      "column": 3,
+      "reason": "裾に絞りがあり、一般的なキュロットよりニッカーボッカー状"
+    },
+    {
+      "key": "garment:cb_blazer",
+      "status": "accepted",
+      "sheetId": "ext-03",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "garment:cb_denim_jacket",
+      "status": "accepted",
+      "sheetId": "ext-03",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "garment:cb_bomber_jacket",
+      "status": "accepted",
+      "sheetId": "ext-03",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "garment:cb_puffer_jacket",
+      "status": "accepted",
+      "sheetId": "ext-04",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "garment:trench_coat",
+      "status": "accepted",
+      "sheetId": "ext-04",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "garment:cb_peacoat",
+      "status": "accepted",
+      "sheetId": "ext-04",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "garment:cape_coat",
+      "status": "accepted",
+      "sheetId": "ext-04",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "garment:fur_coat",
+      "status": "accepted",
+      "sheetId": "ext-04",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "garment:woven_poncho",
+      "status": "accepted",
+      "sheetId": "ext-04",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "garment:happi_coat",
+      "status": "accepted",
+      "sheetId": "ext-04",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "garment:kariginu",
+      "status": "accepted",
+      "sheetId": "ext-04",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "garment:cb_tabard",
+      "status": "accepted",
+      "sheetId": "ext-04",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "garment:business_suit",
+      "status": "accepted",
+      "sheetId": "ext-05",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "garment:tuxedo",
+      "status": "accepted",
+      "sheetId": "ext-05",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "garment:tailcoat_suit",
+      "status": "accepted",
+      "sheetId": "ext-05",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "garment:frock_coat_suit",
+      "status": "accepted",
+      "sheetId": "ext-05",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "garment:doublet_and_hose",
+      "status": "accepted",
+      "sheetId": "ext-05",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "garment:fictional_police_uniform",
+      "status": "accepted",
+      "sheetId": "ext-05",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "garment:mafia_style_suit",
+      "status": "accepted",
+      "sheetId": "ext-05",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "garment:marching_band_uniform",
+      "status": "accepted",
+      "sheetId": "ext-05",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "garment:lamellar_armor_set",
+      "status": "accepted",
+      "sheetId": "ext-05",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "garment:light_combat_outfit",
+      "status": "accepted",
+      "sheetId": "ext-06",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "garment:choir_robe",
+      "status": "accepted",
+      "sheetId": "ext-06",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "garment:nun_habit",
+      "status": "accepted",
+      "sheetId": "ext-06",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "garment:layered_ritual_robes",
+      "status": "accepted",
+      "sheetId": "ext-06",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "garment:eastern_cloak_robe",
+      "status": "accepted",
+      "sheetId": "ext-06",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "garment:adventurer_outfit",
+      "status": "accepted",
+      "sheetId": "ext-06",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "garment:hakama_outfit",
+      "status": "accepted",
+      "sheetId": "ext-06",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "garment:haori_hakama",
+      "status": "accepted",
+      "sheetId": "ext-06",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "garment:modern_kimono_outfit",
+      "status": "rejected",
+      "sheetId": "ext-06",
+      "row": 3,
+      "column": 3,
+      "reason": "現代的要素の区別が弱く一般和装との見分けが難しい"
+    },
+    {
+      "key": "garment:modern_chinese_outfit",
+      "status": "accepted",
+      "sheetId": "ext-07",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "garment:tang_style_outfit",
+      "status": "accepted",
+      "sheetId": "ext-07",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "garment:jinbei",
+      "status": "accepted",
+      "sheetId": "ext-07",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "garment:shinobi_outfit",
+      "status": "accepted",
+      "sheetId": "ext-07",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "garment:hanbok",
+      "status": "accepted",
+      "sheetId": "ext-07",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "garment:ao_dai",
+      "status": "accepted",
+      "sheetId": "ext-07",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "garment:kurta_set",
+      "status": "accepted",
+      "sheetId": "ext-07",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "garment:chiton_himation",
+      "status": "accepted",
+      "sheetId": "ext-07",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "garment:kilt_set",
+      "status": "accepted",
+      "sheetId": "ext-07",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "garment:mariachi",
+      "status": "accepted",
+      "sheetId": "ext-08",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "garment:lederhosen_set",
+      "status": "accepted",
+      "sheetId": "ext-08",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "garment:kente",
+      "status": "accepted",
+      "sheetId": "ext-08",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "garment:folk",
+      "status": "accepted",
+      "sheetId": "ext-08",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "garment:idol_stage_outfit",
+      "status": "accepted",
+      "sheetId": "ext-08",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "garment:stage_magician_outfit",
+      "status": "accepted",
+      "sheetId": "ext-08",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "garment:suspender_shirt_trousers",
+      "status": "accepted",
+      "sheetId": "ext-08",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "garment:linen_shirt_wide_trousers",
+      "status": "accepted",
+      "sheetId": "ext-08",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "garment:buttoned_pajama_set",
+      "status": "accepted",
+      "sheetId": "ext-08",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "partOption:collar:shape:stand_collar",
+      "status": "accepted",
+      "sheetId": "ext-09",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "partOption:collar:shape:sailor_collar",
+      "status": "accepted",
+      "sheetId": "ext-09",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "partOption:collar:shape:spread_collar",
+      "status": "accepted",
+      "sheetId": "ext-09",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "partOption:collar:shape:button_down_collar",
+      "status": "accepted",
+      "sheetId": "ext-09",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "partOption:collar:shape:peter_pan_collar",
+      "status": "accepted",
+      "sheetId": "ext-09",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "partOption:collar:shape:shawl_collar",
+      "status": "accepted",
+      "sheetId": "ext-09",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "partOption:collar:shape:peak_lapels",
+      "status": "accepted",
+      "sheetId": "ext-09",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "partOption:collar:shape:fur_trimmed_collar",
+      "status": "accepted",
+      "sheetId": "ext-09",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "partOption:collar:shape:asymmetric_lapels",
+      "status": "accepted",
+      "sheetId": "ext-09",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "partOption:neckline:shape:boat_neck",
+      "status": "accepted",
+      "sheetId": "ext-10",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "partOption:neckline:shape:square_neckline",
+      "status": "accepted",
+      "sheetId": "ext-10",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "partOption:neckline:shape:sweetheart_neckline",
+      "status": "accepted",
+      "sheetId": "ext-10",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "partOption:neckline:shape:keyhole_neckline",
+      "status": "accepted",
+      "sheetId": "ext-10",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "partOption:neckline:shape:cowl_neckline",
+      "status": "accepted",
+      "sheetId": "ext-10",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "partOption:neckline:shape:surplice_neckline",
+      "status": "accepted",
+      "sheetId": "ext-10",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "partOption:shoulders:shape:padded_shoulders",
+      "status": "accepted",
+      "sheetId": "ext-10",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "partOption:shoulders:shape:puff_shoulders",
+      "status": "accepted",
+      "sheetId": "ext-10",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "partOption:shoulders:shape:dropped_shoulders",
+      "status": "accepted",
+      "sheetId": "ext-10",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "partOption:shoulders:shape:epaulettes",
+      "status": "accepted",
+      "sheetId": "ext-11",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "partOption:shoulders:shape:cape_shoulders",
+      "status": "accepted",
+      "sheetId": "ext-11",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "partOption:sleeves:shape:lantern_sleeves",
+      "status": "accepted",
+      "sheetId": "ext-11",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "partOption:sleeves:shape:leg_of_mutton_sleeves",
+      "status": "accepted",
+      "sheetId": "ext-11",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "partOption:sleeves:shape:trumpet_sleeves",
+      "status": "accepted",
+      "sheetId": "ext-11",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "partOption:sleeves:shape:raglan_sleeves",
+      "status": "accepted",
+      "sheetId": "ext-11",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "partOption:sleeves:shape:dolman_sleeves",
+      "status": "rejected",
+      "sheetId": "ext-11",
+      "row": 3,
+      "column": 1,
+      "reason": "袖ぐりの形がドルマン袖でなくパフ袖に近い"
+    },
+    {
+      "key": "partOption:sleeves:shape:batwing_sleeves",
+      "status": "accepted",
+      "sheetId": "ext-11",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "partOption:sleeves:structure:split_sleeves",
+      "status": "accepted",
+      "sheetId": "ext-11",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "partOption:sleeves:structure:detached_sleeves",
+      "status": "accepted",
+      "sheetId": "ext-12",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "partOption:sleeves:cuff:french_cuffs",
+      "status": "accepted",
+      "sheetId": "ext-12",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "partOption:sleeves:cuff:ruffled_cuffs",
+      "status": "accepted",
+      "sheetId": "ext-12",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "partOption:sleeves:cuff:buckled_cuffs",
+      "status": "accepted",
+      "sheetId": "ext-12",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "partOption:sleeves:cuff:split_cuffs",
+      "status": "accepted",
+      "sheetId": "ext-12",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "partOption:closure:type:double_breasted",
+      "status": "accepted",
+      "sheetId": "ext-12",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "partOption:closure:type:frog_closures",
+      "status": "accepted",
+      "sheetId": "ext-12",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "partOption:closure:type:corset_lacing",
+      "status": "accepted",
+      "sheetId": "ext-12",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "partOption:closure:type:clasp_closure",
+      "status": "accepted",
+      "sheetId": "ext-12",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "partOption:hem:shape:scalloped_hem",
+      "status": "accepted",
+      "sheetId": "ext-13",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "partOption:hem:shape:handkerchief_hem",
+      "status": "accepted",
+      "sheetId": "ext-13",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "partOption:hem:shape:high_low_hem",
+      "status": "accepted",
+      "sheetId": "ext-13",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "partOption:hem:shape:fishtail_hem",
+      "status": "accepted",
+      "sheetId": "ext-13",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "partOption:cb_bodice:construction:princess_seams",
+      "status": "accepted",
+      "sheetId": "ext-13",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "partOption:cb_bodice:construction:corseted_structure",
+      "status": "accepted",
+      "sheetId": "ext-13",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "decoration:silver_embroidery",
+      "status": "accepted",
+      "sheetId": "ext-13",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "decoration:crystal_embroidery",
+      "status": "accepted",
+      "sheetId": "ext-13",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "decoration:rose_ornament",
+      "status": "accepted",
+      "sheetId": "ext-13",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "decoration:cross_ornament",
+      "status": "accepted",
+      "sheetId": "ext-14",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "decoration:metal_studs",
+      "status": "accepted",
+      "sheetId": "ext-14",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "decoration:pearl_details",
+      "status": "accepted",
+      "sheetId": "ext-14",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "decoration:feather_details",
+      "status": "accepted",
+      "sheetId": "ext-14",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "decoration:ruffles",
+      "status": "accepted",
+      "sheetId": "ext-14",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "decoration:piping",
+      "status": "accepted",
+      "sheetId": "ext-14",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "decoration:tassels",
+      "status": "accepted",
+      "sheetId": "ext-14",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "decoration:fur_trim",
+      "status": "accepted",
+      "sheetId": "ext-14",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "decoration:sequins",
+      "status": "accepted",
+      "sheetId": "ext-14",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "decoration:rhinestones",
+      "status": "accepted",
+      "sheetId": "ext-15",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "decoration:gem_settings",
+      "status": "accepted",
+      "sheetId": "ext-15",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "decoration:epaulette_ornaments",
+      "status": "accepted",
+      "sheetId": "ext-15",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "decoration:fictional_insignia",
+      "status": "accepted",
+      "sheetId": "ext-15",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "decoration:lace_panels",
+      "status": "accepted",
+      "sheetId": "ext-15",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "decoration:gear_ornaments",
+      "status": "accepted",
+      "sheetId": "ext-15",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "decoration:clockwork_details",
+      "status": "accepted",
+      "sheetId": "ext-15",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "decoration:soutache",
+      "status": "accepted",
+      "sheetId": "ext-15",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "decoration:smocking",
+      "status": "accepted",
+      "sheetId": "ext-15",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "decoration:pintucks",
+      "status": "accepted",
+      "sheetId": "ext-16",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "decoration:fringe",
+      "status": "accepted",
+      "sheetId": "ext-16",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "decoration:rosettes",
+      "status": "accepted",
+      "sheetId": "ext-16",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "decoration:ornamental_clasps",
+      "status": "accepted",
+      "sheetId": "ext-16",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "accessoryOption:cb_acc_headwear:type:cb_hat_top",
+      "status": "accepted",
+      "sheetId": "ext-16",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "accessoryOption:cb_acc_headwear:type:cb_hat_bowler",
+      "status": "accepted",
+      "sheetId": "ext-16",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "accessoryOption:cb_acc_headwear:type:cb_hat_beret",
+      "status": "accepted",
+      "sheetId": "ext-16",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "accessoryOption:cb_acc_headwear:type:officer_cap",
+      "status": "accepted",
+      "sheetId": "ext-16",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "accessoryOption:cb_acc_headwear:type:tricorn_hat",
+      "status": "accepted",
+      "sheetId": "ext-16",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "accessoryOption:cb_acc_headwear:type:witch_hat",
+      "status": "accepted",
+      "sheetId": "ext-17",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "accessoryOption:cb_acc_headwear:type:tall_crown",
+      "status": "accepted",
+      "sheetId": "ext-17",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "accessoryOption:cb_acc_mask:type:masquerade_mask",
+      "status": "accepted",
+      "sheetId": "ext-17",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "accessoryOption:cb_acc_mask:type:venetian_full_face_mask",
+      "status": "accepted",
+      "sheetId": "ext-17",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "accessoryOption:cb_acc_mask:type:cb_mask_fox",
+      "status": "accepted",
+      "sheetId": "ext-17",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "accessoryOption:cb_acc_mask:type:cb_mask_plague",
+      "status": "accepted",
+      "sheetId": "ext-17",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "accessoryOption:cb_acc_hair:type:cb_hair_kanzashi",
+      "status": "accepted",
+      "sheetId": "ext-17",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "accessoryOption:cb_acc_hair:type:cb_hair_comb",
+      "status": "accepted",
+      "sheetId": "ext-17",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "accessoryOption:cb_acc_necklace:type:cb_neck_choker",
+      "status": "accepted",
+      "sheetId": "ext-17",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "accessoryOption:cb_acc_necklace:type:cb_neck_torc",
+      "status": "accepted",
+      "sheetId": "ext-18",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "accessoryOption:cb_acc_tie:type:cb_tie_jabot",
+      "status": "accepted",
+      "sheetId": "ext-18",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "accessoryOption:cb_acc_tie:type:cb_tie_ascot",
+      "status": "accepted",
+      "sheetId": "ext-18",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "accessoryOption:cb_acc_tie:type:cb_tie_bolo",
+      "status": "accepted",
+      "sheetId": "ext-18",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "accessoryOption:cb_acc_watch:type:cb_watch_pocket",
+      "status": "accepted",
+      "sheetId": "ext-18",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "accessoryOption:cb_acc_belt:type:cb_belt_corset",
+      "status": "accepted",
+      "sheetId": "ext-18",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "accessoryOption:cb_acc_belt:type:cb_belt_sword",
+      "status": "accepted",
+      "sheetId": "ext-18",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "accessoryOption:cb_acc_earrings:type:cb_ear_chandelier",
+      "status": "accepted",
+      "sheetId": "ext-18",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "accessoryOption:cb_acc_earrings:type:cb_ear_cuff",
+      "status": "accepted",
+      "sheetId": "ext-18",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "accessoryOption:cb_acc_shoes:type:cb_shoe_zori",
+      "status": "accepted",
+      "sheetId": "ext-19",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "accessoryOption:cb_acc_shoes:type:cb_shoe_platform",
+      "status": "accepted",
+      "sheetId": "ext-19",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "material:organza",
+      "status": "accepted",
+      "sheetId": "ext-19",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "material:flowing_chiffon",
+      "status": "accepted",
+      "sheetId": "ext-19",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "material:jacquard",
+      "status": "accepted",
+      "sheetId": "ext-19",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "material:tweed",
+      "status": "accepted",
+      "sheetId": "ext-19",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "material:suede",
+      "status": "accepted",
+      "sheetId": "ext-19",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "material:mesh",
+      "status": "accepted",
+      "sheetId": "ext-19",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "material:chainmail",
+      "status": "accepted",
+      "sheetId": "ext-19",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "pattern:damask",
+      "status": "accepted",
+      "sheetId": "ext-20",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "pattern:pinstripe",
+      "status": "accepted",
+      "sheetId": "ext-20",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "pattern:tartan",
+      "status": "accepted",
+      "sheetId": "ext-20",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "pattern:houndstooth",
+      "status": "accepted",
+      "sheetId": "ext-20",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "pattern:paisley",
+      "status": "accepted",
+      "sheetId": "ext-20",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "pattern:dragon_pattern",
+      "status": "accepted",
+      "sheetId": "ext-20",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "pattern:gear_pattern",
+      "status": "accepted",
+      "sheetId": "ext-20",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "specialOption:wings:type:angel_wings",
+      "status": "accepted",
+      "sheetId": "ext-20",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "specialOption:wings:type:fallen_angel_wings",
+      "status": "accepted",
+      "sheetId": "ext-20",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "specialOption:wings:type:demon_wings",
+      "status": "accepted",
+      "sheetId": "ext-21",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "specialOption:wings:type:mechanical_wings",
+      "status": "accepted",
+      "sheetId": "ext-21",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "specialOption:wings:type:butterfly_wings",
+      "status": "accepted",
+      "sheetId": "ext-21",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "specialOption:wings:type:dragon_wings",
+      "status": "accepted",
+      "sheetId": "ext-21",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "specialOption:horns:type:horn_ram",
+      "status": "accepted",
+      "sheetId": "ext-21",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "specialOption:horns:type:horn_antler",
+      "status": "accepted",
+      "sheetId": "ext-21",
+      "row": 2,
+      "column": 3
+    },
+    {
+      "key": "specialOption:horns:type:horn_crystal",
+      "status": "accepted",
+      "sheetId": "ext-21",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "specialOption:halo:type:halo_ring",
+      "status": "accepted",
+      "sheetId": "ext-21",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "specialOption:halo:type:halo_gear",
+      "status": "accepted",
+      "sheetId": "ext-21",
+      "row": 3,
+      "column": 3
+    },
+    {
+      "key": "specialOption:tail:type:tail_fox",
+      "status": "accepted",
+      "sheetId": "ext-22",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "specialOption:tail:type:tail_dragon",
+      "status": "accepted",
+      "sheetId": "ext-22",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "specialOption:magical:type:magic_circle",
+      "status": "accepted",
+      "sheetId": "ext-22",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "preset:royalty",
+      "status": "accepted",
+      "sheetId": "ext-23",
+      "row": 1,
+      "column": 1
+    },
+    {
+      "key": "preset:knight",
+      "status": "accepted",
+      "sheetId": "ext-23",
+      "row": 1,
+      "column": 2
+    },
+    {
+      "key": "preset:gothic_tailcoat",
+      "status": "accepted",
+      "sheetId": "ext-23",
+      "row": 1,
+      "column": 3
+    },
+    {
+      "key": "preset:clockwork_suit",
+      "status": "accepted",
+      "sheetId": "ext-23",
+      "row": 2,
+      "column": 1
+    },
+    {
+      "key": "preset:ritual_priest",
+      "status": "accepted",
+      "sheetId": "ext-23",
+      "row": 2,
+      "column": 2
+    },
+    {
+      "key": "preset:prince_half_cape",
+      "status": "rejected",
+      "sheetId": "ext-23",
+      "row": 2,
+      "column": 3,
+      "reason": "現行プリセット変換が片肩マントを省略しており、画像と見本名の意味を同時に一致させられない"
+    },
+    {
+      "key": "preset:recipe_dragon_robe",
+      "status": "accepted",
+      "sheetId": "ext-23",
+      "row": 3,
+      "column": 1
+    },
+    {
+      "key": "preset:recipe_space_captain",
+      "status": "accepted",
+      "sheetId": "ext-23",
+      "row": 3,
+      "column": 2
+    },
+    {
+      "key": "preset:circus_ringmaster",
+      "status": "accepted",
+      "sheetId": "ext-23",
+      "row": 3,
+      "column": 3
+    }
+  ]
+}

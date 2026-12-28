@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><title>Atelier browser QA</title>
+<style>body{font:16px system-ui;margin:18px 18px 18px 430px;background:#f4f0e5;color:#253343}pre{white-space:pre-wrap;font-size:15px;background:white;padding:16px;border:1px solid #aaa}#frames{position:fixed;top:0;left:0;z-index:10}iframe{display:block;border:1px solid #555;max-width:none}h1{font-size:22px}button{font:inherit}</style>
+<h1>Browser QA — v1.1.0-rc.1</h1><p>実 Chromium DOM / 390px iframe / synthetic touch pointer events (not iPhone Safari)</p><pre id="report">Running…</pre><div id="frames"></div>
+<script type=module>
+import * as c from './src/core.js';
+const report=document.querySelector('#report'),frames=document.querySelector('#frames'),lines=[];
+let passes=0,failures=0;
+const log=(x)=>{lines.push(x);report.textContent=lines.join('\n')};
+const check=(name,test,detail='')=>{if(test){passes++;log('PASS '+name+(detail?' — '+detail:''));}else{failures++;log('FAIL '+name+(detail?' — '+detail:''));}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const load=async(path,width=390,height=844)=>{
+ let f=document.createElement('iframe');f.width=width;f.height=height;
+ const loaded=new Promise(r=>f.addEventListener('load',r,{once:true}));f.src=path;frames.append(f);await loaded;
+ for(let i=0;i<100&&!f.contentDocument.querySelector('.choice');i++)await sleep(50);
+ await sleep(500);return f;
+};
+const state=f=>JSON.parse(f.contentWindow.localStorage.getItem(c.STORAGE_KEY));
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const measure=f=>{const w=f.contentWindow,d=f.contentDocument,rs=w.performance.getEntriesByType('resource'),imgs=rs.filter(r=>r.name.includes('.webp'));
+return {viewport:w.innerWidth+'×'+w.innerHeight,cards:d.querySelectorAll('.choice').length,domImages:d.images.length,resourceImages:imgs.length,imageDecodedBytes:imgs.reduce((a,r)=>a+r.decodedBodySize,0),imageTransferBytes:imgs.reduce((a,r)=>a+r.transferSize,0),lazyImages:[...d.images].filter(i=>i.loading==='lazy').length,domContentLoadedMs:Math.round(w.performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd||0),width:d.documentElement.scrollWidth};
+};
+async function run(){
+ localStorage.removeItem(c.STORAGE_KEY);
+ const baseline=await load('./baseline/index.html');
+ log('BASELINE '+JSON.stringify(measure(baseline)));baseline.remove();
+ localStorage.removeItem(c.STORAGE_KEY);
+ const f=await load('./index.html');let d=f.contentDocument,w=f.contentWindow;
+ const one=s=>d.querySelector(s),all=s=>[...d.querySelectorAll(s)],click=s=>one(s).click();
+ const m=measure(f);log('RC '+JSON.stringify(m));
+ check('390px no document overflow',m.width<=390);
+ check('bounded initial grid',m.cards<=24&&m.resourceImages<c.imageManifest.length,m.resourceImages+' of '+c.imageManifest.length);
+ check('all image elements lazy',m.domImages===m.lazyImages);
+ const k='garment.outer',chooseSel='.choice[data-key="'+k+'"][data-id]';
+ const card=all(chooseSel).find(x=>x.getAttribute('aria-pressed')==='false'),id=card.dataset.id,original=state(f);
+ // Actual DOM pointer event dispatch to app under mobile-width layout.
+ const rect=card.getBoundingClientRect(),x=rect.x+rect.width/2,y=rect.y+Math.min(20,rect.height/2);
+ function ptr(el,type,x1=x,y1=y,pid=1){el.dispatchEvent(new w.PointerEvent(type,{bubbles:true,cancelable:true,pointerType:'touch',pointerId:pid,isPrimary:true,clientX:x1,clientY:y1,button:0}));}
+ ptr(card,'pointerdown');ptr(card,'pointerup');
+ let s=state(f);
+ check('single stationary touch pointerup commits',s.values[k]===id&&id!==original.values[k]);
+ check('immediate semi lock',s.locks.includes(k)&&one('[data-action="lock"]').getAttribute('aria-pressed')==='true');
+ check('selected card rerender',one(chooseSel+'[data-id="'+id+'"]').getAttribute('aria-pressed')==='true');
+ check('fitting board immediately updated',!!one('.board [data-key="'+k+'"] .tile-lock')&&one('.board [data-key="'+k+'"]').textContent.includes(card.getAttribute('aria-label')));
+ const another=all(chooseSel).find(x=>x.dataset.id!==id);another.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true,detail:1,clientX:x,clientY:y}));
+ check('compatibility click after rerender suppressed',eq(state(f),s));
+ const ar=another.getBoundingClientRect(),ax=ar.x+ar.width/2,ay=ar.y+20;
+ ptr(another,'pointerdown',ax,ay,2);ptr(another,'pointermove',ax,ay+70,2);ptr(another,'pointercancel',ax,ay+70,2);ptr(another,'pointerup',ax,ay+70,2);
+ check('scroll gesture and cancel do not choose',eq(state(f),s));
+ w.scrollTo({top:Math.min(950,d.documentElement.scrollHeight-844),behavior:'instant'});await sleep(220);
+ check('mobile viewport actually scrolls',w.scrollY>0,'scrollY='+w.scrollY+'; documentHeight='+d.documentElement.scrollHeight);
+ w.scrollTo({top:0,behavior:'instant'});
+ click('[data-action="open-board"]');check('mobile fitting memo opens with lock',!!one('.board.open [data-key="'+k+'"] .tile-lock'));click('.board-mobile-close');
+ click('[data-action="reroll-all"]');check('fixed garment preserved on all reroll',state(f).values[k]===id&&state(f).locks.includes(k));
+ // Unlock and genuine second intentional pointer tap, not suppressed.
+ click('[data-action="lock"]');check('unlock updates display',!state(f).locks.includes(k)&&one('[data-action="lock"]').getAttribute('aria-pressed')==='false');
+ const next=all(chooseSel).find(x=>x.dataset.id!==id),r=next.getBoundingClientRect(),nx=r.x+r.width/2,ny=r.y+20;
+ ptr(next,'pointerdown',nx,ny,3);ptr(next,'pointerup',nx,ny,3);
+ check('next touch selects independently',state(f).values[k]===next.dataset.id&&state(f).locks.includes(k));
+ const search=q=>{const box=one('#search-choices');box.value=q;box.dispatchEvent(new w.Event('input',{bubbles:true}));};
+ search('trench');check('English search',all('.choice').some(x=>x.dataset.id==='trench_coat')||all('.choice').some(x=>x.textContent.includes('トレンチ')));
+ search('トレンチ');check('Japanese search',all('.choice').some(x=>x.textContent.includes('トレンチ')));
+ search('');click('[data-action="filter"][data-id="art"]');check('illustrations only',all('.choice').length>0&&all('.choice').every(x=>x.querySelector('img')));
+ click('[data-action="filter"][data-id="all"]');let n=all('.choice').length;
+ if(one('[data-action="more"]')){click('[data-action="more"]');check('progressive 24 more',all('.choice').length>n&&all('.choice').length<=n+24);}
+ else check('progressive paging available',false);
+ await sleep(200);let broken=all('.choice-image').find(i=>i.complete&&i.naturalWidth===0);check('loaded choice images not broken',!broken);
+ const img=one('.choice-image');img.dispatchEvent(new w.Event('error',{bubbles:false}));check('failed image text fallback',img.hidden&&!!img.parentElement.querySelector('.choice-label')&&img.parentElement.querySelector('.choice-label').textContent.length>0);
+ click('.navbutton[data-id="result"]');for(const type of ['detailed','short','ja']){click('[data-action="output-tab"][data-id="'+type+'"]');check('output '+type,one('#prompt-text').value.length>0)}
+ const saved=state(f);f.remove();
+ const reload=await load('./index.html');check('saved draft restored after reload',eq(state(reload),saved));
+ for(const width of [375,430,1440]){reload.width=width;await sleep(150);check(width+'px no overflow',reload.contentDocument.documentElement.scrollWidth<=width);}
+ reload.width=390;
+ check('unchanged v1.0.1 saved-data key',c.STORAGE_KEY==='bishounenTailor.v1.draft');
+ log('SUMMARY '+passes+' passed / '+failures+' failed');
+}
+run().catch(e=>log('ERROR '+e.stack));
+</script>

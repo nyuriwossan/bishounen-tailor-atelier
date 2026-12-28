@@ -1,0 +1,1829 @@
+{
+  "existing": 99,
+  "existingBytes": 1577024,
+  "targetTotal": 300,
+  "newCount": 201,
+  "estimatedSheets": 23,
+  "counts": {
+    "基本衣装": 36,
+    "セット衣装": 36,
+    "ディテール": 42,
+    "装飾": 25,
+    "小物": 25,
+    "素材・柄": 14,
+    "特殊パーツ": 14,
+    "完成プリセット": 9
+  },
+  "notesJa": "原本のIDをキーに付与。絵の品質・対応を確認し、近似する候補は置換・削除可能。既存99点は保持。3×3を22枚、3点を1枚（カテゴリ単位の混在を最小化）。完成衣装は素材見本でなく配色・装飾が分かる具体例、類似画像は作らない。",
+  "candidates": [
+    {
+      "category": "基本衣装",
+      "key": "garment:pannier_court_gown",
+      "id": "pannier_court_gown",
+      "labelJa": "パニエのコートガウン",
+      "english": "pannier court gown",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:gothic_dress",
+      "id": "gothic_dress",
+      "labelJa": "ゴシックドレス",
+      "english": "gothic dress",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:lolita_dress",
+      "id": "lolita_dress",
+      "labelJa": "ロリータドレス",
+      "english": "lolita dress",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:qipao",
+      "id": "qipao",
+      "labelJa": "旗袍（チャイナドレス）",
+      "english": "qipao",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:cb_kirtle",
+      "id": "cb_kirtle",
+      "labelJa": "カートル（中世の長衣ドレス）",
+      "english": "kirtle",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:furisode",
+      "id": "furisode",
+      "labelJa": "振袖",
+      "english": "furisode",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:yukata",
+      "id": "yukata",
+      "labelJa": "浴衣",
+      "english": "yukata",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:kaftan",
+      "id": "kaftan",
+      "labelJa": "カフタン",
+      "english": "kaftan",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:deel",
+      "id": "deel",
+      "labelJa": "デール",
+      "english": "deel",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:boubou",
+      "id": "boubou",
+      "labelJa": "ブーブー",
+      "english": "boubou",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:houppelande",
+      "id": "houppelande",
+      "labelJa": "ウップランド",
+      "english": "houppelande",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:bib_front_shirt",
+      "id": "bib_front_shirt",
+      "labelJa": "ビブフロントシャツ",
+      "english": "bib-front shirt",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:cb_blouse",
+      "id": "cb_blouse",
+      "labelJa": "ブラウス",
+      "english": "blouse",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:casual_shirt",
+      "id": "casual_shirt",
+      "labelJa": "カジュアルシャツ",
+      "english": "casual shirt",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:overbust_corset",
+      "id": "overbust_corset",
+      "labelJa": "オーバーバストコルセット",
+      "english": "overbust corset",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:double_breasted_vest",
+      "id": "double_breasted_vest",
+      "labelJa": "ダブルのベスト",
+      "english": "double-breasted vest",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:longline_vest",
+      "id": "longline_vest",
+      "labelJa": "ロングベスト",
+      "english": "longline vest",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:knitted_vest",
+      "id": "knitted_vest",
+      "labelJa": "ニットベスト",
+      "english": "knitted vest",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:utility_vest",
+      "id": "utility_vest",
+      "labelJa": "ユーティリティベスト",
+      "english": "utility vest",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:quilted_gambeson",
+      "id": "quilted_gambeson",
+      "labelJa": "キルティング胴着（ガンベゾン）",
+      "english": "quilted gambeson",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:chainmail_tunic",
+      "id": "chainmail_tunic",
+      "labelJa": "チェーンメイルのチュニック",
+      "english": "chainmail tunic",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:cb_breastplate",
+      "id": "cb_breastplate",
+      "labelJa": "胸当て（鎧）",
+      "english": "breastplate",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:armored_vest",
+      "id": "armored_vest",
+      "labelJa": "装甲ベスト",
+      "english": "armored vest",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:culottes",
+      "id": "culottes",
+      "labelJa": "キュロット",
+      "english": "culottes",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:cb_blazer",
+      "id": "cb_blazer",
+      "labelJa": "ブレザー",
+      "english": "blazer",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:cb_denim_jacket",
+      "id": "cb_denim_jacket",
+      "labelJa": "デニムジャケット",
+      "english": "denim jacket",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:cb_bomber_jacket",
+      "id": "cb_bomber_jacket",
+      "labelJa": "ボンバージャケット",
+      "english": "bomber jacket",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:cb_puffer_jacket",
+      "id": "cb_puffer_jacket",
+      "labelJa": "ダウンジャケット",
+      "english": "puffer jacket",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:trench_coat",
+      "id": "trench_coat",
+      "labelJa": "トレンチコート",
+      "english": "trench coat",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:cb_peacoat",
+      "id": "cb_peacoat",
+      "labelJa": "ピーコート",
+      "english": "peacoat",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:cape_coat",
+      "id": "cape_coat",
+      "labelJa": "ケープコート",
+      "english": "cape coat",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:fur_coat",
+      "id": "fur_coat",
+      "labelJa": "ファーコート",
+      "english": "fur coat",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:woven_poncho",
+      "id": "woven_poncho",
+      "labelJa": "織りのポンチョ",
+      "english": "woven poncho",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:happi_coat",
+      "id": "happi_coat",
+      "labelJa": "法被",
+      "english": "happi coat",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:kariginu",
+      "id": "kariginu",
+      "labelJa": "狩衣",
+      "english": "kariginu",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "基本衣装",
+      "key": "garment:cb_tabard",
+      "id": "cb_tabard",
+      "labelJa": "タバード",
+      "english": "tabard",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:business_suit",
+      "id": "business_suit",
+      "labelJa": "ビジネススーツ",
+      "english": "tailored suit",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:tuxedo",
+      "id": "tuxedo",
+      "labelJa": "タキシード",
+      "english": "tuxedo",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:tailcoat_suit",
+      "id": "tailcoat_suit",
+      "labelJa": "燕尾服",
+      "english": "tailcoat suit with a cutaway front and long split back tails",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:frock_coat_suit",
+      "id": "frock_coat_suit",
+      "labelJa": "フロックコートの装い",
+      "english": "frock coat suit",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:doublet_and_hose",
+      "id": "doublet_and_hose",
+      "labelJa": "ダブレット＋トランクホーズ",
+      "english": "doublet and trunk hose",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:fictional_police_uniform",
+      "id": "fictional_police_uniform",
+      "labelJa": "架空の警察官風制服",
+      "english": "fictional police-style uniform",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:mafia_style_suit",
+      "id": "mafia_style_suit",
+      "labelJa": "マフィア風スーツ",
+      "english": "mafia-style suit",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:marching_band_uniform",
+      "id": "marching_band_uniform",
+      "labelJa": "マーチングバンド制服",
+      "english": "marching band uniform",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:lamellar_armor_set",
+      "id": "lamellar_armor_set",
+      "labelJa": "ラメラーアーマー",
+      "english": "lamellar armor outfit",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:light_combat_outfit",
+      "id": "light_combat_outfit",
+      "labelJa": "軽装戦闘服",
+      "english": "light combat outfit",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:choir_robe",
+      "id": "choir_robe",
+      "labelJa": "聖歌隊ローブ",
+      "english": "choir robe with surplice",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:nun_habit",
+      "id": "nun_habit",
+      "labelJa": "シスター服",
+      "english": "nun habit",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:layered_ritual_robes",
+      "id": "layered_ritual_robes",
+      "labelJa": "薄衣を重ねた創作祭祀装束",
+      "english": "layered ceremonial robes with a translucent outer veil over an opaque inner robe",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:eastern_cloak_robe",
+      "id": "eastern_cloak_robe",
+      "labelJa": "中華風長衣と外套",
+      "english": "long Chinese-inspired robe beneath an open sleeved outer coat",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:adventurer_outfit",
+      "id": "adventurer_outfit",
+      "labelJa": "冒険者服",
+      "english": "adventurer outfit",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:hakama_outfit",
+      "id": "hakama_outfit",
+      "labelJa": "袴",
+      "english": "hakama outfit",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:haori_hakama",
+      "id": "haori_hakama",
+      "labelJa": "羽織と袴風衣装",
+      "english": "haori-style jacket over a kimono top and pleated hakama trousers",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:modern_kimono_outfit",
+      "id": "modern_kimono_outfit",
+      "labelJa": "現代和装",
+      "english": "modern kimono outfit",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:modern_chinese_outfit",
+      "id": "modern_chinese_outfit",
+      "labelJa": "現代中華風",
+      "english": "modern chinese-style outfit",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:tang_style_outfit",
+      "id": "tang_style_outfit",
+      "labelJa": "唐風衣装",
+      "english": "tang-style outfit",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:jinbei",
+      "id": "jinbei",
+      "labelJa": "甚平",
+      "english": "jinbei",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:shinobi_outfit",
+      "id": "shinobi_outfit",
+      "labelJa": "忍装束",
+      "english": "shinobi outfit",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:hanbok",
+      "id": "hanbok",
+      "labelJa": "韓服（チマチョゴリ）",
+      "english": "hanbok",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:ao_dai",
+      "id": "ao_dai",
+      "labelJa": "アオザイ",
+      "english": "ao dai",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:kurta_set",
+      "id": "kurta_set",
+      "labelJa": "クルタ＋パンツ",
+      "english": "kurta set",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:chiton_himation",
+      "id": "chiton_himation",
+      "labelJa": "キトン＋ヒマティオン",
+      "english": "chiton and himation",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:kilt_set",
+      "id": "kilt_set",
+      "labelJa": "キルトの装い",
+      "english": "kilt outfit",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:mariachi",
+      "id": "mariachi",
+      "labelJa": "マリアッチ風衣装",
+      "english": "mariachi-inspired attire",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:lederhosen_set",
+      "id": "lederhosen_set",
+      "labelJa": "レーダーホーゼンセット",
+      "english": "lederhosen outfit",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:kente",
+      "id": "kente",
+      "labelJa": "ケンテ風衣装",
+      "english": "kente-inspired attire",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:folk",
+      "id": "folk",
+      "labelJa": "ヨーロッパ民族衣装",
+      "english": "European folk costume",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:idol_stage_outfit",
+      "id": "idol_stage_outfit",
+      "labelJa": "アイドル衣装",
+      "english": "idol stage outfit",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:stage_magician_outfit",
+      "id": "stage_magician_outfit",
+      "labelJa": "舞台マジシャン風衣装",
+      "english": "stage magician outfit",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:suspender_shirt_trousers",
+      "id": "suspender_shirt_trousers",
+      "labelJa": "サスペンダー付きシャツとパンツ",
+      "english": "shirt and trousers with suspenders",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:linen_shirt_wide_trousers",
+      "id": "linen_shirt_wide_trousers",
+      "labelJa": "シャツとワイドトラウザーズ",
+      "english": "loose shirt and wide-leg trousers",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "セット衣装",
+      "key": "garment:buttoned_pajama_set",
+      "id": "buttoned_pajama_set",
+      "labelJa": "前開きパジャマセット",
+      "english": "button-front pajama shirt and matching relaxed trousers",
+      "source": "existing dictionary",
+      "field": "garment.full"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:collar:shape:stand_collar",
+      "id": "stand_collar",
+      "labelJa": "低い立ち襟",
+      "english": "stand collar",
+      "source": "existing dictionary",
+      "field": "part.outer.collar.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:collar:shape:sailor_collar",
+      "id": "sailor_collar",
+      "labelJa": "セーラー襟",
+      "english": "sailor collar",
+      "source": "existing dictionary",
+      "field": "part.outer.collar.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:collar:shape:spread_collar",
+      "id": "spread_collar",
+      "labelJa": "開きの広いシャツ襟",
+      "english": "spread collar",
+      "source": "existing dictionary",
+      "field": "part.outer.collar.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:collar:shape:button_down_collar",
+      "id": "button_down_collar",
+      "labelJa": "ボタンダウン襟",
+      "english": "button-down collar",
+      "source": "existing dictionary",
+      "field": "part.outer.collar.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:collar:shape:peter_pan_collar",
+      "id": "peter_pan_collar",
+      "labelJa": "ピーターパンカラー",
+      "english": "Peter Pan collar",
+      "source": "existing dictionary",
+      "field": "part.outer.collar.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:collar:shape:shawl_collar",
+      "id": "shawl_collar",
+      "labelJa": "ショールカラー",
+      "english": "shawl collar",
+      "source": "existing dictionary",
+      "field": "part.outer.collar.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:collar:shape:peak_lapels",
+      "id": "peak_lapels",
+      "labelJa": "ピークドラペル",
+      "english": "peak lapels",
+      "source": "existing dictionary",
+      "field": "part.outer.collar.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:collar:shape:fur_trimmed_collar",
+      "id": "fur_trimmed_collar",
+      "labelJa": "毛皮縁の襟",
+      "english": "fur-trimmed collar",
+      "source": "existing dictionary",
+      "field": "part.outer.collar.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:collar:shape:asymmetric_lapels",
+      "id": "asymmetric_lapels",
+      "labelJa": "左右非対称のラペル",
+      "english": "asymmetric lapels",
+      "source": "existing dictionary",
+      "field": "part.outer.collar.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:neckline:shape:boat_neck",
+      "id": "boat_neck",
+      "labelJa": "ボートネック",
+      "english": "boat neck",
+      "source": "existing dictionary",
+      "field": "part.outer.neckline.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:neckline:shape:square_neckline",
+      "id": "square_neckline",
+      "labelJa": "角襟",
+      "english": "square neckline",
+      "source": "existing dictionary",
+      "field": "part.outer.neckline.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:neckline:shape:sweetheart_neckline",
+      "id": "sweetheart_neckline",
+      "labelJa": "ハートカット",
+      "english": "sweetheart neckline",
+      "source": "existing dictionary",
+      "field": "part.outer.neckline.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:neckline:shape:keyhole_neckline",
+      "id": "keyhole_neckline",
+      "labelJa": "キーホール",
+      "english": "keyhole neckline",
+      "source": "existing dictionary",
+      "field": "part.outer.neckline.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:neckline:shape:cowl_neckline",
+      "id": "cowl_neckline",
+      "labelJa": "たるみのある胸元",
+      "english": "cowl neckline",
+      "source": "existing dictionary",
+      "field": "part.outer.neckline.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:neckline:shape:surplice_neckline",
+      "id": "surplice_neckline",
+      "labelJa": "交差する打ち合わせ",
+      "english": "surplice neckline",
+      "source": "existing dictionary",
+      "field": "part.outer.neckline.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:shoulders:shape:padded_shoulders",
+      "id": "padded_shoulders",
+      "labelJa": "肩パッド",
+      "english": "padded shoulders",
+      "source": "existing dictionary",
+      "field": "part.outer.shoulders.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:shoulders:shape:puff_shoulders",
+      "id": "puff_shoulders",
+      "labelJa": "パフ",
+      "english": "puffed shoulders",
+      "source": "existing dictionary",
+      "field": "part.outer.shoulders.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:shoulders:shape:dropped_shoulders",
+      "id": "dropped_shoulders",
+      "labelJa": "ドロップショルダー",
+      "english": "dropped shoulders",
+      "source": "existing dictionary",
+      "field": "part.outer.shoulders.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:shoulders:shape:epaulettes",
+      "id": "epaulettes",
+      "labelJa": "肩章",
+      "english": "epaulettes",
+      "source": "existing dictionary",
+      "field": "part.outer.shoulders.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:shoulders:shape:cape_shoulders",
+      "id": "cape_shoulders",
+      "labelJa": "ケープ状の肩",
+      "english": "cape shoulders",
+      "source": "existing dictionary",
+      "field": "part.outer.shoulders.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:sleeves:shape:lantern_sleeves",
+      "id": "lantern_sleeves",
+      "labelJa": "ランタンスリーブ",
+      "english": "lantern sleeves",
+      "source": "existing dictionary",
+      "field": "part.outer.sleeves.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:sleeves:shape:leg_of_mutton_sleeves",
+      "id": "leg_of_mutton_sleeves",
+      "labelJa": "レッグオブマトンスリーブ",
+      "english": "leg-of-mutton sleeves",
+      "source": "existing dictionary",
+      "field": "part.outer.sleeves.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:sleeves:shape:trumpet_sleeves",
+      "id": "trumpet_sleeves",
+      "labelJa": "トランペットスリーブ",
+      "english": "trumpet sleeves",
+      "source": "existing dictionary",
+      "field": "part.outer.sleeves.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:sleeves:shape:raglan_sleeves",
+      "id": "raglan_sleeves",
+      "labelJa": "ラグラン袖",
+      "english": "raglan sleeves",
+      "source": "existing dictionary",
+      "field": "part.outer.sleeves.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:sleeves:shape:dolman_sleeves",
+      "id": "dolman_sleeves",
+      "labelJa": "ドルマン袖",
+      "english": "dolman sleeves",
+      "source": "existing dictionary",
+      "field": "part.outer.sleeves.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:sleeves:shape:batwing_sleeves",
+      "id": "batwing_sleeves",
+      "labelJa": "深い袖ぐりの袖",
+      "english": "batwing sleeves",
+      "source": "existing dictionary",
+      "field": "part.outer.sleeves.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:sleeves:structure:split_sleeves",
+      "id": "split_sleeves",
+      "labelJa": "大きく割れた袖",
+      "english": "split sleeves",
+      "source": "existing dictionary",
+      "field": "part.outer.sleeves.structure"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:sleeves:structure:detached_sleeves",
+      "id": "detached_sleeves",
+      "labelJa": "付け袖",
+      "english": "detached sleeves",
+      "source": "existing dictionary",
+      "field": "part.outer.sleeves.structure"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:sleeves:cuff:french_cuffs",
+      "id": "french_cuffs",
+      "labelJa": "ダブルカフス",
+      "english": "French cuffs",
+      "source": "existing dictionary",
+      "field": "part.outer.sleeves.cuff"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:sleeves:cuff:ruffled_cuffs",
+      "id": "ruffled_cuffs",
+      "labelJa": "フリル袖口",
+      "english": "ruffled cuffs",
+      "source": "existing dictionary",
+      "field": "part.outer.sleeves.cuff"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:sleeves:cuff:buckled_cuffs",
+      "id": "buckled_cuffs",
+      "labelJa": "バックル",
+      "english": "buckled cuffs",
+      "source": "existing dictionary",
+      "field": "part.outer.sleeves.cuff"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:sleeves:cuff:split_cuffs",
+      "id": "split_cuffs",
+      "labelJa": "スリット袖口",
+      "english": "split cuffs",
+      "source": "existing dictionary",
+      "field": "part.outer.sleeves.cuff"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:closure:type:double_breasted",
+      "id": "double_breasted",
+      "labelJa": "ダブルの打ち合わせ",
+      "english": "double-breasted closure",
+      "source": "existing dictionary",
+      "field": "part.outer.closure.type"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:closure:type:frog_closures",
+      "id": "frog_closures",
+      "labelJa": "チャイナボタン",
+      "english": "frog closures",
+      "source": "existing dictionary",
+      "field": "part.outer.closure.type"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:closure:type:corset_lacing",
+      "id": "corset_lacing",
+      "labelJa": "コルセット編み上げ",
+      "english": "corset lacing",
+      "source": "existing dictionary",
+      "field": "part.outer.closure.type"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:closure:type:clasp_closure",
+      "id": "clasp_closure",
+      "labelJa": "クラスプ留め",
+      "english": "clasp closure",
+      "source": "existing dictionary",
+      "field": "part.outer.closure.type"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:hem:shape:scalloped_hem",
+      "id": "scalloped_hem",
+      "labelJa": "スカラップ裾",
+      "english": "scalloped hem",
+      "source": "existing dictionary",
+      "field": "part.outer.hem.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:hem:shape:handkerchief_hem",
+      "id": "handkerchief_hem",
+      "labelJa": "ハンカチーフ裾",
+      "english": "handkerchief hem",
+      "source": "existing dictionary",
+      "field": "part.outer.hem.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:hem:shape:high_low_hem",
+      "id": "high_low_hem",
+      "labelJa": "前が短く後ろが長い裾",
+      "english": "high-low hem",
+      "source": "existing dictionary",
+      "field": "part.outer.hem.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:hem:shape:fishtail_hem",
+      "id": "fishtail_hem",
+      "labelJa": "フィッシュテール裾",
+      "english": "fishtail hem",
+      "source": "existing dictionary",
+      "field": "part.outer.hem.shape"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:cb_bodice:construction:princess_seams",
+      "id": "princess_seams",
+      "labelJa": "プリンセスライン",
+      "english": "princess seams",
+      "source": "existing dictionary",
+      "field": "part.outer.cb_bodice.construction"
+    },
+    {
+      "category": "ディテール",
+      "key": "partOption:cb_bodice:construction:corseted_structure",
+      "id": "corseted_structure",
+      "labelJa": "コルセット構造",
+      "english": "corseted structure",
+      "source": "existing dictionary",
+      "field": "part.outer.cb_bodice.construction"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:silver_embroidery",
+      "id": "silver_embroidery",
+      "labelJa": "銀糸刺繍",
+      "english": "silver embroidery",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:crystal_embroidery",
+      "id": "crystal_embroidery",
+      "labelJa": "氷晶刺繍",
+      "english": "crystal embroidery",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:rose_ornament",
+      "id": "rose_ornament",
+      "labelJa": "薔薇飾り",
+      "english": "rose ornaments",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:cross_ornament",
+      "id": "cross_ornament",
+      "labelJa": "十字飾り",
+      "english": "cross ornaments",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:metal_studs",
+      "id": "metal_studs",
+      "labelJa": "金属鋲",
+      "english": "metal studs",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:pearl_details",
+      "id": "pearl_details",
+      "labelJa": "真珠飾り",
+      "english": "pearl details",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:feather_details",
+      "id": "feather_details",
+      "labelJa": "羽根飾り",
+      "english": "feather details",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:ruffles",
+      "id": "ruffles",
+      "labelJa": "ラッフル",
+      "english": "ruffles",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:piping",
+      "id": "piping",
+      "labelJa": "パイピング",
+      "english": "piping",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:tassels",
+      "id": "tassels",
+      "labelJa": "タッセル",
+      "english": "tassels",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:fur_trim",
+      "id": "fur_trim",
+      "labelJa": "ファー縁取り",
+      "english": "fur trim",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:sequins",
+      "id": "sequins",
+      "labelJa": "スパンコール",
+      "english": "sequins",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:rhinestones",
+      "id": "rhinestones",
+      "labelJa": "ラインストーン",
+      "english": "rhinestones",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:gem_settings",
+      "id": "gem_settings",
+      "labelJa": "宝石の飾り座",
+      "english": "gem settings",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:epaulette_ornaments",
+      "id": "epaulette_ornaments",
+      "labelJa": "飾り肩章",
+      "english": "ornamental epaulettes",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:fictional_insignia",
+      "id": "fictional_insignia",
+      "labelJa": "架空の徽章",
+      "english": "fictional insignia",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:lace_panels",
+      "id": "lace_panels",
+      "labelJa": "レースパネル",
+      "english": "lace panels",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:gear_ornaments",
+      "id": "gear_ornaments",
+      "labelJa": "歯車飾り",
+      "english": "gear ornaments",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:clockwork_details",
+      "id": "clockwork_details",
+      "labelJa": "時計仕掛けの意匠",
+      "english": "clockwork details",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:soutache",
+      "id": "soutache",
+      "labelJa": "スータシエ刺繍",
+      "english": "soutache",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:smocking",
+      "id": "smocking",
+      "labelJa": "スモッキング",
+      "english": "smocking",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:pintucks",
+      "id": "pintucks",
+      "labelJa": "ピンタック",
+      "english": "pintucks",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:fringe",
+      "id": "fringe",
+      "labelJa": "フリンジ",
+      "english": "fringe",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:rosettes",
+      "id": "rosettes",
+      "labelJa": "円形に折った布飾り",
+      "english": "pleated rosettes",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "装飾",
+      "key": "decoration:ornamental_clasps",
+      "id": "ornamental_clasps",
+      "labelJa": "装飾クラスプ",
+      "english": "ornamental clasps",
+      "source": "existing dictionary",
+      "field": "decor.outer.1"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_headwear:type:cb_hat_top",
+      "id": "cb_hat_top",
+      "labelJa": "シルクハット",
+      "english": "top hat",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_headwear.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_headwear:type:cb_hat_bowler",
+      "id": "cb_hat_bowler",
+      "labelJa": "山高帽",
+      "english": "bowler hat",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_headwear.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_headwear:type:cb_hat_beret",
+      "id": "cb_hat_beret",
+      "labelJa": "ベレー帽",
+      "english": "beret",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_headwear.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_headwear:type:officer_cap",
+      "id": "officer_cap",
+      "labelJa": "将校帽",
+      "english": "officer cap",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_headwear.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_headwear:type:tricorn_hat",
+      "id": "tricorn_hat",
+      "labelJa": "三角帽",
+      "english": "tricorn hat",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_headwear.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_headwear:type:witch_hat",
+      "id": "witch_hat",
+      "labelJa": "魔女帽",
+      "english": "wide-brimmed pointed witch hat",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_headwear.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_headwear:type:tall_crown",
+      "id": "tall_crown",
+      "labelJa": "背の高い冠",
+      "english": "a tall crown",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_headwear.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_mask:type:masquerade_mask",
+      "id": "masquerade_mask",
+      "labelJa": "舞踏会の目元仮面",
+      "english": "a masquerade eye mask",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_mask.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_mask:type:venetian_full_face_mask",
+      "id": "venetian_full_face_mask",
+      "labelJa": "ヴェネツィアの全面仮面",
+      "english": "full-face Venetian bauta mask",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_mask.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_mask:type:cb_mask_fox",
+      "id": "cb_mask_fox",
+      "labelJa": "狐面",
+      "english": "Japanese fox mask",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_mask.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_mask:type:cb_mask_plague",
+      "id": "cb_mask_plague",
+      "labelJa": "嘴の仮面",
+      "english": "plague doctor mask",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_mask.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_hair:type:cb_hair_kanzashi",
+      "id": "cb_hair_kanzashi",
+      "labelJa": "簪",
+      "english": "kanzashi hairpin",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_hair.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_hair:type:cb_hair_comb",
+      "id": "cb_hair_comb",
+      "labelJa": "コーム・櫛",
+      "english": "decorative hair comb",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_hair.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_necklace:type:cb_neck_choker",
+      "id": "cb_neck_choker",
+      "labelJa": "チョーカー",
+      "english": "choker",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_necklace.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_necklace:type:cb_neck_torc",
+      "id": "cb_neck_torc",
+      "labelJa": "トルク（首環）",
+      "english": "torc",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_necklace.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_tie:type:cb_tie_jabot",
+      "id": "cb_tie_jabot",
+      "labelJa": "ジャボ",
+      "english": "lace jabot",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_tie.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_tie:type:cb_tie_ascot",
+      "id": "cb_tie_ascot",
+      "labelJa": "アスコットタイ",
+      "english": "ascot tie",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_tie.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_tie:type:cb_tie_bolo",
+      "id": "cb_tie_bolo",
+      "labelJa": "ループタイ",
+      "english": "bolo tie",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_tie.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_watch:type:cb_watch_pocket",
+      "id": "cb_watch_pocket",
+      "labelJa": "懐中時計",
+      "english": "pocket watch",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_watch.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_belt:type:cb_belt_corset",
+      "id": "cb_belt_corset",
+      "labelJa": "コルセットベルト",
+      "english": "corset belt",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_belt.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_belt:type:cb_belt_sword",
+      "id": "cb_belt_sword",
+      "labelJa": "剣帯",
+      "english": "sword belt",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_belt.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_earrings:type:cb_ear_chandelier",
+      "id": "cb_ear_chandelier",
+      "labelJa": "シャンデリア",
+      "english": "chandelier earrings",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_earrings.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_earrings:type:cb_ear_cuff",
+      "id": "cb_ear_cuff",
+      "labelJa": "イヤーカフ",
+      "english": "ear cuffs",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_earrings.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_shoes:type:cb_shoe_zori",
+      "id": "cb_shoe_zori",
+      "labelJa": "草履",
+      "english": "zori sandals",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_shoes.type"
+    },
+    {
+      "category": "小物",
+      "key": "accessoryOption:cb_acc_shoes:type:cb_shoe_platform",
+      "id": "cb_shoe_platform",
+      "labelJa": "厚底靴",
+      "english": "platform shoes",
+      "source": "existing dictionary",
+      "field": "accessory.cb_acc_shoes.type"
+    },
+    {
+      "category": "素材・柄",
+      "key": "material:organza",
+      "id": "organza",
+      "labelJa": "オーガンジー",
+      "english": "organza",
+      "source": "existing dictionary",
+      "field": "material.outer"
+    },
+    {
+      "category": "素材・柄",
+      "key": "material:flowing_chiffon",
+      "id": "flowing_chiffon",
+      "labelJa": "流れるようなシフォン",
+      "english": "flowing chiffon",
+      "source": "existing dictionary",
+      "field": "material.outer"
+    },
+    {
+      "category": "素材・柄",
+      "key": "material:jacquard",
+      "id": "jacquard",
+      "labelJa": "ジャカード",
+      "english": "jacquard",
+      "source": "existing dictionary",
+      "field": "material.outer"
+    },
+    {
+      "category": "素材・柄",
+      "key": "material:tweed",
+      "id": "tweed",
+      "labelJa": "ツイード",
+      "english": "tweed",
+      "source": "existing dictionary",
+      "field": "material.outer"
+    },
+    {
+      "category": "素材・柄",
+      "key": "material:suede",
+      "id": "suede",
+      "labelJa": "スエード",
+      "english": "suede",
+      "source": "existing dictionary",
+      "field": "material.outer"
+    },
+    {
+      "category": "素材・柄",
+      "key": "material:mesh",
+      "id": "mesh",
+      "labelJa": "メッシュ",
+      "english": "mesh",
+      "source": "existing dictionary",
+      "field": "material.outer"
+    },
+    {
+      "category": "素材・柄",
+      "key": "material:chainmail",
+      "id": "chainmail",
+      "labelJa": "鎖帷子",
+      "english": "chainmail",
+      "source": "existing dictionary",
+      "field": "material.outer"
+    },
+    {
+      "category": "素材・柄",
+      "key": "pattern:damask",
+      "id": "damask",
+      "labelJa": "ダマスク",
+      "english": "damask pattern",
+      "source": "existing dictionary",
+      "field": "pattern.outer"
+    },
+    {
+      "category": "素材・柄",
+      "key": "pattern:pinstripe",
+      "id": "pinstripe",
+      "labelJa": "ピンストライプ",
+      "english": "pinstripe",
+      "source": "existing dictionary",
+      "field": "pattern.outer"
+    },
+    {
+      "category": "素材・柄",
+      "key": "pattern:tartan",
+      "id": "tartan",
+      "labelJa": "タータン",
+      "english": "tartan",
+      "source": "existing dictionary",
+      "field": "pattern.outer"
+    },
+    {
+      "category": "素材・柄",
+      "key": "pattern:houndstooth",
+      "id": "houndstooth",
+      "labelJa": "千鳥格子",
+      "english": "houndstooth pattern",
+      "source": "existing dictionary",
+      "field": "pattern.outer"
+    },
+    {
+      "category": "素材・柄",
+      "key": "pattern:paisley",
+      "id": "paisley",
+      "labelJa": "ペイズリー",
+      "english": "paisley pattern",
+      "source": "existing dictionary",
+      "field": "pattern.outer"
+    },
+    {
+      "category": "素材・柄",
+      "key": "pattern:dragon_pattern",
+      "id": "dragon_pattern",
+      "labelJa": "竜文様",
+      "english": "dragon pattern",
+      "source": "existing dictionary",
+      "field": "pattern.outer"
+    },
+    {
+      "category": "素材・柄",
+      "key": "pattern:gear_pattern",
+      "id": "gear_pattern",
+      "labelJa": "歯車柄",
+      "english": "gear pattern",
+      "source": "existing dictionary",
+      "field": "pattern.outer"
+    },
+    {
+      "category": "特殊パーツ",
+      "key": "specialOption:wings:type:angel_wings",
+      "id": "angel_wings",
+      "labelJa": "天使の翼",
+      "english": "angel wings",
+      "source": "existing dictionary",
+      "field": "special.wings.type"
+    },
+    {
+      "category": "特殊パーツ",
+      "key": "specialOption:wings:type:fallen_angel_wings",
+      "id": "fallen_angel_wings",
+      "labelJa": "堕天使の翼",
+      "english": "fallen angel wings",
+      "source": "existing dictionary",
+      "field": "special.wings.type"
+    },
+    {
+      "category": "特殊パーツ",
+      "key": "specialOption:wings:type:demon_wings",
+      "id": "demon_wings",
+      "labelJa": "悪魔の翼",
+      "english": "demon wings",
+      "source": "existing dictionary",
+      "field": "special.wings.type"
+    },
+    {
+      "category": "特殊パーツ",
+      "key": "specialOption:wings:type:mechanical_wings",
+      "id": "mechanical_wings",
+      "labelJa": "機械の翼",
+      "english": "mechanical wings",
+      "source": "existing dictionary",
+      "field": "special.wings.type"
+    },
+    {
+      "category": "特殊パーツ",
+      "key": "specialOption:wings:type:butterfly_wings",
+      "id": "butterfly_wings",
+      "labelJa": "蝶の翼",
+      "english": "butterfly wings",
+      "source": "existing dictionary",
+      "field": "special.wings.type"
+    },
+    {
+      "category": "特殊パーツ",
+      "key": "specialOption:wings:type:dragon_wings",
+      "id": "dragon_wings",
+      "labelJa": "竜の翼",
+      "english": "dragon wings",
+      "source": "existing dictionary",
+      "field": "special.wings.type"
+    },
+    {
+      "category": "特殊パーツ",
+      "key": "specialOption:horns:type:horn_ram",
+      "id": "horn_ram",
+      "labelJa": "羊の角",
+      "english": "ram horns",
+      "source": "existing dictionary",
+      "field": "special.horns.type"
+    },
+    {
+      "category": "特殊パーツ",
+      "key": "specialOption:horns:type:horn_antler",
+      "id": "horn_antler",
+      "labelJa": "枝角",
+      "english": "antler-like horns",
+      "source": "existing dictionary",
+      "field": "special.horns.type"
+    },
+    {
+      "category": "特殊パーツ",
+      "key": "specialOption:horns:type:horn_crystal",
+      "id": "horn_crystal",
+      "labelJa": "結晶の角",
+      "english": "crystalline horns",
+      "source": "existing dictionary",
+      "field": "special.horns.type"
+    },
+    {
+      "category": "特殊パーツ",
+      "key": "specialOption:halo:type:halo_ring",
+      "id": "halo_ring",
+      "labelJa": "通常の光輪",
+      "english": "halo",
+      "source": "existing dictionary",
+      "field": "special.halo.type"
+    },
+    {
+      "category": "特殊パーツ",
+      "key": "specialOption:halo:type:halo_gear",
+      "id": "halo_gear",
+      "labelJa": "歯車の光輪",
+      "english": "gear halo",
+      "source": "existing dictionary",
+      "field": "special.halo.type"
+    },
+    {
+      "category": "特殊パーツ",
+      "key": "specialOption:tail:type:tail_fox",
+      "id": "tail_fox",
+      "labelJa": "狐の尾",
+      "english": "fox tail",
+      "source": "existing dictionary",
+      "field": "special.tail.type"
+    },
+    {
+      "category": "特殊パーツ",
+      "key": "specialOption:tail:type:tail_dragon",
+      "id": "tail_dragon",
+      "labelJa": "竜の尾",
+      "english": "dragon tail",
+      "source": "existing dictionary",
+      "field": "special.tail.type"
+    },
+    {
+      "category": "特殊パーツ",
+      "key": "specialOption:magical:type:magic_circle",
+      "id": "magic_circle",
+      "labelJa": "魔法陣風装飾",
+      "english": "arcane circle motifs",
+      "source": "existing dictionary",
+      "field": "special.magical.type"
+    },
+    {
+      "category": "完成プリセット",
+      "key": "preset:royalty",
+      "id": "royalty",
+      "labelJa": "王族・貴族",
+      "english": "Fantasy-inspired attire, royal styling, royal attire, ceremonial. A tailored pure white brocade royal uniform with a high standing collar, long fitted sleeves with ornate cuffs, a fitted waist and a royal sash, and epaulettes, accented in deep navy. Paired with wrist-length full-fingered cotton gloves and polished knee-high boots. royal uniform: structured shoulders, slim lower body, mostly symmetrical, opaque, subtle sheen.",
+      "source": "existing dictionary",
+      "field": "preset"
+    },
+    {
+      "category": "完成プリセット",
+      "key": "preset:knight",
+      "id": "knight",
+      "labelJa": "騎士",
+      "english": "Fantasy-inspired attire, military-style styling, knight attire, combat-ready. A tailored polished silver royal uniform made of plate armor with long fitted sleeves with buckled cuffs, a leather belt, and structured shoulders, accented in deep navy. Paired with forearm-length full-fingered leather gauntlets and polished knee-high boots. royal uniform: structured shoulders, slim lower body, opaque, metallic shine.",
+      "source": "existing dictionary",
+      "field": "preset"
+    },
+    {
+      "category": "完成プリセット",
+      "key": "preset:gothic_tailcoat",
+      "id": "gothic_tailcoat",
+      "labelJa": "ゴシックな燕尾服",
+      "english": "A tailored jet black velvet tailcoat suit with a cutaway front and long split back tails with peak lapels and sleeves with lace-trimmed cuffs, accented in burgundy. tailcoat suit with a cutaway front and long split back tails: opaque, matte finish.",
+      "source": "existing dictionary",
+      "field": "preset"
+    },
+    {
+      "category": "完成プリセット",
+      "key": "preset:clockwork_suit",
+      "id": "clockwork_suit",
+      "labelJa": "歯車金具のスチームパンク服",
+      "english": "A tailored warm brown leather tailored suit with multiple buckle fastenings, accented in copper, adorned with gear ornaments and clockwork details. tailored suit: opaque, matte finish.",
+      "source": "existing dictionary",
+      "field": "preset"
+    },
+    {
+      "category": "完成プリセット",
+      "key": "preset:ritual_priest",
+      "id": "ritual_priest",
+      "labelJa": "司祭の儀礼服",
+      "english": "Fantasy-inspired attire. A tailored warm ivory brocade priest-style robe with bell sleeves and a floor-sweeping hem, accented in pale gold, adorned with braided trim. A cape, worn over the priest-style robe. priest-style robe: opaque, matte finish.",
+      "source": "existing dictionary",
+      "field": "preset"
+    },
+    {
+      "category": "完成プリセット",
+      "key": "preset:prince_half_cape",
+      "id": "prince_half_cape",
+      "labelJa": "片肩マントの王子",
+      "english": "Fantasy-inspired attire. A tailored royal blue brocade royal uniform with a stand collar, accented in antique gold, adorned with ornamental clasps. royal uniform: opaque, matte finish.",
+      "source": "existing dictionary",
+      "field": "preset"
+    },
+    {
+      "category": "完成プリセット",
+      "key": "preset:recipe_dragon_robe",
+      "id": "recipe_dragon_robe",
+      "labelJa": "龍袍",
+      "english": "Chinese style-inspired attire, monarch attire, ceremonial. A deep crimson brocade hanfu with a high standing collar and wide sleeves, accented in antique gold. Paired with a tall crown. hanfu: opaque.",
+      "source": "existing dictionary",
+      "field": "preset"
+    },
+    {
+      "category": "完成プリセット",
+      "key": "preset:recipe_space_captain",
+      "id": "recipe_space_captain",
+      "labelJa": "宇宙艦長の制服",
+      "english": "Futuristic-inspired attire, commander attire, diplomacy. A pure white nylon royal uniform with epaulettes, accented in steel blue. Paired with polished knee-high boots. royal uniform: opaque.",
+      "source": "existing dictionary",
+      "field": "preset"
+    },
+    {
+      "category": "完成プリセット",
+      "key": "preset:circus_ringmaster",
+      "id": "circus_ringmaster",
+      "labelJa": "サーカスの団長服",
+      "english": "A tailored deep crimson velvet tailcoat suit with a cutaway front and long split back tails with peak lapels and a royal sash, accented in jet black, adorned with braided trim and brass buttons. Paired with polished knee-high boots. tailcoat suit with a cutaway front and long split back tails: opaque, matte finish.",
+      "source": "existing dictionary",
+      "field": "preset"
+    }
+  ]
+}

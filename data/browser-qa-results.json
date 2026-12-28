@@ -1,0 +1,14 @@
+{
+  "version": "1.1.0-rc.1",
+  "date": "2026-12-28",
+  "browser": "Chrome (Chromium), real browser",
+  "mobileTest": "390x844 same-origin iframe; synthetic DOM touch PointerEvents, not physical touch or iOS/WebKit",
+  "baseline": {"cards":24,"domImages":22,"imageResourceCount":12,"imageDecodedBodySizeBytes":181922,"imageTransferSizeBytes":185522,"domContentLoadedMs":419},
+  "candidate": {"cards":24,"domImages":35,"imageResourceCount":14,"imageDecodedBodySizeBytes":254524,"imageTransferSizeBytes":258724,"domContentLoadedMs":496,"lazyImages":35,"totalIllustrations":296},
+  "measurementNote": "One observed local preview run; not a performance benchmark on actual networks or iPhone. Decoded body size is WebP resource bytes and excludes headers.",
+  "passCount":28,
+  "failCount":0,
+  "desktopNative": {"mouseChoice":"pass","EnterChoice":"pass","lockedReroll":"pass","scroll":"pass","eightPresetImagesDecoded":"pass"},
+  "checks": ["390px no document overflow","bounded initial grid","all image elements lazy","single stationary touch pointerup commits","immediate semi lock","selected card rerender","fitting board immediately updated","compatibility click after rerender suppressed","scroll gesture and cancel do not choose","mobile viewport actually scrolls","mobile fitting memo opens with lock","fixed garment preserved on all reroll","unlock updates display","next touch selects independently","English search","Japanese search","illustrations only","progressive 24 more","loaded choice images not broken","failed image text fallback","output detailed","output short","output ja","saved draft restored after reload","375px no overflow","430px no overflow","1440px no overflow","unchanged v1.0.1 saved-data key"],
+  "remaining": ["WebKit touch test not run; iPhone Safari actual hardware test requires user confirmation","Actual network/mobile performance not measured"]
+}

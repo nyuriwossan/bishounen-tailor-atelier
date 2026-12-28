@@ -58,3 +58,27 @@ test('UI描画・選択・固定・再抽選・保存・全工程のイベント
  nav('palette');assert.match(html,/color-swatch/);
  click('undo');assert.deepEqual(state(),before);
 });
+
+test('実際のUIハンドラ：タップ1回でセミ固定・仕立てメモ更新、連打・スクロール、追加辞書とプリセット',()=>{
+ nav('garment');field('garment.outer');
+ click('mode',{id:'semi'});
+ click('unlock-all');
+ const s=state(),id=choices(s,'garment.outer').find(o=>o.id!==valueOf(s,'garment.outer')).id;
+ const card={dataset:{action:'choose',key:'garment.outer',id},disabled:false,getBoundingClientRect(){return {left:0,top:0,right:100,bottom:100}}};
+ const event=(x=20,y=20,extra={})=>({target:{closest:()=>card},pointerType:'touch',pointerId:1,isPrimary:true,detail:1,clientX:x,clientY:y,cancelable:true,preventDefault(){},...extra});
+ handlers.pointerdown(event());handlers.pointerup(event());
+ assert.equal(valueOf(state(),'garment.outer'),id);assert.ok(locked(state(),'garment.outer'));
+ const after=state();assert.match(html,/固定中/);assert.ok(html.includes('data-key="garment.outer"'));assert.ok(html.includes('data-id="'+id+'" aria-pressed="true"'));
+ handlers.click(event());assert.deepEqual(state(),after);
+ const other=choices(state(),'garment.outer').find(o=>o.id!==id).id;card.dataset.id=other;
+ handlers.pointerdown(event());handlers.pointermove(event(20,65));handlers.pointercancel(event());handlers.pointerup(event(20,65));
+ assert.deepEqual(state(),after);
+ // A keyboard click has detail=0 and remains usable.
+ handlers.click(event(0,0,{detail:0}));assert.equal(valueOf(state(),'garment.outer'),other);
+ click('unlock-all');click('mode',{id:'full'});nav('world');field('preset');assert.match(html,/完成衣装プリセット/);assert.match(html,/王族・貴族/);
+ select('preset','royalty');assert.equal(valueOf(state(),'garment.full'),'royal_uniform');
+ assert.match(html,/追加の仕立て指定/);
+ nav('styling');field('condition.full');select('condition.full','dust_stained');assert.equal(valueOf(state(),'condition.full'),'dust_stained');
+ nav('accessory');click('acc-tab',{id:'special'});assert.match(html,/特殊パーツ/);select('special.wings.type','angel_wings');assert.equal(valueOf(state(),'special.wings.type'),'angel_wings');assert.match(html,/天使の翼/);
+ change('field','special.wings.size');select('special.wings.size','wing_large');assert.equal(valueOf(state(),'special.wings.size'),'wing_large');nav('result');assert.match(document.getElementById('prompt-text').value,/large angel wings/);
+});

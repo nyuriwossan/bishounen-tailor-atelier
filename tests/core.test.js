@@ -4,8 +4,15 @@ import fs from 'node:fs';
 import * as c from '../src/core.js';
 function rng(seed=123456){return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);}
 const choose=(s,key,id)=>{const r=c.selectField(s,key,id);assert.ok(r.ok,r.message);return r.state;};
-test('全99見本が辞書IDと画像ファイルに結び付く',()=>{
- assert.equal(c.imageManifest.length,99);assert.equal(new Set(c.imageManifest.map(m=>m.key)).size,99);
+test('全収録見本が辞書IDと画像ファイルに結び付く',()=>{
+ const manifest=JSON.parse(fs.readFileSync(new URL('../data/image-manifest.json',import.meta.url)));
+ const report=JSON.parse(fs.readFileSync(new URL('../data/phase2-image-results.json',import.meta.url)));
+ assert.deepEqual(c.imageManifest,manifest.assets);
+ assert.equal(c.imageManifest.length,report.totalCount);assert.equal(new Set(c.imageManifest.map(m=>m.key)).size,report.totalCount);
+ assert.equal(c.imageManifest.filter(m=>!m.sheetId.startsWith('ext-')).length,99);
+ assert.equal(new Set(c.imageManifest.map(m=>m.image)).size,c.imageManifest.length);
+ assert.equal(fs.readdirSync(new URL('../assets/',import.meta.url)).filter(p=>p.endsWith('.webp')).length,c.imageManifest.length);
+
  for(const m of c.imageManifest){
   assert.ok(fs.existsSync(new URL('../'+m.image,import.meta.url)),m.key);
   const k=m.key.split(':');let field;
@@ -15,6 +22,10 @@ test('全99見本が辞書IDと画像ファイルに結び付く',()=>{
   if(k[0]==='decor' || k[0]==='decoration'){field='decor.outer.1';assert.ok(c.catalog.decorations.some(x=>x.id===m.id));}
   if(k[0]==='accessoryOption'){field='accessory.'+k[1]+'.type';assert.ok(c.getAccessoryType(k[1]).axes.find(a=>a.key==='type').options.some(x=>x.id===m.id),m.key);}
   if(k[0]==='material'){field='material.outer';assert.ok(c.catalog.materials.some(x=>x.id===m.id));}
+  if(k[0]==='pattern'){field='pattern.outer';assert.ok(c.catalog.patterns.some(o=>o.id===m.id),m.key);}
+  if(k[0]==='specialOption'){field='special.'+k[1]+'.'+k[2];assert.ok(c.specialGroups.find(g=>g.id===k[1]).axes.find(a=>a.key===k[2]).options.some(o=>o.id===m.id),m.key);}
+  if(k[0]==='preset'){field='preset';assert.ok(c.importedPresets.some(o=>o.id===m.id),m.key);}
+  assert.ok(field,m.key);
   assert.equal(c.imageFor(field,m.id),m.image,m.key);
  }
 });
