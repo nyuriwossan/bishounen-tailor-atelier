@@ -1,10 +1,13 @@
-import {catalog,imageManifest,styleDirections,worldviews,styles,styling,STORAGE_KEY,SLOT_ORDER,SLOT_LABEL,ROLE_LABEL,ROLES,MODES,emptyState,initialState,loadState,valueOf,locked,selectedSlots,garmentOf,directionOf,choices,fieldLabel,labelFor,imageFor,selectField,removeField,toggleLock,setMode,unlockAll,rerollField,rerollAll,rerollCategory,RAFFLE_CATEGORIES,RAFFLE_OPTIONS,DEFAULT_RAFFLE,outputPrompts,detailFields,accessoryFields,getGarment,getAccessoryType,contextFields,contextLabels,detailExtras,materialExtras,conditionOptions,specialGroups,specialFields} from './core.js?v=1.1.0-rc.5';
-import {installChoiceTouch} from './touch.js?v=1.1.0-rc.5';
+import {catalog,imageManifest,styleDirections,worldviews,styles,styling,STORAGE_KEY,SLOT_ORDER,SLOT_LABEL,ROLE_LABEL,ROLES,MODES,emptyState,initialState,loadState,valueOf,locked,selectedSlots,garmentOf,directionOf,choices,fieldLabel,labelFor,imageFor,selectField,removeField,toggleLock,setMode,unlockAll,rerollField,rerollAll,rerollCategory,raffleDictionary,RAFFLE_CATEGORIES,RAFFLE_OPTIONS,DEFAULT_RAFFLE,outputPrompts,detailFields,accessoryFields,getGarment,getAccessoryType,contextFields,contextLabels,detailExtras,materialExtras,conditionOptions,specialGroups,specialFields} from './core.js?v=1.1.0-rc.6';
+import {installChoiceTouch} from './touch.js?v=1.1.0-rc.6';
+import {EXCLUSION_STORAGE_KEY,entryKey,loadExclusions,raffleEnabled,DICTIONARY_CATEGORIES} from './dictionary.js?v=1.1.0-rc.6';
+import {createDictionaryView,dictionaryScope,initialDictionaryView} from './dictionary-view.js?v=1.1.0-rc.6';
 
 const app=document.getElementById('app');
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const attr=esc;
 const iconPaths={
+ ban:'<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>',
  spool:'<path d="M5 5h12v3H5zm0 11h12v3H5zm2-8v8m8-8v8M7 10h8m-8 2h8m-8 2h8M18 21 23 5M23 5q1-2 1 0M7 19q-3 4-6 0"/>',
  book:'<path d="M12 7v14M3 5c4-2 7-1 9 2 2-3 5-4 9-2v14c-4-2-7-1-9 2-2-3-5-4-9-2Z"/>',
  shirt:'<path d="m8 4-5 3-2 5 4 2 2-3v10h10V11l2 3 4-2-2-5-5-3a4 4 0 0 1-8 0Z"/>',
@@ -40,14 +43,23 @@ const NAV=[
 ];
 let state,storageOk=true,history=[];
 try{state=loadState(localStorage.getItem(STORAGE_KEY));}catch{storageOk=false;}
-if(!state)state=initialState();
+const dictionary=raffleDictionary();
+const dictionaryView=initialDictionaryView();
+const dictionaryUI=createDictionaryView(dictionary,esc,imageSrc);
+let exclusions=new Set(),dictionaryReturn=null;
+try{exclusions=loadExclusions(localStorage.getItem(EXCLUSION_STORAGE_KEY),dictionary);}catch{}
+if(!state){
+ const starter=initialState();
+ state=Object.entries(starter.values).every(([key,id])=>raffleEnabled(exclusions,key,id))?starter:
+  rerollAll(emptyState(),Math.random,{exclusions}).state;
+}
 const RAFFLE_STORAGE_KEY='bishounenTailor.rafflePreferences';
 const raffleOptions={...DEFAULT_RAFFLE};
 try{
  const saved=JSON.parse(localStorage.getItem(RAFFLE_STORAGE_KEY));
  for(const [key,options] of Object.entries(RAFFLE_OPTIONS))if(Object.hasOwn(options,saved?.[key]))raffleOptions[key]=saved[key];
 }catch{}
-const view={raffleSettingsOpen:false,section:'garment',field:'garment.outer',slot:'outer',acc:'cb_acc_tie',accPickerOpen:false,special:'wings',accTab:'normal',decorNum:'1',paletteTab:'set',search:'',filter:'all',limit:24,output:'detailed',includeContext:true,includeHex:false,boardOpen:false};
+const view={raffleSettingsOpen:false,memoDetailsOpen:false,section:'garment',field:'garment.outer',slot:'outer',acc:'cb_acc_tie',accPickerOpen:false,special:'wings',accTab:'normal',decorNum:'1',paletteTab:'set',search:'',filter:'all',limit:24,output:'detailed',includeContext:true,includeHex:false,boardOpen:false};
 let toastTimer=0;
 let touchChoice=false;
 const currentModeHelp=()=>({auto:'仕立て直すと、固定していない項目をおまかせで提案します。',semi:'選んだ項目は自動で固定。残りは仕立て屋におまかせ。',full:'自由に選び、必要な項目だけ鍵で固定できます。'}[state.mode]);
@@ -57,12 +69,71 @@ function notice(message,error=false){
  clearTimeout(toastTimer);el.textContent=message;el.classList.toggle('error',error);el.classList.add('show');
  toastTimer=setTimeout(()=>el.classList.remove('show'),3500);
 }
-function commit(next,message=''){
- if(JSON.stringify(next)!==JSON.stringify(state)){history.push(state);if(history.length>60)history.shift();state=next;save();}
+function saveExclusions(){
+ try{localStorage.setItem(EXCLUSION_STORAGE_KEY,JSON.stringify([...exclusions]));return true;}catch{return false;}
+}
+function commit(next,message='',exclusion=null){
+ if(exclusion||JSON.stringify(next)!==JSON.stringify(state)){
+  history.push({state,exclusion});if(history.length>60)history.shift();state=next;save();
+ }
  render();if(message)notice(message);
 }
 function apply(result,message=''){if(!result.ok){notice(result.message,true);return;}commit(result.state,result.message||message);}
-function undo(){if(!history.length)return;state=history.pop();save();render();notice('ひとつ前の設定に戻しました。');}
+function undo(){
+ if(!history.length)return;
+ const previous=history.pop();
+ state=previous.state;
+ let exclusionSaved=true;
+ if(previous.exclusion){
+  exclusions.delete(previous.exclusion);
+  exclusionSaved=saveExclusions();
+ }
+ save();render();
+ notice(exclusionSaved?'ひとつ前の設定に戻しました。':'設定を戻しましたが、抽選対象を端末に保存できませんでした。');
+}
+function updateExclusions(entries,off,message){
+ const changed=new Set();
+ for(const {key} of entries){
+  if(exclusions.has(key)===off)continue;
+  if(off)exclusions.add(key);else exclusions.delete(key);
+  changed.add(key);
+ }
+ // An explicit dictionary edit supersedes the corresponding memo undo.
+ for(const record of history)if(changed.has(record.exclusion))record.exclusion=null;
+ const saved=saveExclusions();
+ render();notice(saved?message:'この画面の抽選対象を更新しましたが、端末に保存できませんでした。');
+}
+function openDictionary(){
+ if(view.section!=='dictionary')dictionaryReturn={section:view.section,field:view.field,boardOpen:view.boardOpen};
+ view.section='dictionary';view.boardOpen=false;view.accPickerOpen=false;render();
+ window.scrollTo({top:0,behavior:'instant'});
+ document.getElementById('dictionary-heading')?.focus?.({preventScroll:true});
+}
+function closeDictionary(){
+ if(!dictionaryReturn){navTo('garment');return;}
+ Object.assign(view,dictionaryReturn);
+ dictionaryReturn=null;
+ render();
+ document.querySelector(view.boardOpen?'.board-raffle-settings [data-action="dictionary-open"]':'.header-actions [data-action="dictionary-open"]')?.focus?.({preventScroll:true});
+}
+function excludeMemo(key,confirmedId=null){
+ const id=valueOf(state,key),entry=id&&dictionary.get(entryKey(key,id));
+ if(!entry||confirmedId&&confirmedId!==id)return;
+ const result=removeField(state,key);
+ if(!result.ok){notice(result.message,true);return;}
+ const released=state.locks.filter(k=>!result.state.locks.includes(k));
+ if(released.length&&!confirmedId){
+  dialog('<p>「'+esc(entry.label)+'」を仕立てメモから取り除き、今後の抽選から除外します。</p><p>関連項目を含め、固定を'+released.length+'件解除します。</p>',
+   '固定を解除して抽選除外',
+   '<button type="button" class="secondary-btn" data-action="close-dialog">キャンセル</button><button type="button" class="primary-btn" data-action="confirm-exclusion" data-key="'+attr(key)+'" data-id="'+attr(id)+'">固定解除して除外</button>');
+  return;
+ }
+ const wasOff=exclusions.has(entry.key);
+ exclusions.add(entry.key);
+ const saved=saveExclusions();
+ commit(result.state,'「'+entry.label+'」を抽選から除外しました。「元に戻す」で取り消せます。'+
+  (saved?'':' 抽選設定を端末に保存できませんでした。'),wasOff?null:entry.key);
+}
 function resetSearch(){view.search='';view.filter='all';view.limit=24;}
 function setField(key){view.accPickerOpen=false;view.field=key;resetSearch();render();}
 function chosenSlot(){const arr=selectedSlots(state);if(!arr.includes(view.slot))view.slot=arr[0]||'outer';return view.slot;}
@@ -127,7 +198,7 @@ function labelWithRole(key){
  return name;
 }
 function renderHeader(){
- return '<header class="topbar"><div class="brand"><div class="brand-mark">'+icon('spool')+'</div><div><h1>美青年衣装仕立て工房</h1><div class="subbrand">Bishounen Tailor Atelier</div></div></div><div class="modes" role="group" aria-label="オーダー方式">'+Object.entries(MODES).map(([id,label])=>'<button type="button" class="mode '+(state.mode===id?'active':'')+'" aria-pressed="'+(state.mode===id)+'" data-action="mode" data-id="'+id+'">'+esc(label)+'</button>').join('')+'</div><div class="header-actions"><button type="button" class="icon-button reset-button" data-action="reset" aria-label="設計内容をリセット" title="新しい伝票（リセット）">'+icon('reset')+'<span class="reset-label">リセット</span></button><button type="button" class="icon-button help-button" data-action="help" aria-label="操作ガイド" title="操作ガイド">'+icon('question')+'</button></div></header>';
+ return '<header class="topbar"><div class="brand"><div class="brand-mark">'+icon('spool')+'</div><div><h1>美青年衣装仕立て工房</h1><div class="subbrand">Bishounen Tailor Atelier</div></div></div><div class="modes" role="group" aria-label="オーダー方式">'+Object.entries(MODES).map(([id,label])=>'<button type="button" class="mode '+(state.mode===id?'active':'')+'" aria-pressed="'+(state.mode===id)+'" data-action="mode" data-id="'+id+'">'+esc(label)+'</button>').join('')+'</div><div class="header-actions"><button type="button" class="icon-button dictionary-button" data-action="dictionary-open" aria-label="抽選辞書" title="抽選辞書">'+icon('book')+'</button><button type="button" class="icon-button reset-button" data-action="reset" aria-label="設計内容をリセット" title="新しい伝票（リセット）">'+icon('reset')+'<span class="reset-label">リセット</span></button><button type="button" class="icon-button help-button" data-action="help" aria-label="操作ガイド" title="操作ガイド">'+icon('question')+'</button></div></header>';
 }
 function renderNav(){
  return '<nav class="sidebar" aria-label="仕立て工程">'+NAV.map(n=>'<button type="button" class="navbutton '+(view.section===n.id?'active':'')+'" aria-current="'+(view.section===n.id?'page':'false')+'" data-action="nav" data-id="'+n.id+'">'+icon(n.icon)+'<span>'+n.label+'</span></button>').join('')+'<div class="side-bottom"><button data-action="reset">'+icon('file','sm')+'新しい伝票</button><button data-action="locks">'+icon('lock','sm')+'固定項目一覧</button><div class="saved">'+(storageOk?'この端末に自動保存':'端末保存が無効です')+'</div></div></nav>';
@@ -201,6 +272,14 @@ function chooseCard(o,key,type){
  if(type==='color'){const hex=hasColorCard(key,o);return '<button class="choice color-choice"'+bindings+'>'+marker+'<span class="color-swatch" style="background:'+attr(hex)+'"></span><span class="choice-label">'+esc(o.labelJa)+'</span>'+(key.startsWith('palette.')?'<small>'+esc(hex)+'</small>':'')+'</button>';}
  return '<button class="choice choice-plain"'+bindings+'>'+marker+esc(o.labelJa)+'</button>';
 }
+function choiceWithRaffle(o,key,type){
+ const id=entryKey(key,o.id),entry=dictionary.get(id);
+ const card=chooseCard(o,key,type);
+ if(!entry)return card;
+ const enabled=!exclusions.has(id);
+ return '<div class="choice-with-raffle">'+card+
+  '<button type="button" class="choice-raffle-toggle" data-action="dictionary-toggle" data-id="'+attr(id)+'" aria-label="'+attr(o.labelJa+'の抽選')+'" aria-pressed="'+enabled+'">抽選 '+(enabled?'ON':'OFF')+'</button></div>';
+}
 function choiceList(){
  const key=view.field,all=choices(state,key);
  const q=view.search.trim().toLocaleLowerCase(),find=o=>[o.labelJa,o.id,o.en,o.promptEn,o.shortPrompt,o.groupJa,o.summaryJa,...(o.searchAliases||[])].filter(Boolean).join(' ').toLocaleLowerCase().includes(q);
@@ -213,9 +292,9 @@ function choiceList(){
  const arts=page.filter(o=>imageFor(key,o.id)),colors=page.filter(o=>!imageFor(key,o.id)&&hasColorCard(key,o)),plain=page.filter(o=>!imageFor(key,o.id)&&!hasColorCard(key,o));
  let content='<div class="results-meta"><span>'+filtered.length+' 件'+(view.filter==='art'?'（絵付き）':'')+(filtered.length>view.limit?' ／ '+page.length+'件表示':'')+'</span>'+(key==='preset'?'':'<button data-action="choose" data-key="'+attr(key)+'" data-id="" aria-label="この項目を指定なしにする">'+(valueOf(state,key)?'指定なしにする':'指定なし')+'</button>')+'</div>';
  if(!page.length)return content+'<div class="empty-panel">'+icon('search','lg')+'<span>条件に合う見本がありません。</span>'+(view.search||view.filter!=='all'?'<button class="secondary-btn" data-action="clear-search">絞り込みを解除</button>':'')+'</div>';
- if(arts.length)content+='<div class="grid-art">'+arts.map(o=>chooseCard(o,key,'art')).join('')+'</div>';
- if(colors.length)content+='<div class="grid-color">'+colors.map(o=>chooseCard(o,key,'color')).join('')+'</div>';
- if(plain.length)content+=(arts.length?'<div class="choice-more-label">その他の辞書候補</div>':'')+'<div class="grid-text">'+plain.map(o=>chooseCard(o,key,'plain')).join('')+'</div>';
+ if(arts.length)content+='<div class="grid-art">'+arts.map(o=>choiceWithRaffle(o,key,'art')).join('')+'</div>';
+ if(colors.length)content+='<div class="grid-color">'+colors.map(o=>choiceWithRaffle(o,key,'color')).join('')+'</div>';
+ if(plain.length)content+=(arts.length?'<div class="choice-more-label">その他の辞書候補</div>':'')+'<div class="grid-text">'+plain.map(o=>choiceWithRaffle(o,key,'plain')).join('')+'</div>';
  if(filtered.length>view.limit)content+='<button class="secondary-btn more-button" data-action="more">さらに表示（'+Math.min(24,filtered.length-view.limit)+'件）</button>';
  return content;
 }
@@ -241,19 +320,24 @@ function boardRaffle(){
   '<label for="raffle-'+key+'">'+raffleLabels[key]+'<select id="raffle-'+key+'" data-selector="raffle-'+key+'">'+
   Object.entries(options).map(([id,label])=>'<option value="'+id+'" '+(raffleOptions[key]===id?'selected':'')+'>'+label+'</option>').join('')+'</select></label>').join('');
  return '<section class="board-raffle" aria-labelledby="raffle-category-title"><h3 id="raffle-category-title">カテゴリ別に引き直す</h3><div class="board-raffle-grid">'+buttons+'</div>'+
-  '<details id="raffle-settings" class="board-raffle-settings" '+(view.raffleSettingsOpen?'open':'')+'><summary id="raffle-summary">抽選設定</summary><div class="board-raffle-options">'+settings+'</div></details></section>';
+  '<details id="raffle-settings" class="board-raffle-settings" '+(view.raffleSettingsOpen?'open':'')+'><summary id="raffle-summary">抽選設定</summary><div class="board-raffle-options">'+settings+'</div><button type="button" class="secondary-btn board-dictionary" data-action="dictionary-open">'+icon('book','sm')+'抽選辞書を開く'+(exclusions.size?'（除外 '+exclusions.size+'件）':'')+'</button></details></section>';
 }
 function boardRemove(key){
  if(!valueOf(state,key))return '';
  const label=fieldLabel(key)+'：'+labelFor(state,key);
  return '<button type="button" class="board-remove" data-action="board-remove" data-key="'+attr(key)+'" aria-label="'+attr(label+'を削除')+'" title="'+attr(label+'を削除')+'">'+icon('close','sm')+'</button>';
 }
-function boardTile(key,{small=false}={}){
+function boardExclude(key){
+ const id=valueOf(state,key),entry=id&&dictionary.get(entryKey(key,id));
+ if(!entry)return '';
+ return '<button type="button" class="board-exclude '+(exclusions.has(entry.key)?'active':'')+'" data-action="board-exclude" data-key="'+attr(key)+'" aria-label="'+attr(entry.label+'を抽選から除外')+'" title="抽選除外">'+icon('ban','sm')+'</button>';
+}
+function boardTile(key){
  const id=valueOf(state,key),img=imageFor(key,id),label=labelFor(state,key);
- return '<div class="board-item '+(img?'':'board-item-text')+'"><button type="button" class="board-tile" data-action="goto-key" data-key="'+attr(key)+'" title="'+attr(label)+'を編集">'+(img?'<img src="'+attr(imageSrc(img))+'" alt="" width="384" height="384" loading="lazy" decoding="async">':'')+'<span class="tile-label">'+esc(label)+'</span></button>'+boardLock(key)+boardRemove(key)+'</div>';
+ return '<div class="board-item '+(img?'':'board-item-text')+'"><button type="button" class="board-tile" data-action="goto-key" data-key="'+attr(key)+'" title="'+attr(label)+'を編集">'+(img?'<img src="'+attr(imageSrc(img))+'" alt="" width="384" height="384" loading="lazy" decoding="async">':'')+'<span class="tile-label">'+esc(label)+'</span></button>'+boardLock(key)+boardExclude(key)+boardRemove(key)+'</div>';
 }
 function boardStyleRow(key,label){
- return '<div class="board-style-row"><button type="button" class="board-style-edit" data-action="goto-key" data-key="'+attr(key)+'" title="'+attr(fieldLabel(key)+'を編集')+'">'+esc(label)+'</button>'+boardLock(key)+boardRemove(key)+'</div>';
+ return '<div class="board-style-row"><button type="button" class="board-style-edit" data-action="goto-key" data-key="'+attr(key)+'" title="'+attr(fieldLabel(key)+'を編集')+'">'+esc(label)+'</button>'+boardLock(key)+boardExclude(key)+boardRemove(key)+'</div>';
 }
 function renderBoard(){
  const d=directionOf(state),dirImg=d&&imageFor('direction',d.id),garments=selectedSlots(state),acc=catalog.accessoryTypes.filter(a=>valueOf(state,'accessory.'+a.id+'.type')),decos=garments.flatMap(s=>['1','2'].map(i=>'decor.'+s+'.'+i).filter(k=>valueOf(state,k)));
@@ -262,15 +346,17 @@ function renderBoard(){
  const materials=extras.filter(k=>/^(material|pattern)\./.test(k)||Object.hasOwn(materialExtras,k.split('.')[0]));
  const wear=extras.filter(k=>/^(styling|condition|treatment)\./.test(k));
  const extraKeys=extras.filter(k=>Object.hasOwn(contextFields,k)||k.startsWith('special.'));
+ const secondaryKeys=extras.filter(k=>/^(colorRole|subColorRole)\.|^decor\.\w+\.[12]\.|^accessory\.\w+\.(?!type$)/.test(k));
+ const styleId=valueOf(state,'style');
  const memoGroup=(label,keys)=>keys.length?'<div class="board-title">'+label+'</div><div class="board-grid board-small">'+keys.map(k=>boardTile(k)).join('')+'</div>':'';
  const style=d?.labelJa||'衣装系統：未指定',w=byId(worldviews,valueOf(state,'worldview'))?.labelJa;
  return '<aside id="fitting-board" class="board '+(view.boardOpen?'open':'')+'" aria-label="仕立てメモ"><div class="board-header"><h2>仕立てメモ</h2>'+icon('note','lg')+'<button class="icon-button board-mobile-close" data-action="close-board" aria-label="仕立てメモを閉じる">'+icon('close')+'</button></div>'+boardToolbar()+'<div class="board-body">'+boardRaffle()+
- '<div class="board-style">'+(dirImg?'<img src="'+attr(imageSrc(dirImg))+'" alt="" width="384" height="384" loading="lazy" decoding="async">':'')+'<div class="board-style-labels">'+boardStyleRow('direction',style)+(w||locked(state,'worldview')?boardStyleRow('worldview',w||'世界観：未指定'):'')+'</div></div>'+
+ '<div class="board-style">'+(dirImg?'<img src="'+attr(imageSrc(dirImg))+'" alt="" width="384" height="384" loading="lazy" decoding="async">':'')+'<div class="board-style-labels">'+boardStyleRow('direction',style)+(w||locked(state,'worldview')?boardStyleRow('worldview',w||'世界観：未指定'):'')+(styleId||locked(state,'style')?boardStyleRow('style',labelFor(state,'style')):'')+'</div></div>'+
  '<div class="board-title"><span>衣装 '+garments.length+'点</span><button data-action="nav" data-id="garment">編集</button></div>'+(garments.length?'<div class="board-grid">'+garments.map(slot=>boardTile('garment.'+slot)).join('')+'</div>':'<div class="board-empty">衣装はまだ選ばれていません。</div>')+
- '<div class="board-title"><span>配色</span><button data-action="nav" data-id="palette">編集</button></div><div class="board-pal">'+ROLES.map(role=>{const id=valueOf(state,'palette.'+role),c=getColor(id);return '<div class="board-color-item"><button type="button" class="board-color" data-action="goto-key" data-key="palette.'+role+'" title="'+attr(ROLE_LABEL[role]+'：'+(c?.labelJa||'未指定'))+'"><span style="background:'+attr(c?.hex||'#e4d8c2')+'"></span>'+esc(ROLE_LABEL[role])+'</button>'+boardLock('palette.'+role)+boardRemove('palette.'+role)+'</div>';}).join('')+'</div>'+
- '<div class="board-title"><span>装飾 '+decos.length+'点</span><button data-action="nav" data-id="decor">編集</button></div>'+(decos.length?'<div class="board-grid board-small">'+decos.map(k=>boardTile(k,{small:true})).join('')+'</div>':'<div class="board-empty">未指定</div>')+
- '<div class="board-title"><span>小物 '+acc.length+'点</span><button data-action="nav" data-id="accessory">編集</button></div>'+(acc.length?'<div class="board-grid board-small">'+acc.map(d=>boardTile('accessory.'+d.id+'.type',{small:true})).join('')+'</div>':'<div class="board-empty">未指定</div>')+
- memoGroup('ディテール',details)+memoGroup('素材・柄',materials)+memoGroup('着こなし',wear)+memoGroup('追加の仕立て指定',extraKeys)+
+ '<div class="board-title"><span>配色</span><button data-action="nav" data-id="palette">編集</button></div><div class="board-pal">'+ROLES.map(role=>{const id=valueOf(state,'palette.'+role),c=getColor(id);return '<div class="board-color-item"><button type="button" class="board-color" data-action="goto-key" data-key="palette.'+role+'" title="'+attr(ROLE_LABEL[role]+'：'+(c?.labelJa||'未指定'))+'"><span style="background:'+attr(c?.hex||'#e4d8c2')+'"></span>'+esc(ROLE_LABEL[role])+'</button>'+boardLock('palette.'+role)+boardExclude('palette.'+role)+boardRemove('palette.'+role)+'</div>';}).join('')+'</div>'+
+ '<div class="board-title"><span>装飾 '+decos.length+'点</span><button data-action="nav" data-id="decor">編集</button></div>'+(decos.length?'<div class="board-grid board-small">'+decos.map(k=>boardTile(k)).join('')+'</div>':'<div class="board-empty">未指定</div>')+
+ '<div class="board-title"><span>小物 '+acc.length+'点</span><button data-action="nav" data-id="accessory">編集</button></div>'+(acc.length?'<div class="board-grid board-small">'+acc.map(d=>boardTile('accessory.'+d.id+'.type')).join('')+'</div>':'<div class="board-empty">未指定</div>')+
+ memoGroup('ディテール',details)+memoGroup('素材・柄',materials)+memoGroup('着こなし',wear)+memoGroup('追加の仕立て指定',extraKeys)+(secondaryKeys.length?'<details id="memo-details" class="board-raffle-settings" '+(view.memoDetailsOpen?'open':'')+'><summary>装飾・小物・色の細部</summary><div class="board-grid board-small">'+secondaryKeys.map(k=>boardTile(k)).join('')+'</div></details>':'')+
  '</div><div class="board-end"><div class="board-locks"><button data-action="locks">'+icon('lock','sm')+'固定 '+state.locks.length+'件</button><button data-action="unlock-all" '+(!state.locks.length?'disabled':'')+'>全解除</button></div><button class="primary-btn" data-action="nav" data-id="result">プロンプト出力'+icon('arrow')+'</button></div></aside>';
 }
 function renderResult(){
@@ -287,9 +373,11 @@ function render(){
  const selectorFocus=!touchChoice&&active?.id&&app.contains?.(active)?active.id:null;
  const settings=document.getElementById('raffle-settings');
  if(settings)view.raffleSettingsOpen=settings.open;
+ const memoDetails=document.getElementById('memo-details');
+ if(memoDetails)view.memoDetailsOpen=memoDetails.open;
  const oldScroll=document.querySelector('.board-body')?.scrollTop||0;
  const navScroll=document.querySelector('.sidebar')?.scrollLeft||0;
- app.innerHTML='<a class="skip" href="#work">見本帳に移動</a>'+renderHeader()+'<div class="shell">'+renderNav()+'<main id="work" class="work">'+renderHeading()+(view.section==='result'?renderResult():fieldControls()+renderField())+'</main>'+renderBoard()+'</div><div class="mobile-overlay '+(view.boardOpen?'open':'')+'" data-action="close-board"></div><div class="mobile-bar"><button class="secondary-btn" data-action="open-board" aria-controls="fitting-board" aria-expanded="'+view.boardOpen+'">'+icon('note')+'仕立てメモ</button><button class="primary-btn" data-action="nav" data-id="result">プロンプト出力'+icon('arrow','sm')+'</button></div><div id="toast" class="toast" role="status" aria-live="polite"></div><dialog id="dialog" aria-labelledby="dialog-title"></dialog>';
+ app.innerHTML='<a class="skip" href="#work">見本帳に移動</a>'+renderHeader()+'<div class="shell">'+renderNav()+'<main id="work" class="work">'+(view.section==='dictionary'?dictionaryUI.screen(dictionaryView,exclusions):renderHeading()+(view.section==='result'?renderResult():fieldControls()+renderField()))+'</main>'+renderBoard()+'</div><div class="mobile-overlay '+(view.boardOpen?'open':'')+'" data-action="close-board"></div><div class="mobile-bar"><button class="secondary-btn" data-action="open-board" aria-controls="fitting-board" aria-expanded="'+view.boardOpen+'">'+icon('note')+'仕立てメモ</button><button class="primary-btn" data-action="nav" data-id="result">プロンプト出力'+icon('arrow','sm')+'</button></div><div id="toast" class="toast" role="status" aria-live="polite"></div><dialog id="dialog" aria-labelledby="dialog-title"></dialog>';
  const board=document.querySelector('.board-body');if(board)board.scrollTop=oldScroll;
  const nav=document.querySelector('.sidebar');if(nav)nav.scrollLeft=navScroll;
  // Keep the horizontal mobile navigation clear of the dynamic header height.
@@ -298,7 +386,7 @@ function render(){
  if(selectorFocus){document.getElementById(selectorFocus)?.focus?.({preventScroll:true});}
  else if(focused&&document.querySelectorAll){
   const candidates=[...document.querySelectorAll('[data-action]')].filter(e=>e.dataset.action===focused.action&&e.dataset.id===focused.id&&e.dataset.key===focused.key&&!e.disabled);
-  const target=candidates.find(e=>e.className===focused.cls)||candidates[0]||(focused.action==='board-remove'?document.querySelector('.board-remove')||document.querySelector('.board-reroll'):focused.action==='board-undo'?document.querySelector('.board-reroll'):null);
+  const target=candidates.find(e=>e.className===focused.cls)||candidates[0]||(['board-remove','board-exclude','confirm-exclusion'].includes(focused.action)?document.querySelector('.board-remove')||document.querySelector('.board-reroll'):focused.action==='board-undo'?document.querySelector('.board-reroll'):null);
   target?.focus?.({preventScroll:true});
  }
 }
@@ -312,7 +400,7 @@ function showLocks(){
  dialog(rows||'<p>固定している項目はありません。</p>','固定項目一覧','<button class="secondary-btn" data-action="unlock-all-dialog" '+(!state.locks.length?'disabled':'')+'>すべて解除</button><button class="primary-btn" data-action="close-dialog">閉じる</button>');
 }
 function showHelp(){
- dialog('<p>美青年の衣装を、仕立て屋の見本帳から選びましょう。</p><ol><li><b>おまかせ</b>：仕立て直すボタンで一式を抽選します。</li><li><b>セミオーダー</b>：手で選んだ項目が自動で固定されます。</li><li><b>フルオーダー</b>：自由に選択。鍵は自分で設定します。</li><li>鍵は再抽選から選択を守ります。サイコロはその項目だけ変更します。衣装変更で固定中のパーツが使えなくなる場合は変更しません。</li><li>仕立てメモで全体やカテゴリ別に引き直せます。抽選設定から装飾密度・大胆さ・配色方針を選べます。各カードの鍵で固定／解除、×で削除できます。</li><li>「仕立て上がり」で衣装プロンプトをコピーします。</li></ol><p>画像は形・装飾・素材の参考例です。配色やパーツ変更は文章に反映され、画像は着せ替わりません。端末内だけに自動保存し、サーバーへ送信しません。</p><p>絵付き見本'+imageManifest.length+'点。ほかの辞書候補も文字カードで選べます。</p><p class="section-note">v1.1.0-rc.5（カテゴリ別ガチャ）</p>','工房の使い方','<button class="secondary-btn" data-action="reset">'+icon('file','sm')+'新しい伝票</button><button class="primary-btn" data-action="close-dialog">閉じる</button>');
+ dialog('<p>美青年の衣装を、仕立て屋の見本帳から選びましょう。</p><ol><li><b>おまかせ</b>：仕立て直すボタンで一式を抽選します。</li><li><b>セミオーダー</b>：手で選んだ項目が自動で固定されます。</li><li><b>フルオーダー</b>：自由に選択。鍵は自分で設定します。</li><li>鍵は再抽選から選択を守ります。サイコロはその項目だけ変更します。衣装変更で固定中のパーツが使えなくなる場合は変更しません。</li><li>仕立てメモで全体やカテゴリ別に引き直せます。抽選設定から装飾密度・大胆さ・配色方針を選べます。各カードの鍵で固定／解除、×で削除、禁止マークで抽選除外ができます。抽選辞書では手動選択を保ったまま抽選対象を調整できます。</li><li>「仕立て上がり」で衣装プロンプトをコピーします。</li></ol><p>画像は形・装飾・素材の参考例です。配色やパーツ変更は文章に反映され、画像は着せ替わりません。端末内だけに自動保存し、サーバーへ送信しません。</p><p>絵付き見本'+imageManifest.length+'点。ほかの辞書候補も文字カードで選べます。</p><p class="section-note">v1.1.0-rc.6（抽選辞書）</p>','工房の使い方','<button class="secondary-btn" data-action="reset">'+icon('file','sm')+'新しい伝票</button><button class="primary-btn" data-action="close-dialog">閉じる</button>');
 }
 function showReset(){
  dialog('<p>現在の衣装・配色・固定をすべて外して、新しい伝票を作ります。直後なら「元に戻す」で復元できます。</p>','新しい伝票','<button class="secondary-btn" data-action="close-dialog">キャンセル</button><button class="primary-btn" data-action="confirm-reset">新しく始める</button>');
@@ -332,6 +420,30 @@ function activate(b){
  if(!b||b.disabled)return;const {action,id,key}=b.dataset;
  if(action!=='acc-picker'&&action!=='acc-category')closeAccessoryPicker();
  switch(action){
+ case 'dictionary-open':openDictionary();break;
+ case 'dictionary-back':closeDictionary();break;
+ case 'dictionary-toggle':{
+  const entry=dictionary.get(id);
+  if(entry){
+   const off=!exclusions.has(id);
+   updateExclusions([entry],off,off?'抽選対象から除外しました。':'抽選対象に戻しました。');
+  }
+  break;
+ }
+ case 'dictionary-group-on':
+ case 'dictionary-group-off':{
+  const off=action==='dictionary-group-off';
+  if(dictionaryView.category!=='all')updateExclusions(dictionaryScope(dictionary,dictionaryView.category,dictionaryView.group),off,off?'表示範囲の抽選を一括OFFにしました。':'表示範囲の抽選を一括ONにしました。');
+  break;
+ }
+ case 'dictionary-reset-category':
+  if(dictionaryView.category!=='all')updateExclusions(dictionaryScope(dictionary,dictionaryView.category),false,DICTIONARY_CATEGORIES[dictionaryView.category]+'の抽選対象を初期化しました。');
+  break;
+ case 'dictionary-reset-all':
+  dialog('<p>すべての辞書項目を抽選ONに戻します。</p>','全抽選対象の初期化','<button type="button" class="secondary-btn" data-action="close-dialog">キャンセル</button><button type="button" class="primary-btn" data-action="confirm-dictionary-reset">すべてONに戻す</button>');
+  break;
+ case 'confirm-dictionary-reset':updateExclusions(dictionary.values(),false,'全抽選対象を初期化しました。');break;
+ case 'dictionary-more':dictionaryView.limit+=24;render();break;
  case 'mode':commit(setMode(state,id));break;
  case 'nav':navTo(id);break;
  case 'field':setField(id);break;
@@ -347,16 +459,18 @@ function activate(b){
  case 'choose':apply(selectField(state,key,id||null));break;
  case 'board-lock':
  case 'lock':commit(toggleLock(state,key),locked(state,key)?'固定を解除しました。':'この項目を固定しました。');break;
- case 'reroll-field':apply(rerollField(state,key,Math.random,raffleOptions),'この項目を引き直しました。');break;
+ case 'reroll-field':apply(rerollField(state,key,Math.random,{...raffleOptions,exclusions}),'この項目を引き直しました。');break;
  case 'board-reroll':
- case 'reroll-all':apply(rerollAll(state,Math.random,raffleOptions));break;
- case 'reroll-category':apply(rerollCategory(state,id,Math.random,raffleOptions));break;
+ case 'reroll-all':apply(rerollAll(state,Math.random,{...raffleOptions,exclusions}));break;
+ case 'reroll-category':apply(rerollCategory(state,id,Math.random,{...raffleOptions,exclusions}));break;
  case 'board-undo':
  case 'undo':undo();break;
  case 'filter':view.filter=id;view.limit=24;render();break;
  case 'clear-search':resetSearch();render();break;
  case 'more':view.limit+=24;document.getElementById('choice-list').innerHTML=choiceList();break;
  case 'goto-key':navigateKey(key);break;
+ case 'board-exclude':excludeMemo(key);break;
+ case 'confirm-exclusion':excludeMemo(key,id);break;
  case 'board-remove':apply(removeField(state,key));break;
  case 'open-board':view.boardOpen=true;render();document.querySelector('.board-mobile-close')?.focus?.({preventScroll:true});break;
  case 'close-board':view.boardOpen=false;render();document.querySelector('[data-action="open-board"]')?.focus?.({preventScroll:true});break;
@@ -378,6 +492,11 @@ const suppressTouchClick=installChoiceTouch(app,(b)=>{touchChoice=true;try{activ
 app.addEventListener('click',e=>{if(suppressTouchClick(e))return;const b=e.target.closest('[data-action]');if(!b&&!e.target.closest('.accessory-picker'))closeAccessoryPicker();activate(b);});
 app.addEventListener('error',e=>{if(e.target?.tagName==='IMG')e.target.hidden=true;},true);
 app.addEventListener('input',e=>{
+ if(e.target.id==='dictionary-search'){
+  dictionaryView.query=e.target.value;dictionaryView.limit=24;
+  document.getElementById('dictionary-results').innerHTML=dictionaryUI.results(dictionaryView,exclusions);
+ }
+
  if(e.target.id==='search-choices'){view.search=e.target.value;view.limit=24;const list=document.getElementById('choice-list');if(list)list.innerHTML=choiceList();}
 });
 app.addEventListener('change',e=>{
@@ -391,6 +510,12 @@ app.addEventListener('change',e=>{
   return;
  }
  switch(sel){
+ case 'dictionary-category':
+  dictionaryView.category=e.target.value;dictionaryView.group='';dictionaryView.limit=24;render();break;
+ case 'dictionary-group':
+  dictionaryView.group=e.target.value;dictionaryView.limit=24;render();break;
+ case 'dictionary-excluded':
+  dictionaryView.excludedOnly=e.target.checked;dictionaryView.limit=24;render();break;
  case 'slot':view.slot=e.target.value;setField(view.section==='detail'?preferredDetail(view.slot):view.section==='decor'?'decor.'+view.slot+'.'+view.decorNum:view.section==='styling'?view.field.split('.')[0]+'.'+view.slot:'material.'+view.slot);break;
  case 'field':setField(e.target.value);break;
  case 'special':view.special=e.target.value;setField('special.'+view.special+'.type');break;

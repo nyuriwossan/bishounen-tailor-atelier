@@ -1,5 +1,6 @@
-import {RAFFLE_CATEGORIES, raffleSettings, weightedPick, drawPalette} from './raffle.js?v=1.1.0-rc.5';
-export {RAFFLE_CATEGORIES, RAFFLE_OPTIONS, DEFAULT_RAFFLE} from './raffle.js?v=1.1.0-rc.5';
+import {raffleEnabled,buildDictionary} from './dictionary.js?v=1.1.0-rc.6';
+import {RAFFLE_CATEGORIES, raffleSettings, weightedPick, drawPalette} from './raffle.js?v=1.1.0-rc.6';
+export {RAFFLE_CATEGORIES, RAFFLE_OPTIONS, DEFAULT_RAFFLE} from './raffle.js?v=1.1.0-rc.6';
 import {catalog,getGarment,getPartType,getAccessoryType,getOption,isPartTypeAllowed,partTypesFor,lengthOptionsFor,garmentLocations,getColor,getMaterial,getPattern,getFit,getLength,getDecoration} from '../reference/src/catalog/index.js';
 import {worldviews,styles,styling} from '../reference/src/data/legacy/reserve.js';
 import {createOutfit,createGarment,createPart,createDecoration,createAccessory,validateOutfit} from '../reference/src/model/schema.js';
@@ -328,24 +329,38 @@ function preferredOptions(s,key){
  if(ids){const p=opts.filter(o=>ids.includes(o.id));if(p.length)return p;if(t==='garment'&&['japanese','chinese'].includes(valueOf(s,'worldview')))return [];}
  return opts;
 }
+const noRaffleCandidates=exclusions=>exclusions?.size?'抽選対象の設定と固定を満たす別の候補がありません。':'条件に合う別の候補がありません。';
 export function rerollField(s,key,rng=Math.random,options={}){
- if(key==='preset'){for(const p of shuffled(importedPresets,rng)){const r=applyPreset(s,p.id);if(r.ok)return r;}return reject(s,'固定中の設定に合う見本がありません。');}
+ const {exclusions}=options;
+ const enabled=(field,id)=>raffleEnabled(exclusions,field,id);
+ if(key==='preset'){
+  const pins=protectedFields(s);
+  for(const p of shuffled(importedPresets.filter(p=>enabled(key,p.id)),rng)){
+   const r=applyPreset(s,p.id);
+   if(r.ok&&honorsExclusions(r.state,s,exclusions,pins))return r;
+  }
+  return reject(s,exclusions?.size?noRaffleCandidates(exclusions):'固定中の設定に合う見本がありません。');
+ }
  if(locked(s,key))return reject(s,'固定中です。鍵を解除すると引き直せます。');
  const current=valueOf(s,key),settings=raffleSettings(options);
  if(key.startsWith('palette.')){
   const role=key.split('.')[1];
-  const palette=drawPalette(catalog.colors.filter(c=>c.id!==current||ROLES.some(r=>r!==role&&valueOf(s,'palette.'+r)===c.id)),
-   ROLES,r=>valueOf(s,'palette.'+r),r=>r!==role,directionOf(s),settings,rng);
+  const palette=drawPalette(catalog.colors,ROLES,r=>valueOf(s,'palette.'+r),r=>r!==role,directionOf(s),settings,rng,
+   (r,id)=>id!==current&&enabled('palette.'+r,id));
   if(palette[role]&&palette[role]!==current)return selectField(s,key,palette[role],{manual:false});
  }
- const preferred=preferredOptions(s,key).map(o=>o.id);
- let candidates=(settings.boldness==='classic'?preferredOptions(s,key):choices(s,key)).filter(o=>o.id!==current);
+ const preferredChoices=preferredOptions(s,key);
+ const preferred=preferredChoices.map(o=>o.id);
+ const eligible=o=>o.id!==current&&enabled(key,o.id);
+ const classic=settings.boldness==='classic';
+ const preferredCandidates=classic?preferredChoices.filter(eligible):[];
+ let candidates=classic&&(!exclusions?.size||preferredCandidates.length)?preferredCandidates:choices(s,key).filter(eligible);
  while(candidates.length){
   const o=weightedPick(candidates,rng,o=>preferred.includes(o.id)?settings.affinity:settings.outside);
   candidates=candidates.filter(candidate=>candidate!==o);
   const result=selectField(s,key,o.id,{manual:false,autoLock:false});if(result.ok)return result;
  }
- return reject(s,'条件に合う別の候補がありません。');
+ return reject(s,noRaffleCandidates(exclusions));
 }
 function dependsOnSlot(key,slot){const [t,x]=key.split('.');return x===slot&&(['fit','length','material','pattern','colorRole','subColorRole','part','decor'].includes(t)||Object.hasOwn(detailExtras,t)||Object.hasOwn(materialExtras,t)||Object.hasOwn(conditionOptions,t));}
 function accessoryPrefs(dir,w){
@@ -428,24 +443,35 @@ function protectedFields(s,category){
 
 function clearRaffleFields(s,pins,category){
  for(const key of Object.keys(s.values)){
-  if(!pins.has(key)&&(category?categoryOf(key)===category:key!=='direction'&&key!=='worldview'&&key!=='style'))delete s.values[key];
+  if(!pins.has(key)&&(!category||categoryOf(key)===category))delete s.values[key];
  }
 }
 
 function drawWardrobe(s,previous,pins,settings,rng,{category=false,currentShape=false}={}){
+ const {enabled}=settings;
+ const available=settings.exclusions?.size?Object.fromEntries(SLOT_ORDER.map(slot=>
+  [slot,wardrobeOptions[slot].filter(g=>enabled('garment.'+slot,g.id))]
+ )):wardrobeOptions;
  const oldDirection=directionOf(previous),oldWorld=valueOf(previous,'worldview');
- const targetDirection=category||pins.has('direction')?oldDirection:weightedPick(styleDirections,rng,d=>
+ const targetDirection=category||pins.has('direction')?oldDirection:weightedPick(styleDirections.filter(d=>enabled('direction',d.id)),rng,d=>
   (d.id===oldDirection?.id?0.18:1)* (pins.has('worldview')&&oldWorld?(d.worldviewIds.includes(oldWorld)?settings.affinity:settings.outside):1));
+ const worlds=worldviews.map(w=>w.id).filter(id=>enabled('worldview',id));
+ const relatedWorlds=targetDirection?.worldviewIds.filter(id=>enabled('worldview',id))||[];
  const targetWorld=category||pins.has('worldview')?oldWorld:
-  weightedPick(targetDirection?.worldviewIds||worldviews.map(w=>w.id),rng,w=>w===oldWorld?0.35:1);
+  weightedPick(relatedWorlds.length?relatedWorlds:worlds,rng,w=>w===oldWorld?0.35:1);
  const shape=Object.fromEntries(selectedSlots(previous).map(slot=>[slot,valueOf(previous,'garment.'+slot)]));
  const compatible=garments=>{
   const projected=copy(s);
-  for(const [slot,id] of Object.entries(garments))if(!pins.has('garment.'+slot))projected.values['garment.'+slot]=id;
+  for(const [slot,id] of Object.entries(garments)){
+   const key='garment.'+slot;
+   if(pins.has(key))continue;
+   const g=enabled(key,id)?id:available[slot][0]?.id;
+   if(g)projected.values[key]=g;
+  }
   if(!resolveGarmentConflicts(projected,pins))return false;
   return category||completeWardrobe(projected,previous,pins);
  };
- const compatibleRecipes=allRecipes.filter(r=>compatible(r.garments));
+ const compatibleRecipes=allRecipes.filter(r=>(!r.presetId||enabled('preset',r.presetId))&&compatible(r.garments));
  const recipe=currentShape&&Object.keys(shape).length&&compatible(shape)?{garments:shape}:
   weightedPick(compatibleRecipes,rng,r=>{
    const affinity=(r.direction===targetDirection?.id?settings.affinity:settings.outside)
@@ -457,18 +483,25 @@ function drawWardrobe(s,previous,pins,settings,rng,{category=false,currentShape=
   });
  if(!recipe)return null;
  if(!category){
-  if(!pins.has('direction'))s.values.direction=targetDirection?.id||recipe.direction;
-  if(!pins.has('worldview'))s.values.worldview=targetWorld||pick(recipe.worlds||worldviews.map(w=>w.id),rng);
-  if(!pins.has('style'))s.values.style=pick(targetDirection?.styleIds||styles.map(x=>x.id),rng);
+  if(!pins.has('direction')&&targetDirection)s.values.direction=targetDirection.id;
+  if(!pins.has('worldview')&&targetWorld)s.values.worldview=targetWorld;
+  if(!pins.has('style')){
+   const relatedStyles=targetDirection?.styleIds.filter(id=>enabled('style',id))||[];
+   const style=pick(relatedStyles.length?relatedStyles:styles.map(x=>x.id).filter(id=>enabled('style',id)),rng);
+   if(style)s.values.style=style;
+  }
  }
  const slots=SLOT_ORDER.filter(slot=>recipe.garments[slot]&&!pins.has('garment.'+slot));
  const substitutions=settings.keepShape?0:Math.floor(settings.substitutions)+(rng()<settings.substitutions%1?1:0);
- for(const slot of shuffled(slots,rng).slice(substitutions))s.values['garment.'+slot]=recipe.garments[slot];
+ for(const slot of shuffled(slots,rng).slice(substitutions)){
+  const key='garment.'+slot,id=recipe.garments[slot];
+  if(enabled(key,id))s.values[key]=id;
+ }
  for(const slot of slots.filter(slot=>!valueOf(s,'garment.'+slot))){
   const crossStyle=['bold','experimental'].includes(settings.boldness);
   const dir=targetDirection?.id||recipe.direction;
   const world=targetWorld||recipe.worlds?.[0];
-  const pickGarment=weightedPick(wardrobeOptions[slot],rng,g=>{
+  const pickGarment=weightedPick(available[slot],rng,g=>{
    const matchesDirection=garmentDirections.get(g.id)?.has(dir)||targetDirection?.preferGarmentIds.includes(g.id);
    const matchesWorld=garmentWorlds.get(g.id)?.has(world);
    const matchesEra=g.styles.includes(wardrobeStyles[world]);
@@ -527,31 +560,42 @@ const densitySpecs={
 
 function fillRaffle(s,previous,pins,settings,rng,categories,{variant=null}={}){
  const dir=directionOf(s),world=valueOf(s,'worldview'),slots=selectedSlots(s);
+ const {enabled}=settings;
+ let drew=false,intentionalEmpty=false;
  const select=(key,{options=choices(s,key),preferred=[],used=[],trait=()=>1}={})=>{
   if(pins.has(key))return valueOf(s,key);
   const current=valueOf(previous,key);
-  const o=weightedPick(options,rng,o=>(o.id===current?0.035:1)*
+  const candidates=settings.exclusions?.size?options.filter(o=>enabled(key,o.id)):options;
+  const o=weightedPick(candidates,rng,o=>(o.id===current?0.035:1)*
     (preferred.includes(o.id)?settings.affinity:settings.outside)*
     (used.includes(o.id)?0.05:1)*trait(o));
-  if(o)s.values[key]=o.id;
+  if(o){s.values[key]=o.id;drew=true;}
   return o?.id||null;
  };
  const show=cat=>categories.includes(cat);
 
  if(show('palette')){
-  const roles=drawPalette(catalog.colors,ROLES,r=>valueOf(previous,'palette.'+r),r=>pins.has('palette.'+r),dir,settings,rng);
-  for(const [role,id] of Object.entries(roles))if(id)s.values['palette.'+role]=id;
+  const roles=drawPalette(catalog.colors,ROLES,r=>valueOf(previous,'palette.'+r),r=>pins.has('palette.'+r),dir,settings,rng,(r,id)=>enabled('palette.'+r,id));
+  for(const [role,id] of Object.entries(roles))if(id){
+   const key='palette.'+role;
+   if(!pins.has(key)){s.values[key]=id;drew=true;}
+  }
   // Keep garment-to-palette links on a palette-only draw.
   const presetRole={outer:'primary',middle:'accent',upper:'secondary',lower:'primary',full:'primary',inner:'secondary'};
   if(!variant)for(const slot of slots){
    const key='colorRole.'+slot;
-   if(!pins.has(key))s.values[key]=presetRole[slot];
+   if(pins.has(key))continue;
+   const role=presetRole[slot];
+   if((!settings.exclusions?.size||valueOf(s,'palette.'+role))&&enabled(key,role))s.values[key]=role;
+   else select(key,{options:choices(s,key).filter(o=>valueOf(s,'palette.'+o.id))});
   }
  }
 
  if(show('detail'))for(const slot of slots){
   const g=garmentOf(s,slot),hard=rigidMaterial(valueOf(s,'material.'+slot))||g.kind==='cb_kind_armor'&&g.id!=='quilted_gambeson';
-  const fields=detailFields(s,slot).map(f=>f.key).filter(k=>!pins.has(k));
+  const compatibleDetail=o=>!hard||!/drap|wrapped/.test(o.id);
+  const fields=detailFields(s,slot).map(f=>f.key).filter(k=>!pins.has(k)&&
+   (!settings.exclusions?.size||choices(s,k).some(o=>enabled(k,o.id)&&compatibleDetail(o))));
   const usedParts=new Set();
   const count=g.ensemble?1:settings.boldness==='classic'?1:2;
   for(let i=0;i<count;i++){
@@ -561,7 +605,7 @@ function fillRaffle(s,previous,pins,settings,rng,categories,{variant=null}={}){
    const part=key.split('.')[2]||key;
    usedParts.add(part);
    const used=Object.entries(s.values).filter(([k])=>k!==key&&(k.split('.')[0]===key.split('.')[0])).map(([,id])=>id);
-   select(key,{options:choices(s,key).filter(o=>!hard||!/drap|wrapped/.test(o.id)),
+   select(key,{options:choices(s,key).filter(compatibleDetail),
     preferred:key.startsWith('fit.')?['tailored','fitted','relaxed']:[],used});
   }
  }
@@ -586,6 +630,7 @@ function fillRaffle(s,previous,pins,settings,rng,categories,{variant=null}={}){
  if(show('decor')){
   const density=settings.density==='auto'?pick(Object.keys(densitySpecs),rng):settings.density;
   const {count,capacity}=densitySpecs[density];
+  intentionalEmpty=density==='none';
   const keys=slots.flatMap(slot=>['1','2'].map(n=>'decor.'+slot+'.'+n));
   const picked=keys.filter(k=>valueOf(s,k));
   const target=Math.min(keys.length,count[0]+Math.floor(rng()*(count[1]-count[0]+1)));
@@ -598,8 +643,9 @@ function fillRaffle(s,previous,pins,settings,rng,categories,{variant=null}={}){
    if(!key)break;
    const used=picked.map(k=>valueOf(s,k));
    const groups=used.map(id=>getDecoration(id)?.groupJa);
-   select(key,{options:choices(s,key).filter(d=>!used.includes(d.id)),preferred:dir?.preferDecorationIds,trait:d=>
+   const id=select(key,{options:choices(s,key).filter(d=>!used.includes(d.id)),preferred:dir?.preferDecorationIds,trait:d=>
     (groups.includes(d.groupJa)?0.35:1)*(capacity===1?1/(d.weight||1):Math.min(2,d.weight||1))});
+   if(!id)break;
    picked.push(key);
   }
   const decorated=picked.filter(k=>valueOf(s,k));
@@ -622,17 +668,22 @@ function fillRaffle(s,previous,pins,settings,rng,categories,{variant=null}={}){
  if(show('accessory')){
   const prefs=accessoryPrefs(dir?.id,world);
   const selected=catalog.accessoryTypes.filter(a=>accIsSelected(s,a.id));
+  const availableTypes=cat=>{
+   const key='accessory.'+cat.id+'.type';
+   return choices(s,key).filter(o=>enabled(key,o.id)&&!incompatibleAccessories(s,cat.id,o.id));
+  };
   const add=cat=>{
    const key='accessory.'+cat.id+'.type';
-   const options=choices(s,key).filter(o=>!incompatibleAccessories(s,cat.id,o.id));
+   const options=availableTypes(cat);
    if(select(key,{options,preferred:prefs[cat.id]}))selected.push(cat);
   };
   if(slots.length&&!accIsSelected(s,'cb_acc_shoes')&&!pins.has('accessory.cb_acc_shoes.type'))add(getAccessoryType('cb_acc_shoes'));
   let candidates=catalog.accessoryTypes.filter(a=>a.id!=='cb_acc_shoes'&&!accIsSelected(s,a.id)&&!pins.has('accessory.'+a.id+'.type'));
   const count=settings.accessories+(rng()<0.45?1:0);
   for(let i=selected.filter(a=>a.id!=='cb_acc_shoes').length;i<count&&candidates.length;i++){
-   const cat=weightedPick(candidates,rng,a=>(prefs[a.id]?Math.sqrt(settings.affinity):settings.outside)*
+   const cat=weightedPick(settings.exclusions?.size?candidates.filter(a=>availableTypes(a).length):candidates,rng,a=>(prefs[a.id]?Math.sqrt(settings.affinity):settings.outside)*
     (selected.some(b=>b.group===a.group)?0.35:1)*(accIsSelected(previous,a.id)?0.42:1));
+   if(!cat)break;
    add(cat);
    candidates=candidates.filter(a=>a!==cat);
   }
@@ -641,7 +692,10 @@ function fillRaffle(s,previous,pins,settings,rng,categories,{variant=null}={}){
    select(key,{options:choices(s,key).filter(o=>valueOf(s,'palette.'+o.id)),preferred:cat.color?.metal?['metal']:cat.id==='cb_acc_shoes'?['primary']:['accent','secondary']});
   }
   if(settings.variety>1.3&&rng()<(variant?0.45:0.22)){
-   const group=pick(specialGroups.filter(g=>g.id!=='restraintChains'&&!pins.has('special.'+g.id+'.type')),rng);
+   const group=pick(specialGroups.filter(g=>{
+    const key='special.'+g.id+'.type';
+    return g.id!=='restraintChains'&&!pins.has(key)&&choices(s,key).some(o=>enabled(key,o.id));
+   }),rng);
    if(group)select('special.'+group.id+'.type');
   }
  }
@@ -652,6 +706,12 @@ function fillRaffle(s,previous,pins,settings,rng,categories,{variant=null}={}){
    trait:o=>o.groupJa===byId(styling,valueOf(s,'styling.1'))?.groupJa?0.3:1});
   if(settings.variety>1&&slots.length&&rng()<0.35)select(pick(Object.keys(conditionOptions),rng)+'.'+pick(slots,rng));
  }
+ return drew||intentionalEmpty;
+}
+
+function honorsExclusions(candidate,original,exclusions,pins,category=null){
+ return !exclusions?.size||Object.entries(candidate.values).every(([key,id])=>
+  raffleEnabled(exclusions,key,id)||valueOf(original,key)===id&&(pins.has(key)||category&&categoryOf(key)!==category));
 }
 
 function tryRaffle(original,rng,settings,category,pins,attempt){
@@ -665,13 +725,17 @@ function tryRaffle(original,rng,settings,category,pins,attempt){
   if(!category){
    const preset=recipe.presetId&&byId(importedPresets,recipe.presetId);
    for(const [k,id] of Object.entries(preset?.values||{})){
-    if(Object.hasOwn(contextFields,k)&&!pins.has(k))s.values[k]=id;
+    if(Object.hasOwn(contextFields,k)&&!pins.has(k)&&settings.enabled(k,id))s.values[k]=id;
    }
   }
  }
- if(category!=='garment')fillRaffle(s,original,pins,settings,rng,category?[category]:Object.keys(RAFFLE_CATEGORIES),{variant:category});
+ if(category!=='garment'){
+  const drew=fillRaffle(s,original,pins,settings,rng,category?[category]:Object.keys(RAFFLE_CATEGORIES),{variant:category});
+  if(category&&settings.exclusions?.size&&!drew)return null;
+ }
  const result=prune(s);
  if(!result.ok||!validateState(s).ok||original.locks.some(k=>valueOf(s,k)!==valueOf(original,k)))return null;
+ if(!honorsExclusions(s,original,settings.exclusions,pins,category))return null;
  const lost=category?result.removed.filter(k=>categoryOf(k)!==category):[];
  if(category&&category!=='garment'&&lost.length)return null;
  // Evaluate against the original values, not object insertion order.
@@ -681,7 +745,9 @@ function tryRaffle(original,rng,settings,category,pins,attempt){
 }
 
 function raffle(original,rng,options,category=null){
- const settings=raffleSettings(options),pins=protectedFields(original,category);
+ const {exclusions}=options;
+ const settings={...raffleSettings(options),exclusions,enabled:(field,id)=>raffleEnabled(exclusions,field,id)};
+ const pins=protectedFields(original,category);
  let fallback=null;
  for(let i=0;i<18;i++){
   const result=tryRaffle(original,rng,settings,category,pins,i);
@@ -690,6 +756,7 @@ function raffle(original,rng,options,category=null){
   if(!fallback||result.lost.length<fallback.lost.length)fallback=result;
  }
  if(fallback)return success(fallback.s,'衣装を引き直しました。新しい衣装に適合しない未固定の設定を'+fallback.lost.length+'件解除しました。');
+ if(exclusions?.size)return reject(original,noRaffleCandidates(exclusions));
  return reject(original,category?'固定と現在の設定を保てる別の候補がありません。':'固定項目に合う衣装案を見つけられませんでした。固定を見直すか手動で調整してください。');
 }
 export function rerollCategory(original,category,rng=Math.random,options={}){
@@ -847,4 +914,9 @@ export function applyPreset(original,id){
  if(!result.ok||!selectedSlots(next).length||!validateState(next).ok||!outputPrompts(next).valid)return reject(original,'固定した設定と見本を両立できません。現在の設定を保持しました。');
  for(const k of original.locks)if(valueOf(next,k)!==valueOf(original,k))return reject(original,'固定項目を保持できないため採用しませんでした。');
  return success(next,'「'+p.labelJa+'」を反映しました。'+(p.omitted?.length?' 一部の原本設定は未対応です。':''));
+}
+
+let dictionary;
+export function raffleDictionary(){
+ return dictionary??=buildDictionary({slotsFor,slotLabel:SLOT_LABEL,fieldLabel,imageFor});
 }

@@ -2,7 +2,7 @@
 // remains the path for keyboard, mouse and assistive technology. Do not trap scroll.
 export function installChoiceTouch(app,activate) {
  let pending=null,recent=null;
- const button=e=>e.target?.closest?.('[data-action="choose"],[data-action="acc-picker"],[data-action="acc-category"],[data-action="board-remove"],[data-action="board-lock"],[data-action="board-reroll"],[data-action="board-undo"],[data-action="reroll-category"]');
+ const button=e=>e.target?.closest?.('[data-action="choose"],[data-action="acc-picker"],[data-action="acc-category"],[data-action="board-remove"],[data-action="board-lock"],[data-action="board-reroll"],[data-action="board-undo"],[data-action="reroll-category"],[data-action="board-exclude"],[data-action="dictionary-toggle"]');
  const clear=()=>{pending=null;};
  app.addEventListener('pointerdown',e=>{
   if(e.pointerType!=='touch'){clear();recent=null;return;}
@@ -21,8 +21,8 @@ export function installChoiceTouch(app,activate) {
   const r=p.b.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
   if(e.cancelable)e.preventDefault();
-  recent={x:e.clientX,y:e.clientY,time:Date.now()};
   activate(p.b,true);
+  recent={x:e.clientX,y:e.clientY,time:Date.now()};
  },{passive:false});
  // A compatibility click may arrive after the selected cards have been rerendered.
  // Suppress that click only, not a second deliberately tapped choice or a keyboard click.

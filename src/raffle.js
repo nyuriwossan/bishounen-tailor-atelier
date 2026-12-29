@@ -53,7 +53,7 @@ const vivid=c=>c.saturation==='rich'&&c.tone==='vivid';
 const surpriseAngle=[95,145,215,265];
 const colorIndex=new WeakMap();
 
-export function drawPalette(colors, roles, current, isFixed, direction, settings, rng){
+export function drawPalette(colors, roles, current, isFixed, direction, settings, rng, enabled=()=>true){
  const profile=settings.palette==='auto'?weightedPick(
   ['same','analogous','complementary','monochrome','pastel','dark','jewel','japanese','vivid','metallic','surprise'],
   rng,p=>p==='japanese'&&direction?.id==='atelier_eastern'?7:
@@ -91,9 +91,10 @@ export function drawPalette(colors, roles, current, isFixed, direction, settings
    if(profile==='metallic'&&role==='secondary')rule=c=>!metal(c)&&neutral(c);
    if(profile==='surprise'&&chromatic(anchor))rule=c=>chromatic(c)&&dh(c)>=55&&offAxis(c)<=55;
   }
-  let candidates=bank.filter(c=>!used.has(c.id)&&rule(c));
-  if(!candidates.length)candidates=bank.filter(c=>!used.has(c.id)&&eligible[profile](c));
-  if(!candidates.length)candidates=bank.filter(c=>!used.has(c.id));
+  const available=bank.filter(c=>!used.has(c.id)&&enabled(role,c.id));
+  let candidates=available.filter(rule);
+  if(!candidates.length)candidates=available.filter(eligible[profile]);
+  if(!candidates.length)candidates=available;
   const preferred=byId.get(direction?.palette?.[role]);
   const previous=current(role);
   const chosen=weightedPick(candidates,rng,c=>{
