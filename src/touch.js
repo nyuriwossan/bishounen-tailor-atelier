@@ -2,7 +2,7 @@
 // remains the path for keyboard, mouse and assistive technology. Do not trap scroll.
 export function installChoiceTouch(app,activate) {
  let pending=null,recent=null;
- const button=e=>e.target?.closest?.('[data-action="choose"],[data-action="acc-picker"],[data-action="acc-category"],[data-action="board-remove"],[data-action="board-lock"],[data-action="board-reroll"],[data-action="board-undo"]');
+ const button=e=>e.target?.closest?.('[data-action="choose"],[data-action="acc-picker"],[data-action="acc-category"],[data-action="board-remove"],[data-action="board-lock"],[data-action="board-reroll"],[data-action="board-undo"],[data-action="reroll-category"]');
  const clear=()=>{pending=null;};
  app.addEventListener('pointerdown',e=>{
   if(e.pointerType!=='touch'){clear();recent=null;return;}

@@ -1,5 +1,5 @@
-import {catalog,imageManifest,styleDirections,worldviews,styles,styling,STORAGE_KEY,SLOT_ORDER,SLOT_LABEL,ROLE_LABEL,ROLES,MODES,emptyState,initialState,loadState,valueOf,locked,selectedSlots,garmentOf,directionOf,choices,fieldLabel,labelFor,imageFor,selectField,removeField,toggleLock,setMode,unlockAll,rerollField,rerollAll,outputPrompts,detailFields,accessoryFields,getGarment,getAccessoryType,contextFields,contextLabels,detailExtras,materialExtras,conditionOptions,specialGroups,specialFields} from './core.js?v=1.1.0-rc.4';
-import {installChoiceTouch} from './touch.js?v=1.1.0-rc.3';
+import {catalog,imageManifest,styleDirections,worldviews,styles,styling,STORAGE_KEY,SLOT_ORDER,SLOT_LABEL,ROLE_LABEL,ROLES,MODES,emptyState,initialState,loadState,valueOf,locked,selectedSlots,garmentOf,directionOf,choices,fieldLabel,labelFor,imageFor,selectField,removeField,toggleLock,setMode,unlockAll,rerollField,rerollAll,rerollCategory,RAFFLE_CATEGORIES,RAFFLE_OPTIONS,DEFAULT_RAFFLE,outputPrompts,detailFields,accessoryFields,getGarment,getAccessoryType,contextFields,contextLabels,detailExtras,materialExtras,conditionOptions,specialGroups,specialFields} from './core.js?v=1.1.0-rc.5';
+import {installChoiceTouch} from './touch.js?v=1.1.0-rc.5';
 
 const app=document.getElementById('app');
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -41,7 +41,13 @@ const NAV=[
 let state,storageOk=true,history=[];
 try{state=loadState(localStorage.getItem(STORAGE_KEY));}catch{storageOk=false;}
 if(!state)state=initialState();
-const view={section:'garment',field:'garment.outer',slot:'outer',acc:'cb_acc_tie',accPickerOpen:false,special:'wings',accTab:'normal',decorNum:'1',paletteTab:'set',search:'',filter:'all',limit:24,output:'detailed',includeContext:true,includeHex:false,boardOpen:false};
+const RAFFLE_STORAGE_KEY='bishounenTailor.rafflePreferences';
+const raffleOptions={...DEFAULT_RAFFLE};
+try{
+ const saved=JSON.parse(localStorage.getItem(RAFFLE_STORAGE_KEY));
+ for(const [key,options] of Object.entries(RAFFLE_OPTIONS))if(Object.hasOwn(options,saved?.[key]))raffleOptions[key]=saved[key];
+}catch{}
+const view={raffleSettingsOpen:false,section:'garment',field:'garment.outer',slot:'outer',acc:'cb_acc_tie',accPickerOpen:false,special:'wings',accTab:'normal',decorNum:'1',paletteTab:'set',search:'',filter:'all',limit:24,output:'detailed',includeContext:true,includeHex:false,boardOpen:false};
 let toastTimer=0;
 let touchChoice=false;
 const currentModeHelp=()=>({auto:'仕立て直すと、固定していない項目をおまかせで提案します。',semi:'選んだ項目は自動で固定。残りは仕立て屋におまかせ。',full:'自由に選び、必要な項目だけ鍵で固定できます。'}[state.mode]);
@@ -227,6 +233,16 @@ function boardLock(key){
 function boardToolbar(){
  return '<div class="board-toolbar" role="group" aria-label="仕立てメモの抽選操作"><button type="button" class="primary-btn board-reroll" data-action="board-reroll" title="固定していない項目を仕立て直す">'+icon('dice','sm')+'仕立て直す</button><button type="button" class="secondary-btn board-undo" data-action="board-undo" '+(!history.length?'disabled':'')+' title="元に戻す">'+icon('undo','sm')+'元に戻す</button></div>';
 }
+const raffleLabels={density:'装飾密度',boldness:'ガチャの大胆さ',palette:'配色方針'};
+function boardRaffle(){
+ const buttons=Object.entries(RAFFLE_CATEGORIES).map(([id,label])=>
+  '<button type="button" class="secondary-btn" data-action="reroll-category" data-id="'+id+'" aria-label="'+label+'を引き直す">'+label+'</button>').join('');
+ const settings=Object.entries(RAFFLE_OPTIONS).map(([key,options])=>
+  '<label for="raffle-'+key+'">'+raffleLabels[key]+'<select id="raffle-'+key+'" data-selector="raffle-'+key+'">'+
+  Object.entries(options).map(([id,label])=>'<option value="'+id+'" '+(raffleOptions[key]===id?'selected':'')+'>'+label+'</option>').join('')+'</select></label>').join('');
+ return '<section class="board-raffle" aria-labelledby="raffle-category-title"><h3 id="raffle-category-title">カテゴリ別に引き直す</h3><div class="board-raffle-grid">'+buttons+'</div>'+
+  '<details id="raffle-settings" class="board-raffle-settings" '+(view.raffleSettingsOpen?'open':'')+'><summary id="raffle-summary">抽選設定</summary><div class="board-raffle-options">'+settings+'</div></details></section>';
+}
 function boardRemove(key){
  if(!valueOf(state,key))return '';
  const label=fieldLabel(key)+'：'+labelFor(state,key);
@@ -241,15 +257,20 @@ function boardStyleRow(key,label){
 }
 function renderBoard(){
  const d=directionOf(state),dirImg=d&&imageFor('direction',d.id),garments=selectedSlots(state),acc=catalog.accessoryTypes.filter(a=>valueOf(state,'accessory.'+a.id+'.type')),decos=garments.flatMap(s=>['1','2'].map(i=>'decor.'+s+'.'+i).filter(k=>valueOf(state,k)));
- const extraKeys=[...Object.keys(contextFields),...garments.flatMap(slot=>[...Object.keys(detailExtras),...Object.keys(materialExtras),...Object.keys(conditionOptions)].map(k=>k+'.'+slot)),...specialGroups.flatMap(group=>group.axes.map(a=>'special.'+group.id+'.'+a.key))].filter(k=>valueOf(state,k));
+ const extras=Object.keys(state.values);
+ const details=extras.filter(k=>/^(fit|length|part)\./.test(k)||Object.hasOwn(detailExtras,k.split('.')[0]));
+ const materials=extras.filter(k=>/^(material|pattern)\./.test(k)||Object.hasOwn(materialExtras,k.split('.')[0]));
+ const wear=extras.filter(k=>/^(styling|condition|treatment)\./.test(k));
+ const extraKeys=extras.filter(k=>Object.hasOwn(contextFields,k)||k.startsWith('special.'));
+ const memoGroup=(label,keys)=>keys.length?'<div class="board-title">'+label+'</div><div class="board-grid board-small">'+keys.map(k=>boardTile(k)).join('')+'</div>':'';
  const style=d?.labelJa||'衣装系統：未指定',w=byId(worldviews,valueOf(state,'worldview'))?.labelJa;
- return '<aside id="fitting-board" class="board '+(view.boardOpen?'open':'')+'" aria-label="仕立てメモ"><div class="board-header"><h2>仕立てメモ</h2>'+icon('note','lg')+'<button class="icon-button board-mobile-close" data-action="close-board" aria-label="仕立てメモを閉じる">'+icon('close')+'</button></div>'+boardToolbar()+'<div class="board-body">'+
+ return '<aside id="fitting-board" class="board '+(view.boardOpen?'open':'')+'" aria-label="仕立てメモ"><div class="board-header"><h2>仕立てメモ</h2>'+icon('note','lg')+'<button class="icon-button board-mobile-close" data-action="close-board" aria-label="仕立てメモを閉じる">'+icon('close')+'</button></div>'+boardToolbar()+'<div class="board-body">'+boardRaffle()+
  '<div class="board-style">'+(dirImg?'<img src="'+attr(imageSrc(dirImg))+'" alt="" width="384" height="384" loading="lazy" decoding="async">':'')+'<div class="board-style-labels">'+boardStyleRow('direction',style)+(w||locked(state,'worldview')?boardStyleRow('worldview',w||'世界観：未指定'):'')+'</div></div>'+
  '<div class="board-title"><span>衣装 '+garments.length+'点</span><button data-action="nav" data-id="garment">編集</button></div>'+(garments.length?'<div class="board-grid">'+garments.map(slot=>boardTile('garment.'+slot)).join('')+'</div>':'<div class="board-empty">衣装はまだ選ばれていません。</div>')+
  '<div class="board-title"><span>配色</span><button data-action="nav" data-id="palette">編集</button></div><div class="board-pal">'+ROLES.map(role=>{const id=valueOf(state,'palette.'+role),c=getColor(id);return '<div class="board-color-item"><button type="button" class="board-color" data-action="goto-key" data-key="palette.'+role+'" title="'+attr(ROLE_LABEL[role]+'：'+(c?.labelJa||'未指定'))+'"><span style="background:'+attr(c?.hex||'#e4d8c2')+'"></span>'+esc(ROLE_LABEL[role])+'</button>'+boardLock('palette.'+role)+boardRemove('palette.'+role)+'</div>';}).join('')+'</div>'+
  '<div class="board-title"><span>装飾 '+decos.length+'点</span><button data-action="nav" data-id="decor">編集</button></div>'+(decos.length?'<div class="board-grid board-small">'+decos.map(k=>boardTile(k,{small:true})).join('')+'</div>':'<div class="board-empty">未指定</div>')+
  '<div class="board-title"><span>小物 '+acc.length+'点</span><button data-action="nav" data-id="accessory">編集</button></div>'+(acc.length?'<div class="board-grid board-small">'+acc.map(d=>boardTile('accessory.'+d.id+'.type',{small:true})).join('')+'</div>':'<div class="board-empty">未指定</div>')+
- (extraKeys.length?'<div class="board-title">追加の仕立て指定</div><div class="board-grid board-small">'+extraKeys.map(k=>boardTile(k,{small:true})).join('')+'</div>':'')+
+ memoGroup('ディテール',details)+memoGroup('素材・柄',materials)+memoGroup('着こなし',wear)+memoGroup('追加の仕立て指定',extraKeys)+
  '</div><div class="board-end"><div class="board-locks"><button data-action="locks">'+icon('lock','sm')+'固定 '+state.locks.length+'件</button><button data-action="unlock-all" '+(!state.locks.length?'disabled':'')+'>全解除</button></div><button class="primary-btn" data-action="nav" data-id="result">プロンプト出力'+icon('arrow')+'</button></div></aside>';
 }
 function renderResult(){
@@ -264,6 +285,8 @@ function render(){
  const active=document.activeElement;
  const focused=!touchChoice&&active?.dataset&&active.dataset.action&&app.contains?.(active)?{action:active.dataset.action,id:active.dataset.id,key:active.dataset.key,cls:active.className}:null;
  const selectorFocus=!touchChoice&&active?.id&&app.contains?.(active)?active.id:null;
+ const settings=document.getElementById('raffle-settings');
+ if(settings)view.raffleSettingsOpen=settings.open;
  const oldScroll=document.querySelector('.board-body')?.scrollTop||0;
  const navScroll=document.querySelector('.sidebar')?.scrollLeft||0;
  app.innerHTML='<a class="skip" href="#work">見本帳に移動</a>'+renderHeader()+'<div class="shell">'+renderNav()+'<main id="work" class="work">'+renderHeading()+(view.section==='result'?renderResult():fieldControls()+renderField())+'</main>'+renderBoard()+'</div><div class="mobile-overlay '+(view.boardOpen?'open':'')+'" data-action="close-board"></div><div class="mobile-bar"><button class="secondary-btn" data-action="open-board" aria-controls="fitting-board" aria-expanded="'+view.boardOpen+'">'+icon('note')+'仕立てメモ</button><button class="primary-btn" data-action="nav" data-id="result">プロンプト出力'+icon('arrow','sm')+'</button></div><div id="toast" class="toast" role="status" aria-live="polite"></div><dialog id="dialog" aria-labelledby="dialog-title"></dialog>';
@@ -289,7 +312,7 @@ function showLocks(){
  dialog(rows||'<p>固定している項目はありません。</p>','固定項目一覧','<button class="secondary-btn" data-action="unlock-all-dialog" '+(!state.locks.length?'disabled':'')+'>すべて解除</button><button class="primary-btn" data-action="close-dialog">閉じる</button>');
 }
 function showHelp(){
- dialog('<p>美青年の衣装を、仕立て屋の見本帳から選びましょう。</p><ol><li><b>おまかせ</b>：仕立て直すボタンで一式を抽選します。</li><li><b>セミオーダー</b>：手で選んだ項目が自動で固定されます。</li><li><b>フルオーダー</b>：自由に選択。鍵は自分で設定します。</li><li>鍵は再抽選から選択を守ります。サイコロはその項目だけ変更します。衣装変更で固定中のパーツが使えなくなる場合は変更しません。</li><li>仕立てメモの上部でも全体抽選・取り消しができ、各カードの鍵で固定／解除、×で削除できます。</li><li>「仕立て上がり」で衣装プロンプトをコピーします。</li></ol><p>画像は形・装飾・素材の参考例です。配色やパーツ変更は文章に反映され、画像は着せ替わりません。端末内だけに自動保存し、サーバーへ送信しません。</p><p>絵付き見本'+imageManifest.length+'点。ほかの辞書候補も文字カードで選べます。</p><p class="section-note">v1.1.0-rc.4（衣装見本拡充版）</p>','工房の使い方','<button class="secondary-btn" data-action="reset">'+icon('file','sm')+'新しい伝票</button><button class="primary-btn" data-action="close-dialog">閉じる</button>');
+ dialog('<p>美青年の衣装を、仕立て屋の見本帳から選びましょう。</p><ol><li><b>おまかせ</b>：仕立て直すボタンで一式を抽選します。</li><li><b>セミオーダー</b>：手で選んだ項目が自動で固定されます。</li><li><b>フルオーダー</b>：自由に選択。鍵は自分で設定します。</li><li>鍵は再抽選から選択を守ります。サイコロはその項目だけ変更します。衣装変更で固定中のパーツが使えなくなる場合は変更しません。</li><li>仕立てメモで全体やカテゴリ別に引き直せます。抽選設定から装飾密度・大胆さ・配色方針を選べます。各カードの鍵で固定／解除、×で削除できます。</li><li>「仕立て上がり」で衣装プロンプトをコピーします。</li></ol><p>画像は形・装飾・素材の参考例です。配色やパーツ変更は文章に反映され、画像は着せ替わりません。端末内だけに自動保存し、サーバーへ送信しません。</p><p>絵付き見本'+imageManifest.length+'点。ほかの辞書候補も文字カードで選べます。</p><p class="section-note">v1.1.0-rc.5（カテゴリ別ガチャ）</p>','工房の使い方','<button class="secondary-btn" data-action="reset">'+icon('file','sm')+'新しい伝票</button><button class="primary-btn" data-action="close-dialog">閉じる</button>');
 }
 function showReset(){
  dialog('<p>現在の衣装・配色・固定をすべて外して、新しい伝票を作ります。直後なら「元に戻す」で復元できます。</p>','新しい伝票','<button class="secondary-btn" data-action="close-dialog">キャンセル</button><button class="primary-btn" data-action="confirm-reset">新しく始める</button>');
@@ -324,9 +347,10 @@ function activate(b){
  case 'choose':apply(selectField(state,key,id||null));break;
  case 'board-lock':
  case 'lock':commit(toggleLock(state,key),locked(state,key)?'固定を解除しました。':'この項目を固定しました。');break;
- case 'reroll-field':apply(rerollField(state,key),'この項目を引き直しました。');break;
+ case 'reroll-field':apply(rerollField(state,key,Math.random,raffleOptions),'この項目を引き直しました。');break;
  case 'board-reroll':
- case 'reroll-all':apply(rerollAll(state));break;
+ case 'reroll-all':apply(rerollAll(state,Math.random,raffleOptions));break;
+ case 'reroll-category':apply(rerollCategory(state,id,Math.random,raffleOptions));break;
  case 'board-undo':
  case 'undo':undo();break;
  case 'filter':view.filter=id;view.limit=24;render();break;
@@ -358,6 +382,14 @@ app.addEventListener('input',e=>{
 });
 app.addEventListener('change',e=>{
  const sel=e.target.dataset.selector;if(!sel)return;
+ if(sel.startsWith('raffle-')){
+  const key=sel.slice('raffle-'.length);
+  if(Object.hasOwn(RAFFLE_OPTIONS,key)&&Object.hasOwn(RAFFLE_OPTIONS[key],e.target.value)){
+   raffleOptions[key]=e.target.value;
+   try{localStorage.setItem(RAFFLE_STORAGE_KEY,JSON.stringify(raffleOptions));}catch{}
+  }
+  return;
+ }
  switch(sel){
  case 'slot':view.slot=e.target.value;setField(view.section==='detail'?preferredDetail(view.slot):view.section==='decor'?'decor.'+view.slot+'.'+view.decorNum:view.section==='styling'?view.field.split('.')[0]+'.'+view.slot:'material.'+view.slot);break;
  case 'field':setField(e.target.value);break;

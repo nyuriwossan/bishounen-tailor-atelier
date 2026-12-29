@@ -91,3 +91,13 @@ button{touch-action:manipulation}
 @media(hover:hover) and (pointer:fine){.board-lock-toggle:hover{background:#f0dfd7;border-color:var(--burgundy)}.board-lock-toggle.active:hover{background:var(--burgundy-deep)}}
 @media(max-width:1000px){.board-toolbar button{min-height:44px;font-size:13px}.board-lock-toggle{width:36px;height:36px}.board-color-item .board-lock-toggle{height:36px}.board-item-text .board-tile{padding-top:40px}}
 @media(max-width:360px){.board-toolbar button{font-size:12px;padding-inline:3px}.board-toolbar{gap:5px}.board-small{gap:5px}}
+
+.board-raffle{border-bottom:1px solid var(--line);margin-bottom:12px;padding-bottom:9px}
+.board-raffle h3{margin:0 0 7px;color:var(--burgundy-deep);font-size:13px}
+.board-raffle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.board-raffle-grid button{font-size:11px;min-height:37px;min-width:0;padding:4px 2px;justify-content:center;touch-action:manipulation}
+.board-raffle-settings summary{min-height:40px;padding:10px 1px 6px;color:var(--burgundy);cursor:pointer;font-weight:700;font-size:13px}
+.board-raffle-options{display:grid;gap:5px;padding:1px 0 5px}
+.board-raffle-options label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);align-items:center;gap:6px;font-size:12px;color:var(--ink)}
+.board-raffle-options select{width:100%;min-width:0;min-height:38px;padding:4px;border:1px solid var(--line);border-radius:5px;background:#fffaf3;color:var(--ink);font:inherit}
+@media(max-width:1000px){.board-raffle-grid button,.board-raffle-settings summary,.board-raffle-options select{min-height:44px}.board-raffle-options select{font-size:16px}}
