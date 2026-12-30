@@ -1,7 +1,9 @@
-import {catalog,imageManifest,styleDirections,worldviews,styles,styling,STORAGE_KEY,SLOT_ORDER,SLOT_LABEL,ROLE_LABEL,ROLES,MODES,emptyState,initialState,loadState,valueOf,locked,selectedSlots,garmentOf,directionOf,choices,fieldLabel,labelFor,imageFor,selectField,removeField,toggleLock,setMode,unlockAll,rerollField,rerollAll,rerollCategory,raffleDictionary,RAFFLE_CATEGORIES,RAFFLE_OPTIONS,DEFAULT_RAFFLE,outputPrompts,detailFields,accessoryFields,getGarment,getAccessoryType,contextFields,contextLabels,detailExtras,materialExtras,conditionOptions,specialGroups,specialFields} from './core.js?v=1.1.0-rc.6';
-import {installChoiceTouch} from './touch.js?v=1.1.0-rc.6';
-import {EXCLUSION_STORAGE_KEY,entryKey,loadExclusions,raffleEnabled,DICTIONARY_CATEGORIES} from './dictionary.js?v=1.1.0-rc.6';
-import {createDictionaryView,dictionaryScope,initialDictionaryView} from './dictionary-view.js?v=1.1.0-rc.6';
+import {normalizeGachaSettings} from './gacha/concept.js?v=1.2.0-rc.1';
+import {gachaChoices,createGachaView} from './gacha/view.js?v=1.2.0-rc.1';
+import {catalog,imageManifest,styleDirections,worldviews,styles,styling,STORAGE_KEY,SLOT_ORDER,SLOT_LABEL,ROLE_LABEL,ROLES,MODES,emptyState,initialState,loadState,valueOf,locked,selectedSlots,garmentOf,directionOf,choices,fieldLabel,labelFor,imageFor,selectField,removeField,toggleLock,setMode,unlockAll,rerollField,rerollAll,rerollCategory,raffleDictionary,RAFFLE_CATEGORIES,RAFFLE_OPTIONS,DEFAULT_RAFFLE,outputPrompts,detailFields,accessoryFields,getGarment,getAccessoryType,contextFields,contextLabels,detailExtras,materialExtras,conditionOptions,specialGroups,specialFields} from './core.js?v=1.2.0-rc.1';
+import {installChoiceTouch} from './touch.js?v=1.2.0-rc.1';
+import {EXCLUSION_STORAGE_KEY,entryKey,loadExclusions,raffleEnabled,DICTIONARY_CATEGORIES} from './dictionary.js?v=1.2.0-rc.1';
+import {createDictionaryView,dictionaryScope,initialDictionaryView} from './dictionary-view.js?v=1.2.0-rc.1';
 
 const app=document.getElementById('app');
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
@@ -32,6 +34,7 @@ const iconPaths={
 };
 const icon=(name,cls='')=>'<svg class="icon '+cls+'" viewBox="0 0 24 24" aria-hidden="true">'+(iconPaths[name]||iconPaths.file)+'</svg>';
 const NAV=[
+ {id:'gacha',label:'衣装ガチャ',icon:'dice'},
  {id:'world',label:'世界観',heading:'世界観・衣装系統',icon:'book'},
  {id:'garment',label:'衣装',heading:'衣装見本帳',icon:'shirt'},
  {id:'detail',label:'ディテール',heading:'仕立てのディテール',icon:'scissors'},
@@ -54,12 +57,25 @@ if(!state){
   rerollAll(emptyState(),Math.random,{exclusions}).state;
 }
 const RAFFLE_STORAGE_KEY='bishounenTailor.rafflePreferences';
-const raffleOptions={...DEFAULT_RAFFLE};
+const GACHA_HASH='#/gacha', GACHA_STORAGE_KEY='bishounenTailor.gacha.v1';
+const conceptOptions=gachaChoices(styles,worldviews);
+const raffleOptions={...DEFAULT_RAFFLE,...normalizeGachaSettings(null,styles,worldviews)};
+const gachaUI=createGachaView({dictionary,escape:esc,icon,imageSrc,
+ styleNames:{...conceptOptions.primary,...Object.fromEntries(styleDirections.map(d=>[d.id,d.labelJa]))},
+ colors:new Map(catalog.colors.map(c=>[c.id,c]))});
+let gachaResult=null,drawHistory=[],pendingProposal=null,lastWorkshop=null;
 try{
  const saved=JSON.parse(localStorage.getItem(RAFFLE_STORAGE_KEY));
+ Object.assign(raffleOptions,normalizeGachaSettings(saved,styles,worldviews));
  for(const [key,options] of Object.entries(RAFFLE_OPTIONS))if(Object.hasOwn(options,saved?.[key]))raffleOptions[key]=saved[key];
+ if(Object.hasOwn(RAFFLE_OPTIONS.boldness,saved?.originality))raffleOptions.boldness=saved.originality;
 }catch{}
-const view={raffleSettingsOpen:false,memoDetailsOpen:false,section:'garment',field:'garment.outer',slot:'outer',acc:'cb_acc_tie',accPickerOpen:false,special:'wings',accTab:'normal',decorNum:'1',paletteTab:'set',search:'',filter:'all',limit:24,output:'detailed',includeContext:true,includeHex:false,boardOpen:false};
+try{
+ const saved=JSON.parse(localStorage.getItem(GACHA_STORAGE_KEY));
+ if(saved?.draft===JSON.stringify(state.values))gachaResult=saved.result||null;
+ if(Array.isArray(saved?.recent))drawHistory=saved.recent.filter(v=>v&&typeof v==='object'&&!Array.isArray(v)).slice(-5);
+}catch{}
+const view={baseOpen:false,baseSearch:'',baseLimit:16,raffleSettingsOpen:false,memoDetailsOpen:false,section:window.location?.hash===GACHA_HASH?'gacha':'garment',field:'garment.outer',slot:'outer',acc:'cb_acc_tie',accPickerOpen:false,special:'wings',accTab:'normal',decorNum:'1',paletteTab:'set',search:'',filter:'all',limit:24,output:'detailed',includeContext:true,includeHex:false,boardOpen:false};
 let toastTimer=0;
 let touchChoice=false;
 const currentModeHelp=()=>({auto:'仕立て直すと、固定していない項目をおまかせで提案します。',semi:'選んだ項目は自動で固定。残りは仕立て屋におまかせ。',full:'自由に選び、必要な項目だけ鍵で固定できます。'}[state.mode]);
@@ -72,23 +88,54 @@ function notice(message,error=false){
 function saveExclusions(){
  try{localStorage.setItem(EXCLUSION_STORAGE_KEY,JSON.stringify([...exclusions]));return true;}catch{return false;}
 }
-function commit(next,message='',exclusion=null){
+function saveGacha(){
+ try{localStorage.setItem(GACHA_STORAGE_KEY,JSON.stringify({draft:JSON.stringify(state.values),result:gachaResult,recent:drawHistory}));}catch{}
+}
+function commit(next,message='',exclusion=null,draw=null){
  if(exclusion||JSON.stringify(next)!==JSON.stringify(state)){
-  history.push({state,exclusion});if(history.length>60)history.shift();state=next;save();
+  history.push({state,exclusion,gachaResult,drawHistory});if(history.length>60)history.shift();
+  if(draw?.score&&draw.concept){
+   gachaResult={score:draw.score,concept:draw.concept};
+   drawHistory=[...drawHistory,next.values].slice(-5);
+  }else if(JSON.stringify(next.values)!==JSON.stringify(state.values))gachaResult=null;
+  state=next;save();saveGacha();
  }
  render();if(message)notice(message);
 }
-function apply(result,message=''){if(!result.ok){notice(result.message,true);return;}commit(result.state,result.message||message);}
+function apply(result,message=''){
+ if(result.proposal){
+  pendingProposal={original:state,proposal:result.proposal};
+  dialog('<p>'+esc(result.message)+'</p><ul>'+result.lost.map(key=>'<li>'+esc(fieldLabel(key)+'　'+labelFor(state,key))+'</li>').join('')+'</ul>',
+   '関連する未固定の指定を解除',
+   '<button type="button" class="secondary-btn" data-action="close-dialog">キャンセル</button><button type="button" class="primary-btn" data-action="confirm-related">解除して引き直す</button>');
+  return;
+ }
+ if(!result.ok){notice(result.message,true);return;}
+ commit(result.state,result.message||message,null,result);
+}
+function runDraw(draw,message){
+ const start=performance.now();
+ const result=draw();
+ const generated=performance.now();
+ apply(result,message);
+ const rendered=performance.now();
+ for(const [name,from,to] of [['atelier:draw-engine',start,generated],['atelier:draw-ui',generated,rendered]]){
+  performance.clearMeasures(name);performance.measure(name,{start:from,end:to});
+ }
+}
+function currentRaffleOptions(category=null){
+ return {...raffleOptions,exclusions,history:drawHistory,concept:category?gachaResult?.concept:null,timeBudgetMs:240};
+}
 function undo(){
  if(!history.length)return;
  const previous=history.pop();
- state=previous.state;
+ state=previous.state;gachaResult=previous.gachaResult;drawHistory=previous.drawHistory;
  let exclusionSaved=true;
  if(previous.exclusion){
   exclusions.delete(previous.exclusion);
   exclusionSaved=saveExclusions();
  }
- save();render();
+ save();saveGacha();render();
  notice(exclusionSaved?'ひとつ前の設定に戻しました。':'設定を戻しましたが、抽選対象を端末に保存できませんでした。');
 }
 function updateExclusions(entries,off,message){
@@ -156,7 +203,37 @@ function normalizeView(){
   if(!fields.some(x=>x.key===view.field))view.field='accessory.'+view.acc+'.type';
  }
 }
+function baseSelection(){
+ const keys=['full','outer','upper','middle','lower','inner'].map(slot=>'garment.'+slot).filter(k=>valueOf(state,k));
+ const key=keys.find(k=>locked(state,k))||keys[0];
+ return key?{key,id:valueOf(state,key),label:labelFor(state,key),fixed:locked(state,key)}:null;
+}
+function setGachaRoute(on){
+ if(!window.location)return;
+ if(on&&window.location.hash!==GACHA_HASH)window.history.pushState(null,'',GACHA_HASH);
+ else if(!on&&window.location.hash===GACHA_HASH)window.history.pushState(null,'',window.location.pathname+window.location.search);
+}
+function openGacha({remember=true}={}){
+ if(remember&&view.section!=='gacha'&&view.section!=='dictionary'&&view.section!=='result')lastWorkshop={section:view.section,field:view.field};
+ view.section='gacha';view.boardOpen=false;view.accPickerOpen=false;
+ setGachaRoute(true);render();window.scrollTo({top:0,behavior:'instant'});
+ document.getElementById('gacha-title')?.focus?.({preventScroll:true});
+}
+function closeGacha(){
+ const previous=lastWorkshop||{section:'garment',field:'garment.outer'};
+ navTo(previous.section,previous.field);
+}
+function selectBase(key,id){
+ const result=selectField(state,key,id,{autoLock:false});
+ if(!result.ok){notice(result.message,true);return;}
+ view.baseOpen=false;
+ const picker=document.getElementById('gacha-base-picker');if(picker)picker.open=false;
+ commit(locked(result.state,key)?result.state:toggleLock(result.state,key),'ベース衣装を固定しました。');
+ if(!touchChoice)document.getElementById('gacha-base-summary')?.focus?.({preventScroll:true});
+}
 function navTo(section,key=null){
+ if(section==='gacha'){openGacha();return;}
+ setGachaRoute(false);
  view.section=section;view.boardOpen=false;view.accPickerOpen=false;
  if(key)view.field=key;
  else switch(section){
@@ -312,15 +389,33 @@ function boardLock(key){
 function boardToolbar(){
  return '<div class="board-toolbar" role="group" aria-label="仕立てメモの抽選操作"><button type="button" class="primary-btn board-reroll" data-action="board-reroll" title="固定していない項目を仕立て直す">'+icon('dice','sm')+'仕立て直す</button><button type="button" class="secondary-btn board-undo" data-action="board-undo" '+(!history.length?'disabled':'')+' title="元に戻す">'+icon('undo','sm')+'元に戻す</button></div>';
 }
-const raffleLabels={density:'装飾密度',boldness:'ガチャの大胆さ',palette:'配色方針'};
-function boardRaffle(){
+const raffleLabels={density:'装飾密度',boldness:'独創性',palette:'配色方針',cohesion:'統一感',world:'世界観',primary:'主様式',secondary:'副様式'};
+const configuration={world:conceptOptions.world,primary:conceptOptions.primary,secondary:conceptOptions.secondary,
+ cohesion:conceptOptions.cohesion,...RAFFLE_OPTIONS};
+const dictionaryLink=()=>'<button type="button" class="secondary-btn board-dictionary" data-action="dictionary-open">'+icon('book','sm')+'抽選辞書'+(exclusions.size?'（除外 '+exclusions.size+'件）':'')+'</button>';
+const settingsSummary=()=>['cohesion','boldness','density','palette',...['world','primary','secondary'].filter(k=>raffleOptions[k]!=='auto')]
+ .map(k=>configuration[k][raffleOptions[k]]).join(' ・ ');
+function raffleConfiguration(gacha=false){
+ const controls=Object.entries(configuration).map(([key,options])=>
+  '<label for="raffle-'+key+'">'+raffleLabels[key]+'<select id="raffle-'+key+'" data-selector="raffle-'+key+'">'+
+  Object.entries(options).map(([id,label])=>'<option value="'+attr(id)+'" '+(raffleOptions[key]===id?'selected':'')+'>'+esc(label)+'</option>').join('')+'</select></label>').join('');
+ return '<details id="raffle-settings" class="board-raffle-settings" '+(view.raffleSettingsOpen?'open':'')+'><summary id="raffle-summary">抽選設定'+
+  (gacha?'<small id="gacha-settings-summary">'+esc(settingsSummary())+'</small>':'')+'</summary><div class="board-raffle-options">'+controls+'</div>'+dictionaryLink()+'</details>';
+}
+function boardRaffle(gacha=false){
  const buttons=Object.entries(RAFFLE_CATEGORIES).map(([id,label])=>
   '<button type="button" class="secondary-btn" data-action="reroll-category" data-id="'+id+'" aria-label="'+label+'を引き直す">'+label+'</button>').join('');
- const settings=Object.entries(RAFFLE_OPTIONS).map(([key,options])=>
-  '<label for="raffle-'+key+'">'+raffleLabels[key]+'<select id="raffle-'+key+'" data-selector="raffle-'+key+'">'+
-  Object.entries(options).map(([id,label])=>'<option value="'+id+'" '+(raffleOptions[key]===id?'selected':'')+'>'+label+'</option>').join('')+'</select></label>').join('');
  return '<section class="board-raffle" aria-labelledby="raffle-category-title"><h3 id="raffle-category-title">カテゴリ別に引き直す</h3><div class="board-raffle-grid">'+buttons+'</div>'+
-  '<details id="raffle-settings" class="board-raffle-settings" '+(view.raffleSettingsOpen?'open':'')+'><summary id="raffle-summary">抽選設定</summary><div class="board-raffle-options">'+settings+'</div><button type="button" class="secondary-btn board-dictionary" data-action="dictionary-open">'+icon('book','sm')+'抽選辞書を開く'+(exclusions.size?'（除外 '+exclusions.size+'件）':'')+'</button></details></section>';
+  (gacha?'':raffleConfiguration())+'</section>';
+}
+function renderGacha(){
+ return '<div class="work-heading gacha-heading"><div><button type="button" class="secondary-btn" data-action="gacha-back">工房へ戻る</button><h2 id="gacha-title" tabindex="-1">衣装ガチャ</h2></div>'+dictionaryLink()+'</div><div class="gold-line"></div>'+
+  gachaUI.basePicker(baseSelection(),view.baseSearch,view.baseLimit,view.baseOpen)+
+  '<section class="gacha-panel gacha-settings">'+raffleConfiguration(true)+'</section>'+
+  gachaUI.conceptCard(state,gachaResult)+renderBoard(true)+
+  '<div class="gacha-dock" role="group" aria-label="衣装ガチャの操作"><button type="button" class="primary-btn" data-action="reroll-all">'+icon('dice')+'仕立て直す</button>'+
+  '<button type="button" class="secondary-btn" data-action="undo" '+(!history.length?'disabled':'')+'>'+icon('undo','sm')+'元に戻す</button>'+
+  '<button type="button" class="secondary-btn" data-action="nav" data-id="result">プロンプト出力</button></div>';
 }
 function boardRemove(key){
  if(!valueOf(state,key))return '';
@@ -339,7 +434,7 @@ function boardTile(key){
 function boardStyleRow(key,label){
  return '<div class="board-style-row"><button type="button" class="board-style-edit" data-action="goto-key" data-key="'+attr(key)+'" title="'+attr(fieldLabel(key)+'を編集')+'">'+esc(label)+'</button>'+boardLock(key)+boardExclude(key)+boardRemove(key)+'</div>';
 }
-function renderBoard(){
+function renderBoard(gacha=false){
  const d=directionOf(state),dirImg=d&&imageFor('direction',d.id),garments=selectedSlots(state),acc=catalog.accessoryTypes.filter(a=>valueOf(state,'accessory.'+a.id+'.type')),decos=garments.flatMap(s=>['1','2'].map(i=>'decor.'+s+'.'+i).filter(k=>valueOf(state,k)));
  const extras=Object.keys(state.values);
  const details=extras.filter(k=>/^(fit|length|part)\./.test(k)||Object.hasOwn(detailExtras,k.split('.')[0]));
@@ -350,14 +445,15 @@ function renderBoard(){
  const styleId=valueOf(state,'style');
  const memoGroup=(label,keys)=>keys.length?'<div class="board-title">'+label+'</div><div class="board-grid board-small">'+keys.map(k=>boardTile(k)).join('')+'</div>':'';
  const style=d?.labelJa||'衣装系統：未指定',w=byId(worldviews,valueOf(state,'worldview'))?.labelJa;
- return '<aside id="fitting-board" class="board '+(view.boardOpen?'open':'')+'" aria-label="仕立てメモ"><div class="board-header"><h2>仕立てメモ</h2>'+icon('note','lg')+'<button class="icon-button board-mobile-close" data-action="close-board" aria-label="仕立てメモを閉じる">'+icon('close')+'</button></div>'+boardToolbar()+'<div class="board-body">'+boardRaffle()+
+ const boardStart='<aside id="fitting-board" class="board '+(view.boardOpen?'open':'')+'" aria-label="仕立てメモ"><div class="board-header"><h2>仕立てメモ</h2>'+icon('note','lg')+'<button class="icon-button board-mobile-close" data-action="close-board" aria-label="仕立てメモを閉じる">'+icon('close')+'</button></div>'+boardToolbar();
+ return (gacha?'<section class="gacha-panel gacha-result" aria-label="仕立て結果"><h3>仕立て結果</h3>':boardStart)+'<div class="board-body">'+boardRaffle(gacha)+
  '<div class="board-style">'+(dirImg?'<img src="'+attr(imageSrc(dirImg))+'" alt="" width="384" height="384" loading="lazy" decoding="async">':'')+'<div class="board-style-labels">'+boardStyleRow('direction',style)+(w||locked(state,'worldview')?boardStyleRow('worldview',w||'世界観：未指定'):'')+(styleId||locked(state,'style')?boardStyleRow('style',labelFor(state,'style')):'')+'</div></div>'+
  '<div class="board-title"><span>衣装 '+garments.length+'点</span><button data-action="nav" data-id="garment">編集</button></div>'+(garments.length?'<div class="board-grid">'+garments.map(slot=>boardTile('garment.'+slot)).join('')+'</div>':'<div class="board-empty">衣装はまだ選ばれていません。</div>')+
  '<div class="board-title"><span>配色</span><button data-action="nav" data-id="palette">編集</button></div><div class="board-pal">'+ROLES.map(role=>{const id=valueOf(state,'palette.'+role),c=getColor(id);return '<div class="board-color-item"><button type="button" class="board-color" data-action="goto-key" data-key="palette.'+role+'" title="'+attr(ROLE_LABEL[role]+'：'+(c?.labelJa||'未指定'))+'"><span style="background:'+attr(c?.hex||'#e4d8c2')+'"></span>'+esc(ROLE_LABEL[role])+'</button>'+boardLock('palette.'+role)+boardExclude('palette.'+role)+boardRemove('palette.'+role)+'</div>';}).join('')+'</div>'+
  '<div class="board-title"><span>装飾 '+decos.length+'点</span><button data-action="nav" data-id="decor">編集</button></div>'+(decos.length?'<div class="board-grid board-small">'+decos.map(k=>boardTile(k)).join('')+'</div>':'<div class="board-empty">未指定</div>')+
  '<div class="board-title"><span>小物 '+acc.length+'点</span><button data-action="nav" data-id="accessory">編集</button></div>'+(acc.length?'<div class="board-grid board-small">'+acc.map(d=>boardTile('accessory.'+d.id+'.type')).join('')+'</div>':'<div class="board-empty">未指定</div>')+
  memoGroup('ディテール',details)+memoGroup('素材・柄',materials)+memoGroup('着こなし',wear)+memoGroup('追加の仕立て指定',extraKeys)+(secondaryKeys.length?'<details id="memo-details" class="board-raffle-settings" '+(view.memoDetailsOpen?'open':'')+'><summary>装飾・小物・色の細部</summary><div class="board-grid board-small">'+secondaryKeys.map(k=>boardTile(k)).join('')+'</div></details>':'')+
- '</div><div class="board-end"><div class="board-locks"><button data-action="locks">'+icon('lock','sm')+'固定 '+state.locks.length+'件</button><button data-action="unlock-all" '+(!state.locks.length?'disabled':'')+'>全解除</button></div><button class="primary-btn" data-action="nav" data-id="result">プロンプト出力'+icon('arrow')+'</button></div></aside>';
+ '</div><div class="board-end"><div class="board-locks"><button data-action="locks">'+icon('lock','sm')+'固定 '+state.locks.length+'件</button><button data-action="unlock-all" '+(!state.locks.length?'disabled':'')+'>全解除</button></div><button class="primary-btn" data-action="nav" data-id="result">プロンプト出力'+icon('arrow')+'</button></div>'+(gacha?'</section>':'</aside>');
 }
 function renderResult(){
  const prompts=outputPrompts(state,{includeContext:view.includeContext,includeHex:view.includeHex}),p=prompts[view.output]||'';
@@ -373,11 +469,18 @@ function render(){
  const selectorFocus=!touchChoice&&active?.id&&app.contains?.(active)?active.id:null;
  const settings=document.getElementById('raffle-settings');
  if(settings)view.raffleSettingsOpen=settings.open;
+ const picker=document.getElementById('gacha-base-picker');if(picker)view.baseOpen=picker.open;
  const memoDetails=document.getElementById('memo-details');
  if(memoDetails)view.memoDetailsOpen=memoDetails.open;
  const oldScroll=document.querySelector('.board-body')?.scrollTop||0;
  const navScroll=document.querySelector('.sidebar')?.scrollLeft||0;
- app.innerHTML='<a class="skip" href="#work">見本帳に移動</a>'+renderHeader()+'<div class="shell">'+renderNav()+'<main id="work" class="work">'+(view.section==='dictionary'?dictionaryUI.screen(dictionaryView,exclusions):renderHeading()+(view.section==='result'?renderResult():fieldControls()+renderField()))+'</main>'+renderBoard()+'</div><div class="mobile-overlay '+(view.boardOpen?'open':'')+'" data-action="close-board"></div><div class="mobile-bar"><button class="secondary-btn" data-action="open-board" aria-controls="fitting-board" aria-expanded="'+view.boardOpen+'">'+icon('note')+'仕立てメモ</button><button class="primary-btn" data-action="nav" data-id="result">プロンプト出力'+icon('arrow','sm')+'</button></div><div id="toast" class="toast" role="status" aria-live="polite"></div><dialog id="dialog" aria-labelledby="dialog-title"></dialog>';
+ const gacha=view.section==='gacha';
+ const content=gacha?renderGacha():view.section==='dictionary'?dictionaryUI.screen(dictionaryView,exclusions):
+  renderHeading()+(view.section==='result'?renderResult():fieldControls()+renderField());
+ const mobileBar='<div class="mobile-bar"><button class="secondary-btn" data-action="open-board" aria-controls="fitting-board" aria-expanded="'+view.boardOpen+'">'+icon('note')+'仕立てメモ</button><button class="secondary-btn" data-action="nav" data-id="gacha">'+icon('dice','sm')+'衣装ガチャ</button><button class="primary-btn" data-action="nav" data-id="result">プロンプト出力'+icon('arrow','sm')+'</button></div>';
+ app.innerHTML='<a class="skip" href="#work" data-action="skip-work">見本帳に移動</a>'+renderHeader()+'<div class="shell '+(gacha?'gacha-shell':view.section==='dictionary'?'dictionary-shell':'')+'">'+renderNav()+'<main id="work" class="work" tabindex="-1">'+content+'</main>'+
+  (gacha?'':renderBoard())+'</div>'+(gacha?'':'<div class="mobile-overlay '+(view.boardOpen?'open':'')+'" data-action="close-board"></div>'+mobileBar)+
+  '<div id="toast" class="toast" role="status" aria-live="polite"></div><dialog id="dialog" aria-labelledby="dialog-title"></dialog>';
  const board=document.querySelector('.board-body');if(board)board.scrollTop=oldScroll;
  const nav=document.querySelector('.sidebar');if(nav)nav.scrollLeft=navScroll;
  // Keep the horizontal mobile navigation clear of the dynamic header height.
@@ -400,7 +503,7 @@ function showLocks(){
  dialog(rows||'<p>固定している項目はありません。</p>','固定項目一覧','<button class="secondary-btn" data-action="unlock-all-dialog" '+(!state.locks.length?'disabled':'')+'>すべて解除</button><button class="primary-btn" data-action="close-dialog">閉じる</button>');
 }
 function showHelp(){
- dialog('<p>美青年の衣装を、仕立て屋の見本帳から選びましょう。</p><ol><li><b>おまかせ</b>：仕立て直すボタンで一式を抽選します。</li><li><b>セミオーダー</b>：手で選んだ項目が自動で固定されます。</li><li><b>フルオーダー</b>：自由に選択。鍵は自分で設定します。</li><li>鍵は再抽選から選択を守ります。サイコロはその項目だけ変更します。衣装変更で固定中のパーツが使えなくなる場合は変更しません。</li><li>仕立てメモで全体やカテゴリ別に引き直せます。抽選設定から装飾密度・大胆さ・配色方針を選べます。各カードの鍵で固定／解除、×で削除、禁止マークで抽選除外ができます。抽選辞書では手動選択を保ったまま抽選対象を調整できます。</li><li>「仕立て上がり」で衣装プロンプトをコピーします。</li></ol><p>画像は形・装飾・素材の参考例です。配色やパーツ変更は文章に反映され、画像は着せ替わりません。端末内だけに自動保存し、サーバーへ送信しません。</p><p>絵付き見本'+imageManifest.length+'点。ほかの辞書候補も文字カードで選べます。</p><p class="section-note">v1.1.0-rc.6（抽選辞書）</p>','工房の使い方','<button class="secondary-btn" data-action="reset">'+icon('file','sm')+'新しい伝票</button><button class="primary-btn" data-action="close-dialog">閉じる</button>');
+ dialog('<p>美青年の衣装を、仕立て屋の見本帳から選びましょう。</p><ol><li><b>おまかせ</b>：仕立て直すボタンで一式を抽選します。</li><li><b>セミオーダー</b>：手で選んだ項目が自動で固定されます。</li><li><b>フルオーダー</b>：自由に選択。鍵は自分で設定します。</li><li>鍵は再抽選から選択を守ります。サイコロはその項目だけ変更します。衣装変更で固定中のパーツが使えなくなる場合は変更しません。</li><li>仕立てメモで全体やカテゴリ別に引き直せます。抽選設定から装飾密度・大胆さ・配色方針を選べます。各カードの鍵で固定／解除、×で削除、禁止マークで抽選除外ができます。抽選辞書では手動選択を保ったまま抽選対象を調整できます。</li><li>「衣装ガチャ」ではベースを固定し、統一感と独創性を選んで引き直せます。</li><li>「仕立て上がり」で衣装プロンプトをコピーします。</li></ol><p>画像は形・装飾・素材の参考例です。配色やパーツ変更は文章に反映され、画像は着せ替わりません。端末内だけに自動保存し、サーバーへ送信しません。</p><p>絵付き見本'+imageManifest.length+'点。ほかの辞書候補も文字カードで選べます。</p><p class="section-note">v1.2.0-rc.1（衣装ガチャ）</p>','工房の使い方','<button class="secondary-btn" data-action="reset">'+icon('file','sm')+'新しい伝票</button><button class="primary-btn" data-action="close-dialog">閉じる</button>');
 }
 function showReset(){
  dialog('<p>現在の衣装・配色・固定をすべて外して、新しい伝票を作ります。直後なら「元に戻す」で復元できます。</p>','新しい伝票','<button class="secondary-btn" data-action="close-dialog">キャンセル</button><button class="primary-btn" data-action="confirm-reset">新しく始める</button>');
@@ -420,6 +523,15 @@ function activate(b){
  if(!b||b.disabled)return;const {action,id,key}=b.dataset;
  if(action!=='acc-picker'&&action!=='acc-category')closeAccessoryPicker();
  switch(action){
+ case 'skip-work':document.getElementById('work')?.focus?.();break;
+ case 'gacha-back':closeGacha();break;
+ case 'gacha-anchor':selectBase(key,valueOf(state,key));break;
+ case 'gacha-base':selectBase(key,id);break;
+ case 'gacha-release-base':if(locked(state,key))commit(toggleLock(state,key),'ベース衣装の固定を解除しました。');break;
+ case 'gacha-more':view.baseLimit+=16;render();break;
+ case 'confirm-related':
+  if(pendingProposal?.original===state){const {proposal}=pendingProposal;pendingProposal=null;apply(proposal);}
+  break;
  case 'dictionary-open':openDictionary();break;
  case 'dictionary-back':closeDictionary();break;
  case 'dictionary-toggle':{
@@ -459,10 +571,10 @@ function activate(b){
  case 'choose':apply(selectField(state,key,id||null));break;
  case 'board-lock':
  case 'lock':commit(toggleLock(state,key),locked(state,key)?'固定を解除しました。':'この項目を固定しました。');break;
- case 'reroll-field':apply(rerollField(state,key,Math.random,{...raffleOptions,exclusions}),'この項目を引き直しました。');break;
+ case 'reroll-field':runDraw(()=>rerollField(state,key,Math.random,currentRaffleOptions()),'この項目を引き直しました。');break;
  case 'board-reroll':
- case 'reroll-all':apply(rerollAll(state,Math.random,{...raffleOptions,exclusions}));break;
- case 'reroll-category':apply(rerollCategory(state,id,Math.random,{...raffleOptions,exclusions}));break;
+ case 'reroll-all':runDraw(()=>rerollAll(state,Math.random,currentRaffleOptions()));break;
+ case 'reroll-category':runDraw(()=>rerollCategory(state,id,Math.random,currentRaffleOptions(id)));break;
  case 'board-undo':
  case 'undo':undo();break;
  case 'filter':view.filter=id;view.limit=24;render();break;
@@ -481,17 +593,26 @@ function activate(b){
  case 'goto-locked':document.getElementById('dialog').close();navigateKey(key);break;
  case 'help':showHelp();break;
  case 'reset':showReset();break;
- case 'confirm-reset':view.section='garment';view.field='garment.outer';view.boardOpen=false;view.accPickerOpen=false;resetSearch();commit(emptyState(state.mode),'新しい伝票を作りました。');break;
- case 'close-dialog':document.getElementById('dialog').close();break;
+ case 'confirm-reset':setGachaRoute(false);view.section='garment';view.field='garment.outer';view.boardOpen=false;view.accPickerOpen=false;resetSearch();commit(emptyState(state.mode),'新しい伝票を作りました。');break;
+ case 'close-dialog':pendingProposal=null;document.getElementById('dialog').close();break;
  case 'output-tab':view.output=id;render();break;
  case 'copy':copyPrompt();break;
  case 'download':downloadPrompt();break;
  }
 }
 const suppressTouchClick=installChoiceTouch(app,(b)=>{touchChoice=true;try{activate(b);}finally{touchChoice=false;}});
-app.addEventListener('click',e=>{if(suppressTouchClick(e))return;const b=e.target.closest('[data-action]');if(!b&&!e.target.closest('.accessory-picker'))closeAccessoryPicker();activate(b);});
+app.addEventListener('click',e=>{if(suppressTouchClick(e))return;const b=e.target.closest('[data-action]');if(b?.dataset.action==='skip-work')e.preventDefault();if(!b&&!e.target.closest('.accessory-picker'))closeAccessoryPicker();activate(b);});
 app.addEventListener('error',e=>{if(e.target?.tagName==='IMG')e.target.hidden=true;},true);
+app.addEventListener('toggle',e=>{
+ if(e.target.id!=='gacha-base-picker')return;
+ view.baseOpen=e.target.open;
+ if(view.baseOpen&&!document.getElementById('gacha-base-search'))render();
+},true);
 app.addEventListener('input',e=>{
+ if(e.target.id==='gacha-base-search'){
+  view.baseSearch=e.target.value;view.baseLimit=16;
+  document.getElementById('gacha-base-results').innerHTML=gachaUI.baseResults(view.baseSearch,view.baseLimit,baseSelection());
+ }
  if(e.target.id==='dictionary-search'){
   dictionaryView.query=e.target.value;dictionaryView.limit=24;
   document.getElementById('dictionary-results').innerHTML=dictionaryUI.results(dictionaryView,exclusions);
@@ -503,9 +624,11 @@ app.addEventListener('change',e=>{
  const sel=e.target.dataset.selector;if(!sel)return;
  if(sel.startsWith('raffle-')){
   const key=sel.slice('raffle-'.length);
-  if(Object.hasOwn(RAFFLE_OPTIONS,key)&&Object.hasOwn(RAFFLE_OPTIONS[key],e.target.value)){
+  if(Object.hasOwn(configuration,key)&&Object.hasOwn(configuration[key],e.target.value)){
    raffleOptions[key]=e.target.value;
-   try{localStorage.setItem(RAFFLE_STORAGE_KEY,JSON.stringify(raffleOptions));}catch{}
+   try{localStorage.setItem(RAFFLE_STORAGE_KEY,JSON.stringify({...raffleOptions,originality:raffleOptions.boldness}));}catch{}
+   const summary=document.getElementById('gacha-settings-summary');
+   if(summary)summary.textContent=settingsSummary();
   }
   return;
  }
@@ -526,6 +649,10 @@ app.addEventListener('change',e=>{
 app.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&view.accPickerOpen){e.preventDefault();closeAccessoryPicker();document.getElementById('accessory-category')?.focus?.({preventScroll:true});return;}
  if(e.key==='Escape'&&view.boardOpen&&!document.getElementById('dialog')?.open){view.boardOpen=false;render();document.querySelector('[data-action="open-board"]')?.focus?.({preventScroll:true});}
+});
+window.addEventListener('hashchange',()=>{
+ if(window.location.hash===GACHA_HASH&&view.section!=='gacha')openGacha({remember:false});
+ else if(window.location.hash!==GACHA_HASH&&(view.section==='gacha'||dictionaryReturn?.section==='gacha'&&view.section==='dictionary'))closeGacha();
 });
 window.addEventListener('resize',()=>{const h=document.querySelector('.topbar'),n=document.querySelector('.sidebar');if(h&&n)n.style.top=window.innerWidth<=1000?h.getBoundingClientRect().height+'px':'';});
 save();render();

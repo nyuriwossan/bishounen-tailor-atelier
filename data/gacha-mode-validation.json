@@ -1,0 +1,686 @@
+{
+ "strict/classic": {
+  "seeds": 100,
+  "success": 100,
+  "failures": 0,
+  "codes": {},
+  "strong": 0,
+  "fusions": 2,
+  "cohesion": {
+   "mean": 0.8686,
+   "median": 0.8811,
+   "p10": 0.8068,
+   "p90": 0.914,
+   "p95": 0.928
+  },
+  "novelty": {
+   "mean": 0.128,
+   "median": 0.2,
+   "p10": 0,
+   "p90": 0.2,
+   "p95": 0.4
+  },
+  "coverage": {
+   "mean": 0.829,
+   "median": 0.85,
+   "p10": 0.7,
+   "p90": 1,
+   "p95": 1
+  },
+  "appearanceTypes": 56,
+  "previousMatches": 1,
+  "unfixedGarments": 156,
+  "decorationCount": {
+   "mean": 2,
+   "median": 2,
+   "p10": 2,
+   "p90": 2,
+   "p95": 2
+  },
+  "accessoryCount": {
+   "mean": 3.49,
+   "median": 3,
+   "p10": 3,
+   "p90": 4,
+   "p95": 4
+  },
+  "paletteViolations": 0,
+  "hardViolations": 0,
+  "fixedChanges": 0,
+  "newExcluded": 0,
+  "engineMs": {
+   "mean": 426.2023,
+   "median": 315.1835,
+   "p10": 206.5824,
+   "p90": 816.0169,
+   "p95": 1184.4614
+  }
+ },
+ "strict/personal": {
+  "seeds": 100,
+  "success": 100,
+  "failures": 0,
+  "codes": {},
+  "strong": 0,
+  "fusions": 21,
+  "cohesion": {
+   "mean": 0.8819,
+   "median": 0.8875,
+   "p10": 0.8305,
+   "p90": 0.922,
+   "p95": 0.928
+  },
+  "novelty": {
+   "mean": 0.258,
+   "median": 0.2,
+   "p10": 0,
+   "p90": 0.4,
+   "p95": 0.6
+  },
+  "coverage": {
+   "mean": 0.8175,
+   "median": 0.85,
+   "p10": 0.7,
+   "p90": 1,
+   "p95": 1
+  },
+  "appearanceTypes": 67,
+  "previousMatches": 0,
+  "unfixedGarments": 128,
+  "decorationCount": {
+   "mean": 2,
+   "median": 2,
+   "p10": 2,
+   "p90": 2,
+   "p95": 2
+  },
+  "accessoryCount": {
+   "mean": 4.45,
+   "median": 4,
+   "p10": 4,
+   "p90": 5,
+   "p95": 5
+  },
+  "paletteViolations": 0,
+  "hardViolations": 0,
+  "fixedChanges": 0,
+  "newExcluded": 0,
+  "engineMs": {
+   "mean": 279.8856,
+   "median": 248.8482,
+   "p10": 178.0105,
+   "p90": 408.8669,
+   "p95": 519.2724
+  }
+ },
+ "strict/bold": {
+  "seeds": 100,
+  "success": 100,
+  "failures": 0,
+  "codes": {},
+  "strong": 0,
+  "fusions": 49,
+  "cohesion": {
+   "mean": 0.8928,
+   "median": 0.8984,
+   "p10": 0.85,
+   "p90": 0.928,
+   "p95": 0.9363
+  },
+  "novelty": {
+   "mean": 0.406,
+   "median": 0.4,
+   "p10": 0.2,
+   "p90": 0.6,
+   "p95": 0.8
+  },
+  "coverage": {
+   "mean": 0.847,
+   "median": 0.85,
+   "p10": 0.7,
+   "p90": 1,
+   "p95": 1
+  },
+  "appearanceTypes": 63,
+  "previousMatches": 0,
+  "unfixedGarments": 130,
+  "decorationCount": {
+   "mean": 2,
+   "median": 2,
+   "p10": 2,
+   "p90": 2,
+   "p95": 2
+  },
+  "accessoryCount": {
+   "mean": 4.39,
+   "median": 4,
+   "p10": 4,
+   "p90": 5,
+   "p95": 5
+  },
+  "paletteViolations": 0,
+  "hardViolations": 0,
+  "fixedChanges": 0,
+  "newExcluded": 0,
+  "engineMs": {
+   "mean": 420.8841,
+   "median": 385.1556,
+   "p10": 281.0212,
+   "p90": 602.2205,
+   "p95": 788.7557
+  }
+ },
+ "strict/experimental": {
+  "seeds": 100,
+  "success": 100,
+  "failures": 0,
+  "codes": {},
+  "strong": 0,
+  "fusions": 65,
+  "cohesion": {
+   "mean": 0.8913,
+   "median": 0.8969,
+   "p10": 0.8305,
+   "p90": 0.9363,
+   "p95": 0.949
+  },
+  "novelty": {
+   "mean": 0.484,
+   "median": 0.6,
+   "p10": 0.2,
+   "p90": 0.8,
+   "p95": 0.8
+  },
+  "coverage": {
+   "mean": 0.856,
+   "median": 0.85,
+   "p10": 0.7,
+   "p90": 1,
+   "p95": 1
+  },
+  "appearanceTypes": 58,
+  "previousMatches": 0,
+  "unfixedGarments": 140,
+  "decorationCount": {
+   "mean": 2,
+   "median": 2,
+   "p10": 2,
+   "p90": 2,
+   "p95": 2
+  },
+  "accessoryCount": {
+   "mean": 5.47,
+   "median": 5,
+   "p10": 5,
+   "p90": 6,
+   "p95": 6
+  },
+  "paletteViolations": 0,
+  "hardViolations": 0,
+  "fixedChanges": 0,
+  "newExcluded": 0,
+  "engineMs": {
+   "mean": 166.2019,
+   "median": 156.8968,
+   "p10": 106.391,
+   "p90": 247.1832,
+   "p95": 266.1403
+  }
+ },
+ "flexible/classic": {
+  "seeds": 100,
+  "success": 100,
+  "failures": 0,
+  "codes": {},
+  "strong": 0,
+  "fusions": 1,
+  "cohesion": {
+   "mean": 0.8698,
+   "median": 0.88,
+   "p10": 0.8068,
+   "p90": 0.919,
+   "p95": 0.9456
+  },
+  "novelty": {
+   "mean": 0.126,
+   "median": 0.2,
+   "p10": 0,
+   "p90": 0.2,
+   "p95": 0.2
+  },
+  "coverage": {
+   "mean": 0.8275,
+   "median": 0.85,
+   "p10": 0.7,
+   "p90": 1,
+   "p95": 1
+  },
+  "appearanceTypes": 57,
+  "previousMatches": 0,
+  "unfixedGarments": 159,
+  "decorationCount": {
+   "mean": 2,
+   "median": 2,
+   "p10": 2,
+   "p90": 2,
+   "p95": 2
+  },
+  "accessoryCount": {
+   "mean": 3.43,
+   "median": 3,
+   "p10": 3,
+   "p90": 4,
+   "p95": 4
+  },
+  "paletteViolations": 0,
+  "hardViolations": 0,
+  "fixedChanges": 0,
+  "newExcluded": 0,
+  "engineMs": {
+   "mean": 390.8662,
+   "median": 318.8914,
+   "p10": 162.9121,
+   "p90": 729.946,
+   "p95": 809.6422
+  }
+ },
+ "flexible/personal": {
+  "seeds": 100,
+  "success": 100,
+  "failures": 0,
+  "codes": {},
+  "strong": 1,
+  "fusions": 19,
+  "cohesion": {
+   "mean": 0.8754,
+   "median": 0.8875,
+   "p10": 0.8035,
+   "p90": 0.922,
+   "p95": 0.928
+  },
+  "novelty": {
+   "mean": 0.218,
+   "median": 0.2,
+   "p10": 0,
+   "p90": 0.4,
+   "p95": 0.4
+  },
+  "coverage": {
+   "mean": 0.832,
+   "median": 0.85,
+   "p10": 0.7,
+   "p90": 1,
+   "p95": 1
+  },
+  "appearanceTypes": 60,
+  "previousMatches": 0,
+  "unfixedGarments": 138,
+  "decorationCount": {
+   "mean": 2,
+   "median": 2,
+   "p10": 2,
+   "p90": 2,
+   "p95": 2
+  },
+  "accessoryCount": {
+   "mean": 4.44,
+   "median": 4,
+   "p10": 4,
+   "p90": 5,
+   "p95": 5
+  },
+  "paletteViolations": 0,
+  "hardViolations": 0,
+  "fixedChanges": 0,
+  "newExcluded": 0,
+  "engineMs": {
+   "mean": 322.494,
+   "median": 274.2241,
+   "p10": 171.5387,
+   "p90": 528.2552,
+   "p95": 657.26
+  }
+ },
+ "flexible/bold": {
+  "seeds": 100,
+  "success": 100,
+  "failures": 0,
+  "codes": {},
+  "strong": 2,
+  "fusions": 54,
+  "cohesion": {
+   "mean": 0.8915,
+   "median": 0.892,
+   "p10": 0.8458,
+   "p90": 0.932,
+   "p95": 0.9468
+  },
+  "novelty": {
+   "mean": 0.394,
+   "median": 0.4,
+   "p10": 0.2,
+   "p90": 0.6,
+   "p95": 0.6
+  },
+  "coverage": {
+   "mean": 0.8485,
+   "median": 0.85,
+   "p10": 0.7,
+   "p90": 1,
+   "p95": 1
+  },
+  "appearanceTypes": 57,
+  "previousMatches": 0,
+  "unfixedGarments": 111,
+  "decorationCount": {
+   "mean": 2,
+   "median": 2,
+   "p10": 2,
+   "p90": 2,
+   "p95": 2
+  },
+  "accessoryCount": {
+   "mean": 4.41,
+   "median": 4,
+   "p10": 4,
+   "p90": 5,
+   "p95": 5
+  },
+  "paletteViolations": 0,
+  "hardViolations": 0,
+  "fixedChanges": 0,
+  "newExcluded": 0,
+  "engineMs": {
+   "mean": 132.2917,
+   "median": 125.8986,
+   "p10": 93.5533,
+   "p90": 193.7493,
+   "p95": 202.7509
+  }
+ },
+ "flexible/experimental": {
+  "seeds": 100,
+  "success": 100,
+  "failures": 0,
+  "codes": {},
+  "strong": 1,
+  "fusions": 64,
+  "cohesion": {
+   "mean": 0.8911,
+   "median": 0.889,
+   "p10": 0.8305,
+   "p90": 0.944,
+   "p95": 0.949
+  },
+  "novelty": {
+   "mean": 0.486,
+   "median": 0.6,
+   "p10": 0.2,
+   "p90": 0.8,
+   "p95": 0.8
+  },
+  "coverage": {
+   "mean": 0.868,
+   "median": 0.85,
+   "p10": 0.7,
+   "p90": 1,
+   "p95": 1
+  },
+  "appearanceTypes": 52,
+  "previousMatches": 0,
+  "unfixedGarments": 132,
+  "decorationCount": {
+   "mean": 2,
+   "median": 2,
+   "p10": 2,
+   "p90": 2,
+   "p95": 2
+  },
+  "accessoryCount": {
+   "mean": 5.47,
+   "median": 5,
+   "p10": 5,
+   "p90": 6,
+   "p95": 6
+  },
+  "paletteViolations": 0,
+  "hardViolations": 0,
+  "fixedChanges": 0,
+  "newExcluded": 0,
+  "engineMs": {
+   "mean": 194.1444,
+   "median": 182.575,
+   "p10": 110.533,
+   "p90": 305.8706,
+   "p95": 347.3083
+  }
+ },
+ "free/classic": {
+  "seeds": 100,
+  "success": 100,
+  "failures": 0,
+  "codes": {},
+  "strong": 9,
+  "fusions": 4,
+  "cohesion": {
+   "mean": 0.8624,
+   "median": 0.8745,
+   "p10": 0.799,
+   "p90": 0.916,
+   "p95": 0.9327
+  },
+  "novelty": {
+   "mean": 0.14,
+   "median": 0.2,
+   "p10": 0,
+   "p90": 0.2,
+   "p95": 0.4
+  },
+  "coverage": {
+   "mean": 0.8425,
+   "median": 0.85,
+   "p10": 0.7,
+   "p90": 1,
+   "p95": 1
+  },
+  "appearanceTypes": 59,
+  "previousMatches": 1,
+  "unfixedGarments": 166,
+  "decorationCount": {
+   "mean": 2,
+   "median": 2,
+   "p10": 2,
+   "p90": 2,
+   "p95": 2
+  },
+  "accessoryCount": {
+   "mean": 3.55,
+   "median": 4,
+   "p10": 3,
+   "p90": 4,
+   "p95": 4
+  },
+  "paletteViolations": 0,
+  "hardViolations": 0,
+  "fixedChanges": 0,
+  "newExcluded": 0,
+  "engineMs": {
+   "mean": 186.9375,
+   "median": 168.8542,
+   "p10": 107.8508,
+   "p90": 277.1242,
+   "p95": 358.9534
+  }
+ },
+ "free/personal": {
+  "seeds": 100,
+  "success": 100,
+  "failures": 0,
+  "codes": {},
+  "strong": 11,
+  "fusions": 14,
+  "cohesion": {
+   "mean": 0.8638,
+   "median": 0.88,
+   "p10": 0.8015,
+   "p90": 0.916,
+   "p95": 0.928
+  },
+  "novelty": {
+   "mean": 0.23,
+   "median": 0.2,
+   "p10": 0,
+   "p90": 0.4,
+   "p95": 0.4
+  },
+  "coverage": {
+   "mean": 0.8275,
+   "median": 0.85,
+   "p10": 0.7,
+   "p90": 1,
+   "p95": 1
+  },
+  "appearanceTypes": 66,
+  "previousMatches": 0,
+  "unfixedGarments": 138,
+  "decorationCount": {
+   "mean": 2,
+   "median": 2,
+   "p10": 2,
+   "p90": 2,
+   "p95": 2
+  },
+  "accessoryCount": {
+   "mean": 4.51,
+   "median": 5,
+   "p10": 4,
+   "p90": 5,
+   "p95": 5
+  },
+  "paletteViolations": 0,
+  "hardViolations": 0,
+  "fixedChanges": 0,
+  "newExcluded": 0,
+  "engineMs": {
+   "mean": 403.9712,
+   "median": 218.2368,
+   "p10": 130.1793,
+   "p90": 410.1378,
+   "p95": 456.2228
+  }
+ },
+ "free/bold": {
+  "seeds": 100,
+  "success": 100,
+  "failures": 0,
+  "codes": {},
+  "strong": 17,
+  "fusions": 58,
+  "cohesion": {
+   "mean": 0.8802,
+   "median": 0.889,
+   "p10": 0.8152,
+   "p90": 0.9305,
+   "p95": 0.9466
+  },
+  "novelty": {
+   "mean": 0.444,
+   "median": 0.4,
+   "p10": 0.2,
+   "p90": 0.6,
+   "p95": 0.6
+  },
+  "coverage": {
+   "mean": 0.847,
+   "median": 0.85,
+   "p10": 0.7,
+   "p90": 1,
+   "p95": 1
+  },
+  "appearanceTypes": 61,
+  "previousMatches": 0,
+  "unfixedGarments": 146,
+  "decorationCount": {
+   "mean": 2,
+   "median": 2,
+   "p10": 2,
+   "p90": 2,
+   "p95": 2
+  },
+  "accessoryCount": {
+   "mean": 4.49,
+   "median": 4,
+   "p10": 4,
+   "p90": 5,
+   "p95": 5
+  },
+  "paletteViolations": 0,
+  "hardViolations": 0,
+  "fixedChanges": 0,
+  "newExcluded": 0,
+  "engineMs": {
+   "mean": 188.3045,
+   "median": 189.7412,
+   "p10": 131.9951,
+   "p90": 247.864,
+   "p95": 256.4939
+  }
+ },
+ "free/experimental": {
+  "seeds": 100,
+  "success": 100,
+  "failures": 0,
+  "codes": {},
+  "strong": 15,
+  "fusions": 60,
+  "cohesion": {
+   "mean": 0.8728,
+   "median": 0.884,
+   "p10": 0.804,
+   "p90": 0.916,
+   "p95": 0.9475
+  },
+  "novelty": {
+   "mean": 0.46,
+   "median": 0.4,
+   "p10": 0.2,
+   "p90": 0.8,
+   "p95": 0.8
+  },
+  "coverage": {
+   "mean": 0.844,
+   "median": 0.85,
+   "p10": 0.7,
+   "p90": 1,
+   "p95": 1
+  },
+  "appearanceTypes": 53,
+  "previousMatches": 0,
+  "unfixedGarments": 129,
+  "decorationCount": {
+   "mean": 2,
+   "median": 2,
+   "p10": 2,
+   "p90": 2,
+   "p95": 2
+  },
+  "accessoryCount": {
+   "mean": 5.48,
+   "median": 5,
+   "p10": 5,
+   "p90": 6,
+   "p95": 6
+  },
+  "paletteViolations": 0,
+  "hardViolations": 0,
+  "fixedChanges": 0,
+  "newExcluded": 0,
+  "engineMs": {
+   "mean": 175.4091,
+   "median": 168.4416,
+   "p10": 85.648,
+   "p90": 272.095,
+   "p95": 312.8565
+  }
+ }
+}

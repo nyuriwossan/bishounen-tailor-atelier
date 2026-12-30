@@ -62,6 +62,10 @@ test('カテゴリ別と個別抽選は候補を絞り、グループをOFFに�
  assert.equal(valueOf(result.state,'accessory.cb_acc_headwear.type'),'cb_hat_beret');
  const palette=includeOnly('color',['jet_black']);
  result=rerollField(initial,'palette.primary',r,{exclusions:palette,palette:'pastel'});
+ assert.equal(result.ok,false);
+ assert.equal(result.state,initial);
+ assert.equal(result.code,'palette-unavailable');
+ result=rerollField(initial,'palette.primary',r,{exclusions:palette,palette:'auto'});
  assert.ok(result.ok,result.message);
  assert.equal(valueOf(result.state,'palette.primary'),'jet_black');
  for(const [i,category] of Object.keys(RAFFLE_CATEGORIES).entries()){

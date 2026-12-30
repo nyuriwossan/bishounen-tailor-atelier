@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {
  RAFFLE_CATEGORIES, RAFFLE_OPTIONS, catalog, choices, emptyState, initialState, loadState, outputPrompts,
- rerollAll, rerollCategory, selectField, toggleLock, validateState, valueOf, recipes, importedRecipes
+ rerollAll, rerollCategory, selectField, toggleLock, validateState, valueOf
 } from '../src/core.js';
 import {toHsv} from '../reference/src/core/color.js';
 
@@ -133,23 +133,18 @@ test('12配色方針で主色・副色・差し色が方針に従い、既存の
  assert.ok(hue(color(valueOf(complement,'palette.secondary')),color(valueOf(complement,'palette.accent')))>=145);
 });
 
-test('大胆さで既知の系統をまたぐ衣装の比率が変わり、連続抽選の重複を抑える',()=>{
- const home=new Map();
- for(const {worlds,garments} of [...recipes,...importedRecipes])for(const id of Object.values(garments)){
-  if(!home.has(id))home.set(id,new Set());
-  for(const world of worlds)home.get(id).add(world);
- }
+test('独創性で意図的な変化が増え、連続抽選の衣装重複を抑える',()=>{
  const scores={};
  for(const boldness of Object.keys(RAFFLE_OPTIONS.boldness)){
   const r=random(78);
-  let s=emptyState(),mixed=0,repeat=0,total=0;
+  let s=emptyState(),novelty=0,repeat=0,total=0;
   const distinct=new Set();
   for(let i=0;i<225;i++){
    const result=rerollAll(s,r,{boldness});
    assert.ok(result.ok,result.message);
    assert.ok(validateState(result.state).ok);
    const garments=entries(result.state,/^garment\./);
-   if(garments.some(([,id])=>home.has(id)&&!home.get(id).has(valueOf(result.state,'worldview'))))mixed++;
+   novelty+=result.score.novelty;
    for(const [k,id] of garments){
     distinct.add(id);total++;
     if(valueOf(s,k)===id)repeat++;
@@ -159,10 +154,10 @@ test('大胆さで既知の系統をまたぐ衣装の比率が変わり、連�
   assert.ok(repeat/total<0.075,
    boldness+': '+repeat+'/'+total);
   assert.ok(distinct.size>=80,boldness+': '+distinct.size);
-  scores[boldness]=mixed;
+  scores[boldness]=novelty/225;
  }
  assert.ok(scores.bold>scores.personal&&scores.personal>scores.classic,JSON.stringify(scores));
- assert.ok(scores.experimental>scores.classic*2,JSON.stringify(scores));
+ assert.ok(scores.experimental>scores.classic*1.5,JSON.stringify(scores));
 });
 
 test('旧保存データを復元して新しい抽選を行い、同じ保存形式で再保存する',()=>{

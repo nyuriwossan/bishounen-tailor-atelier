@@ -10,7 +10,7 @@ export const RAFFLE_OPTIONS={
  palette:{auto:'おまかせ', same:'同系色', analogous:'類似色', complementary:'補色', monochrome:'モノトーン',
   pastel:'パステル', dark:'ダークトーン', jewel:'宝石色', japanese:'和色', vivid:'高彩度', metallic:'メタリック重視', surprise:'意外性重視'}
 };
-export const DEFAULT_RAFFLE={density:'standard',boldness:'classic',palette:'auto'};
+export const DEFAULT_RAFFLE={density:'standard',boldness:'personal',palette:'auto'};
 
 const approaches={
  classic:{affinity:12, outside:0.35, substitutions:0.5, variety:0.8, accessories:2},
@@ -19,8 +19,9 @@ const approaches={
  experimental:{affinity:1.7, outside:2.8, substitutions:2.15, variety:1.6, accessories:4}
 };
 export function raffleSettings(options={}){
+ const requested={...options,boldness:options.originality??options.boldness,palette:options.palettePolicy??options.palette};
  const settings=Object.fromEntries(Object.entries(DEFAULT_RAFFLE).map(([key,fallback])=>[
-  key,Object.hasOwn(RAFFLE_OPTIONS[key],options[key])?options[key]:fallback
+  key,Object.hasOwn(RAFFLE_OPTIONS[key],requested[key])?requested[key]:fallback
  ]));
  return {...settings,...approaches[settings.boldness]};
 }
@@ -93,13 +94,16 @@ export function drawPalette(colors, roles, current, isFixed, direction, settings
   }
   const available=bank.filter(c=>!used.has(c.id)&&enabled(role,c.id));
   let candidates=available.filter(rule);
-  if(!candidates.length)candidates=available.filter(eligible[profile]);
-  if(!candidates.length)candidates=available;
+  if(settings.palette==='auto'){
+   if(!candidates.length)candidates=available.filter(eligible[profile]);
+   if(!candidates.length)candidates=available;
+  }
   const preferred=byId.get(direction?.palette?.[role]);
   const previous=current(role);
   const chosen=weightedPick(candidates,rng,c=>{
    let weight=c.id===previous?0.025:1;
    if(preferred&&(preferred.id===c.id||preferred.family===c.family))weight*=1+settings.affinity/4;
+   if(settings.concept?.recipe?.colors.includes(c.id))weight*=3;
    if(anchor&&role!=='primary'){
     // Lightness separates adjacent base colors. Accent targets the opposite
     // hue for complements and an off-axis hue for unexpected palettes.

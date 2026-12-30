@@ -1,0 +1,1036 @@
+{
+ "automatic": {
+  "base": null,
+  "options": {
+   "boldness": "personal",
+   "density": "standard",
+   "palette": "auto",
+   "cohesion": "flexible"
+  },
+  "old": {
+   "seeds": 100,
+   "success": 100,
+   "failures": 0,
+   "codes": {},
+   "strong": 18,
+   "fusions": 2,
+   "cohesion": {
+    "mean": 0.8468,
+    "median": 0.862,
+    "p10": 0.7791,
+    "p90": 0.9062,
+    "p95": 0.916
+   },
+   "novelty": {
+    "mean": 0.16,
+    "median": 0.2,
+    "p10": 0,
+    "p90": 0.4,
+    "p95": 0.4
+   },
+   "coverage": {
+    "mean": 0.8355,
+    "median": 0.85,
+    "p10": 0.7,
+    "p90": 1,
+    "p95": 1
+   },
+   "appearanceTypes": 87,
+   "previousMatches": 4,
+   "unfixedGarments": 197,
+   "decorationCount": {
+    "mean": 2,
+    "median": 2,
+    "p10": 2,
+    "p90": 2,
+    "p95": 2
+   },
+   "accessoryCount": {
+    "mean": 4.4,
+    "median": 4,
+    "p10": 4,
+    "p90": 5,
+    "p95": 5
+   },
+   "paletteViolations": 0,
+   "hardViolations": 0,
+   "fixedChanges": 0,
+   "newExcluded": 0,
+   "engineMs": {
+    "mean": 20.1798,
+    "median": 10.7591,
+    "p10": 4.8288,
+    "p90": 50.3131,
+    "p95": 64.112
+   },
+   "sample": {
+    "settings": {
+     "boldness": "personal",
+     "density": "standard",
+     "palette": "auto",
+     "cohesion": "flexible"
+    },
+    "seed": 15240,
+    "concept": null,
+    "score": null,
+    "values": {
+     "direction": "atelier_knight",
+     "worldview": "historical_western",
+     "style": "ceremonial",
+     "garment.full": "business_suit",
+     "role": "maid",
+     "occasion": "work",
+     "palette.primary": "mustard_yellow",
+     "palette.secondary": "terracotta",
+     "palette.accent": "warm_brown",
+     "palette.metal": "verdigris_metal",
+     "palette.gem": "aquamarine",
+     "colorRole.full": "primary",
+     "part.full.waist.sash": "double_belt",
+     "decor.full.1": "shell_ornaments",
+     "decor.full.2": "spikes",
+     "decor.full.1.location": "cuffs",
+     "decor.full.1.size": "small",
+     "decor.full.1.quantity": "single",
+     "decor.full.1.arrangement": "cb_arr_row",
+     "decor.full.1.color": "metal",
+     "decor.full.2.location": "chest",
+     "decor.full.2.size": "large",
+     "decor.full.2.quantity": "single",
+     "decor.full.2.arrangement": "cb_arr_edging",
+     "decor.full.2.color": "accent",
+     "accessory.cb_acc_shoes.type": "cb_shoe_slippers",
+     "accessory.cb_acc_tie.type": "cb_tie_jabot",
+     "accessory.cb_acc_gloves.type": "hand_gloves",
+     "accessory.cb_acc_bracelet.type": "cb_brace_beads",
+     "accessory.cb_acc_shoes.color": "primary",
+     "accessory.cb_acc_tie.color": "accent",
+     "accessory.cb_acc_gloves.color": "metal",
+     "accessory.cb_acc_bracelet.color": "primary",
+     "styling.1": "neatly_arranged",
+     "styling.2": "collar_loosened"
+    },
+    "locks": [],
+    "prompt": "Historical european style-inspired attire, ceremonial styling, maid attire, workwear. A mustard yellow tailored suit with a double belt, adorned with a single small verdigris shell ornament in a row along the cuffs and a single large warm brown spike edging the chest. Paired with a warm brown lace jabot, verdigris gloves, a mustard yellow beaded bracelet and mustard yellow slippers. Wear styling: neatly arranged styling, collar loosened."
+   }
+  },
+  "new": {
+   "seeds": 100,
+   "success": 100,
+   "failures": 0,
+   "codes": {},
+   "strong": 0,
+   "fusions": 17,
+   "cohesion": {
+    "mean": 0.8851,
+    "median": 0.8917,
+    "p10": 0.8303,
+    "p90": 0.922,
+    "p95": 0.9291
+   },
+   "novelty": {
+    "mean": 0.274,
+    "median": 0.2,
+    "p10": 0.2,
+    "p90": 0.4,
+    "p95": 0.4
+   },
+   "coverage": {
+    "mean": 0.83,
+    "median": 0.85,
+    "p10": 0.7,
+    "p90": 1,
+    "p95": 1
+   },
+   "appearanceTypes": 83,
+   "previousMatches": 0,
+   "unfixedGarments": 198,
+   "decorationCount": {
+    "mean": 2,
+    "median": 2,
+    "p10": 2,
+    "p90": 2,
+    "p95": 2
+   },
+   "accessoryCount": {
+    "mean": 4.49,
+    "median": 4,
+    "p10": 4,
+    "p90": 5,
+    "p95": 5
+   },
+   "paletteViolations": 0,
+   "hardViolations": 0,
+   "fixedChanges": 0,
+   "newExcluded": 0,
+   "engineMs": {
+    "mean": 392.7868,
+    "median": 328.8424,
+    "p10": 246.8857,
+    "p90": 631.3169,
+    "p95": 788.2534
+   },
+   "sample": {
+    "settings": {
+     "boldness": "personal",
+     "density": "standard",
+     "palette": "auto",
+     "cohesion": "flexible"
+    },
+    "seed": 15240,
+    "concept": {
+     "primary": "royal",
+     "secondary": null,
+     "world": "historical_western",
+     "fusion": null
+    },
+    "score": {
+     "cohesion": 0.952,
+     "novelty": 0.2,
+     "coverage": 1,
+     "scores": {
+      "style": 0.9699999999999999,
+      "color": 0.94,
+      "formality": 1,
+      "material": 0.96,
+      "motif": 0.91,
+      "silhouette": 0.91
+     },
+     "reasons": [
+      "materialPair"
+     ],
+     "strong": [],
+     "anchored": [],
+     "noveltySources": [
+      "motif"
+     ],
+     "fusion": null
+    },
+    "values": {
+     "direction": "atelier_royal",
+     "worldview": "historical_western",
+     "style": "royal",
+     "garment.lower": "cb_breeches",
+     "garment.outer": "cb_tailcoat",
+     "garment.middle": "tailored_vest",
+     "garment.upper": "poet_shirt",
+     "palette.primary": "garnet",
+     "palette.secondary": "slate_gray",
+     "palette.accent": "wine_red",
+     "palette.metal": "bronze_metal",
+     "palette.gem": "ruby_red",
+     "colorRole.outer": "primary",
+     "colorRole.middle": "accent",
+     "colorRole.upper": "secondary",
+     "colorRole.lower": "primary",
+     "part.outer.sleeves.width": "straight_sleeves",
+     "part.outer.closure.type": "concealed_zipper",
+     "part.middle.hem.slit": "high_slit_hem",
+     "length.middle": "ultra_cropped",
+     "length.upper": "waist_length",
+     "part.upper.neckline.shape": "high_neckline",
+     "part.lower.waist.structure": "elastic_waistband",
+     "length.lower": "floor",
+     "material.outer": "tweed",
+     "pattern.outer": "pinstripe",
+     "material.middle": "velvet",
+     "pattern.middle": "paisley",
+     "material.upper": "brocade",
+     "material.lower": "wool",
+     "decor.upper.1": "ribbon_lacing",
+     "decor.outer.1": "heraldic_panels",
+     "decor.upper.1.location": "shoulders",
+     "decor.upper.1.size": "large",
+     "decor.upper.1.arrangement": "cb_arr_row",
+     "decor.upper.1.color": "accent",
+     "decor.outer.1.location": "back",
+     "decor.outer.1.size": "small",
+     "decor.outer.1.arrangement": "cb_arr_row",
+     "decor.outer.1.color": "metal",
+     "accessory.cb_acc_shoes.type": "ballet_slippers",
+     "accessory.cb_acc_brooch.type": "cb_brooch_cameo",
+     "accessory.cb_acc_hair.type": "cb_hair_tassel",
+     "accessory.cb_acc_watch.type": "cb_watch_pocket",
+     "accessory.cb_acc_shoes.color": "primary",
+     "accessory.cb_acc_brooch.color": "metal",
+     "accessory.cb_acc_hair.color": "secondary",
+     "accessory.cb_acc_watch.color": "metal",
+     "styling.1": "collar_loosened",
+     "styling.2": "coat_worn_open"
+    },
+    "locks": [],
+    "prompt": "Historical european style-inspired attire, royal styling. A slate gray brocade waist-length poet shirt with a high neckline, adorned with large wine red ribbon lacing in a row along the shoulders. Garnet red wool floor-length breeches with an elastic waistband. A wine red velvet ultra-cropped tailored vest in a paisley pattern with a hem with a high side slit, worn over the poet shirt. A garnet red tweed tailcoat in a pinstripe pattern with straight sleeves and a concealed zipper, adorned with small bronze abstract heraldic panels in a row along the back, worn over the tailored vest. Paired with a slate gray tassel hair ornament, a bronze cameo brooch, a bronze pocket watch and garnet red ballet slippers. Wear styling: collar loosened, coat worn open."
+   }
+  }
+ },
+ "gothicMaid": {
+  "base": "gothic_maid_dress",
+  "options": {
+   "boldness": "classic",
+   "density": "standard",
+   "palette": "auto",
+   "cohesion": "strict"
+  },
+  "old": {
+   "seeds": 100,
+   "success": 100,
+   "failures": 0,
+   "codes": {},
+   "strong": 11,
+   "fusions": 1,
+   "cohesion": {
+    "mean": 0.8479,
+    "median": 0.859,
+    "p10": 0.8035,
+    "p90": 0.889,
+    "p95": 0.8935
+   },
+   "novelty": {
+    "mean": 0.104,
+    "median": 0,
+    "p10": 0,
+    "p90": 0.2,
+    "p95": 0.4
+   },
+   "coverage": {
+    "mean": 0.787,
+    "median": 0.85,
+    "p10": 0.7,
+    "p90": 0.85,
+    "p95": 0.85
+   },
+   "appearanceTypes": 0,
+   "previousMatches": 0,
+   "unfixedGarments": 0,
+   "decorationCount": {
+    "mean": 2,
+    "median": 2,
+    "p10": 2,
+    "p90": 2,
+    "p95": 2
+   },
+   "accessoryCount": {
+    "mean": 3.44,
+    "median": 3,
+    "p10": 3,
+    "p90": 4,
+    "p95": 4
+   },
+   "paletteViolations": 0,
+   "hardViolations": 0,
+   "fixedChanges": 0,
+   "newExcluded": 0,
+   "engineMs": {
+    "mean": 13.3006,
+    "median": 6.6485,
+    "p10": 3.7876,
+    "p90": 39.1963,
+    "p95": 42.4168
+   },
+   "sample": {
+    "settings": {
+     "boldness": "classic",
+     "density": "standard",
+     "palette": "auto",
+     "cohesion": "strict"
+    },
+    "seed": 15240,
+    "concept": null,
+    "score": null,
+    "values": {
+     "garment.full": "gothic_maid_dress",
+     "direction": "atelier_knight",
+     "worldview": "historical_western",
+     "style": "ceremonial",
+     "palette.primary": "lapis_blue",
+     "palette.secondary": "obsidian_black",
+     "palette.accent": "navy",
+     "palette.metal": "platinum_metal",
+     "palette.gem": "opal_white",
+     "colorRole.full": "primary",
+     "part.full.closure.type": "wrap_closure",
+     "pattern.full": "candy_pattern",
+     "decor.full.2": "decorative_buttons",
+     "decor.full.1": "medals",
+     "decor.full.2.location": "chest",
+     "decor.full.2.size": "small",
+     "decor.full.2.quantity": "single",
+     "decor.full.2.arrangement": "cb_arr_vertical",
+     "decor.full.2.color": "accent",
+     "decor.full.1.location": "sleeves",
+     "decor.full.1.size": "small",
+     "decor.full.1.quantity": "single",
+     "decor.full.1.arrangement": "cb_arr_vertical",
+     "decor.full.1.color": "accent",
+     "accessory.cb_acc_shoes.type": "lace_up_boots",
+     "accessory.cb_acc_gloves.type": "hand_gauntlets",
+     "accessory.cb_acc_belt.type": "cb_belt_plain",
+     "accessory.cb_acc_shoes.color": "primary",
+     "accessory.cb_acc_gloves.color": "accent",
+     "accessory.cb_acc_belt.color": "primary",
+     "styling.1": "neatly_arranged",
+     "styling.2": "sleeves_rolled_up"
+    },
+    "locks": [
+     "garment.full"
+    ],
+    "prompt": "Historical european style-inspired attire, ceremonial styling. A lapis lazuli blue gothic maid dress in a candy pattern with a wrap closure, adorned with a single small navy blue medal running vertically down the sleeves and a single small navy blue decorative button running vertically down the chest. Paired with navy blue gauntlets, a lapis lazuli blue belt and lapis lazuli blue lace-up boots. Wear styling: neatly arranged styling, sleeves rolled up."
+   }
+  },
+  "new": {
+   "seeds": 100,
+   "success": 100,
+   "failures": 0,
+   "codes": {},
+   "strong": 0,
+   "fusions": 2,
+   "cohesion": {
+    "mean": 0.8886,
+    "median": 0.898,
+    "p10": 0.8583,
+    "p90": 0.919,
+    "p95": 0.919
+   },
+   "novelty": {
+    "mean": 0.06,
+    "median": 0,
+    "p10": 0,
+    "p90": 0.2,
+    "p95": 0.2
+   },
+   "coverage": {
+    "mean": 0.817,
+    "median": 0.85,
+    "p10": 0.7,
+    "p90": 0.85,
+    "p95": 0.85
+   },
+   "appearanceTypes": 0,
+   "previousMatches": 0,
+   "unfixedGarments": 0,
+   "decorationCount": {
+    "mean": 2,
+    "median": 2,
+    "p10": 2,
+    "p90": 2,
+    "p95": 2
+   },
+   "accessoryCount": {
+    "mean": 3.6,
+    "median": 4,
+    "p10": 3,
+    "p90": 4,
+    "p95": 4
+   },
+   "paletteViolations": 0,
+   "hardViolations": 0,
+   "fixedChanges": 0,
+   "newExcluded": 0,
+   "engineMs": {
+    "mean": 169.3074,
+    "median": 166.4293,
+    "p10": 128.8228,
+    "p90": 214.7425,
+    "p95": 268.7127
+   },
+   "sample": {
+    "settings": {
+     "boldness": "classic",
+     "density": "standard",
+     "palette": "auto",
+     "cohesion": "strict"
+    },
+    "seed": 15240,
+    "concept": {
+     "primary": "maid",
+     "secondary": "japanese",
+     "world": "japanese",
+     "fusion": "maid-eastern"
+    },
+    "score": {
+     "cohesion": 0.9219999999999999,
+     "novelty": 0.2,
+     "coverage": 0.85,
+     "scores": {
+      "style": 0.97,
+      "color": 0.94,
+      "formality": 0.96,
+      "material": null,
+      "motif": 0.97,
+      "silhouette": 0.91
+     },
+     "reasons": [
+      "realizedFusion"
+     ],
+     "strong": [],
+     "anchored": [],
+     "noveltySources": [
+      "fusion"
+     ],
+     "fusion": {
+      "id": "maid-eastern",
+      "primaryStyle": "maid",
+      "secondaryStyle": "japanese",
+      "bridge": "前掛けの布縁と和装の結び・房",
+      "base": "gothic_maid_dress",
+      "elements": [
+       {
+        "field": "decor.full.1",
+        "id": "tassels"
+       },
+       {
+        "field": "accessory.cb_acc_belt.type",
+        "id": "cb_belt_obi"
+       },
+       {
+        "field": "part.full.waist.sash",
+        "id": "ribbon_tie"
+       }
+      ]
+     }
+    },
+    "values": {
+     "garment.full": "gothic_maid_dress",
+     "direction": "atelier_eastern",
+     "worldview": "japanese",
+     "palette.primary": "deep_navy",
+     "palette.secondary": "plum_purple",
+     "palette.accent": "graphite",
+     "palette.metal": "antique_gold",
+     "palette.gem": "ruby_red",
+     "colorRole.full": "primary",
+     "part.full.waist.sash": "ribbon_tie",
+     "decor.full.1": "tassels",
+     "decor.full.2": "embroidery",
+     "decor.full.1.location": "hem",
+     "decor.full.1.size": "small",
+     "decor.full.1.quantity": "single",
+     "decor.full.1.arrangement": "cb_arr_edging",
+     "decor.full.1.color": "metal",
+     "decor.full.2.location": "waist",
+     "decor.full.2.size": "small",
+     "decor.full.2.arrangement": "cb_arr_edging",
+     "decor.full.2.color": "metal",
+     "accessory.cb_acc_shoes.type": "geta",
+     "accessory.cb_acc_belt.type": "cb_belt_obi",
+     "accessory.cb_acc_earrings.type": "cb_ear_stud",
+     "accessory.cb_acc_hair.type": "cb_hair_chain",
+     "accessory.cb_acc_shoes.color": "primary",
+     "accessory.cb_acc_belt.color": "secondary",
+     "accessory.cb_acc_earrings.color": "metal",
+     "accessory.cb_acc_hair.color": "secondary",
+     "styling.1": "neatly_arranged"
+    },
+    "locks": [
+     "garment.full"
+    ],
+    "prompt": "Japanese style-inspired attire. A deep navy gothic maid dress with a ribbon tied at the waist, adorned with a single small antique gold tassel edging the hem and small antique gold embroidery edging the waist. Paired with a plum purple hair chain, a plum purple obi-style belt, antique gold stud earrings and deep navy geta sandals. Wear styling: neatly arranged styling."
+   }
+  }
+ },
+ "pastelMaid": {
+  "base": "maid_dress",
+  "options": {
+   "boldness": "personal",
+   "density": "festive",
+   "palette": "pastel",
+   "cohesion": "flexible"
+  },
+  "old": {
+   "seeds": 100,
+   "success": 100,
+   "failures": 0,
+   "codes": {},
+   "strong": 3,
+   "fusions": 1,
+   "cohesion": {
+    "mean": 0.8444,
+    "median": 0.853,
+    "p10": 0.8035,
+    "p90": 0.88,
+    "p95": 0.898
+   },
+   "novelty": {
+    "mean": 0.104,
+    "median": 0,
+    "p10": 0,
+    "p90": 0.2,
+    "p95": 0.4
+   },
+   "coverage": {
+    "mean": 0.781,
+    "median": 0.85,
+    "p10": 0.7,
+    "p90": 0.85,
+    "p95": 0.85
+   },
+   "appearanceTypes": 0,
+   "previousMatches": 0,
+   "unfixedGarments": 0,
+   "decorationCount": {
+    "mean": 2,
+    "median": 2,
+    "p10": 2,
+    "p90": 2,
+    "p95": 2
+   },
+   "accessoryCount": {
+    "mean": 4.39,
+    "median": 4,
+    "p10": 4,
+    "p90": 5,
+    "p95": 5
+   },
+   "paletteViolations": 0,
+   "hardViolations": 0,
+   "fixedChanges": 0,
+   "newExcluded": 0,
+   "engineMs": {
+    "mean": 11.7284,
+    "median": 6.8095,
+    "p10": 3.2452,
+    "p90": 31.7771,
+    "p95": 44.4385
+   },
+   "sample": {
+    "settings": {
+     "boldness": "personal",
+     "density": "festive",
+     "palette": "pastel",
+     "cohesion": "flexible"
+    },
+    "seed": 15240,
+    "concept": null,
+    "score": null,
+    "values": {
+     "garment.full": "maid_dress",
+     "direction": "atelier_knight",
+     "worldview": "historical_western",
+     "style": "ceremonial",
+     "role": "royal_prince",
+     "occasion": "ceremonial",
+     "palette.primary": "off_white",
+     "palette.secondary": "baby_blue",
+     "palette.accent": "polished_silver",
+     "palette.metal": "oxidized_silver",
+     "palette.gem": "lapis_blue",
+     "colorRole.full": "primary",
+     "part.full.sleeves.length": "hand_covering_sleeves",
+     "decor.full.2": "reflective_tape",
+     "decor.full.1": "fur_trim",
+     "decor.full.2.location": "chest",
+     "decor.full.2.size": "small",
+     "decor.full.2.arrangement": "cb_arr_vertical",
+     "decor.full.2.color": "secondary",
+     "decor.full.1.location": "cuffs",
+     "decor.full.1.size": "medium",
+     "decor.full.1.arrangement": "cb_arr_row",
+     "decor.full.1.color": "metal",
+     "accessory.cb_acc_shoes.type": "cb_shoe_loafers",
+     "accessory.cb_acc_brooch.type": "cb_brooch_brooch",
+     "accessory.cb_acc_eyewear.type": "cb_eye_goggles",
+     "accessory.cb_acc_bag.type": "cb_bag_clutch",
+     "accessory.cb_acc_shoes.color": "accent",
+     "accessory.cb_acc_brooch.color": "metal",
+     "accessory.cb_acc_eyewear.color": "secondary",
+     "accessory.cb_acc_bag.color": "accent",
+     "styling.1": "neatly_arranged",
+     "styling.2": "sleeves_pushed_up"
+    },
+    "locks": [
+     "garment.full"
+    ],
+    "prompt": "Historical european style-inspired attire, ceremonial styling, royal attire, ceremonial. An off-white maid dress with hand-covering sleeves, adorned with oxidized silver fur trim in a row along the cuffs and small baby blue reflective safety tape running vertically down the chest. Paired with baby blue goggles, an oxidized silver brooch, polished silver loafers and a polished silver clutch bag. Wear styling: neatly arranged styling, sleeves pushed up."
+   }
+  },
+  "new": {
+   "seeds": 100,
+   "success": 100,
+   "failures": 0,
+   "codes": {},
+   "strong": 0,
+   "fusions": 24,
+   "cohesion": {
+    "mean": 0.8769,
+    "median": 0.88,
+    "p10": 0.8303,
+    "p90": 0.922,
+    "p95": 0.928
+   },
+   "novelty": {
+    "mean": 0.216,
+    "median": 0.2,
+    "p10": 0,
+    "p90": 0.4,
+    "p95": 0.4
+   },
+   "coverage": {
+    "mean": 0.796,
+    "median": 0.85,
+    "p10": 0.7,
+    "p90": 0.85,
+    "p95": 0.85
+   },
+   "appearanceTypes": 0,
+   "previousMatches": 0,
+   "unfixedGarments": 0,
+   "decorationCount": {
+    "mean": 2,
+    "median": 2,
+    "p10": 2,
+    "p90": 2,
+    "p95": 2
+   },
+   "accessoryCount": {
+    "mean": 4.4,
+    "median": 4,
+    "p10": 4,
+    "p90": 5,
+    "p95": 5
+   },
+   "paletteViolations": 0,
+   "hardViolations": 0,
+   "fixedChanges": 0,
+   "newExcluded": 0,
+   "engineMs": {
+    "mean": 202.5368,
+    "median": 194.7306,
+    "p10": 149.5679,
+    "p90": 264.6139,
+    "p95": 291.9792
+   },
+   "sample": {
+    "settings": {
+     "boldness": "personal",
+     "density": "festive",
+     "palette": "pastel",
+     "cohesion": "flexible"
+    },
+    "seed": 15240,
+    "concept": {
+     "primary": "maid",
+     "secondary": null,
+     "world": null,
+     "fusion": null
+    },
+    "score": {
+     "cohesion": 0.8548333333333333,
+     "novelty": 0.2,
+     "coverage": 0.85,
+     "scores": {
+      "style": 0.7133333333333334,
+      "color": 0.94,
+      "formality": 1,
+      "material": null,
+      "motif": 0.91,
+      "silhouette": 0.91
+     },
+     "reasons": [],
+     "strong": [],
+     "anchored": [],
+     "noveltySources": [
+      "motif"
+     ],
+     "fusion": null
+    },
+    "values": {
+     "garment.full": "maid_dress",
+     "palette.primary": "pale_gold",
+     "palette.secondary": "mint",
+     "palette.accent": "salmon_pink",
+     "palette.metal": "oxidized_silver",
+     "palette.gem": "rose_quartz",
+     "colorRole.full": "primary",
+     "symmetry.full": "asymmetrical",
+     "surface.full": "metallic_shine",
+     "decor.full.1": "eyelets",
+     "decor.full.2": "sequins",
+     "decor.full.1.location": "chest",
+     "decor.full.1.size": "medium",
+     "decor.full.1.quantity": "few",
+     "decor.full.1.arrangement": "cb_arr_edging",
+     "decor.full.1.color": "metal",
+     "decor.full.2.location": "overall",
+     "decor.full.2.size": "medium",
+     "decor.full.2.arrangement": "cb_arr_diagonal",
+     "decor.full.2.color": "accent",
+     "accessory.cb_acc_shoes.type": "cb_shoe_zori",
+     "accessory.cb_acc_tie.type": "cb_tie_bolo",
+     "accessory.cb_acc_nursecap.type": "cb_ncap_small",
+     "accessory.cb_acc_belt.type": "cb_belt_pouch",
+     "accessory.cb_acc_bracelet.type": "cb_brace_beads",
+     "accessory.cb_acc_shoes.color": "accent",
+     "accessory.cb_acc_tie.color": "gem",
+     "accessory.cb_acc_nursecap.color": "secondary",
+     "accessory.cb_acc_belt.color": "secondary",
+     "accessory.cb_acc_bracelet.color": "primary",
+     "styling.1": "disheveled",
+     "styling.2": "sleeves_rolled_up"
+    },
+    "locks": [
+     "garment.full"
+    ],
+    "prompt": "A pale gold maid dress, adorned with a few oxidized silver eyelets edging the chest and salmon pink sequins set diagonally. Paired with a mint green small nurse cap, a rose quartz pink bolo tie, a pale gold beaded bracelet, mint green belt with pouches, and salmon pink zori sandals. maid dress: asymmetrical, metallic shine. Wear styling: deliberately disheveled styling, sleeves rolled up."
+   }
+  }
+ },
+ "classicAutomatic": {
+  "base": null,
+  "options": {
+   "boldness": "classic",
+   "density": "standard",
+   "palette": "auto",
+   "cohesion": "flexible"
+  },
+  "old": {
+   "seeds": 100,
+   "success": 100,
+   "failures": 0,
+   "codes": {},
+   "strong": 12,
+   "fusions": 0,
+   "cohesion": {
+    "mean": 0.8749,
+    "median": 0.8875,
+    "p10": 0.8257,
+    "p90": 0.9165,
+    "p95": 0.937
+   },
+   "novelty": {
+    "mean": 0.178,
+    "median": 0.2,
+    "p10": 0,
+    "p90": 0.4,
+    "p95": 0.4
+   },
+   "coverage": {
+    "mean": 0.8575,
+    "median": 0.85,
+    "p10": 0.7,
+    "p90": 1,
+    "p95": 1
+   },
+   "appearanceTypes": 71,
+   "previousMatches": 1,
+   "unfixedGarments": 220,
+   "decorationCount": {
+    "mean": 2,
+    "median": 2,
+    "p10": 2,
+    "p90": 2,
+    "p95": 2
+   },
+   "accessoryCount": {
+    "mean": 3.53,
+    "median": 4,
+    "p10": 3,
+    "p90": 4,
+    "p95": 4
+   },
+   "paletteViolations": 0,
+   "hardViolations": 0,
+   "fixedChanges": 0,
+   "newExcluded": 0,
+   "engineMs": {
+    "mean": 11.9707,
+    "median": 8.0978,
+    "p10": 3.7417,
+    "p90": 31.1084,
+    "p95": 40.1747
+   },
+   "sample": {
+    "settings": {
+     "boldness": "classic",
+     "density": "standard",
+     "palette": "auto",
+     "cohesion": "flexible"
+    },
+    "seed": 15240,
+    "concept": null,
+    "score": null,
+    "values": {
+     "direction": "atelier_knight",
+     "worldview": "historical_western",
+     "style": "ceremonial",
+     "garment.middle": "quilted_gambeson",
+     "garment.outer": "cb_surcoat",
+     "garment.upper": "cb_tunic",
+     "garment.lower": "cb_skirt",
+     "palette.primary": "lapis_blue",
+     "palette.secondary": "obsidian_black",
+     "palette.accent": "navy",
+     "palette.metal": "platinum_metal",
+     "palette.gem": "opal_white",
+     "colorRole.outer": "primary",
+     "colorRole.middle": "accent",
+     "colorRole.upper": "secondary",
+     "colorRole.lower": "primary",
+     "part.outer.straps.type": "strapless",
+     "upperVolume.middle": "rounded_upper",
+     "fit.upper": "relaxed",
+     "fit.lower": "tailored",
+     "material.outer": "wool",
+     "material.middle": "canvas",
+     "material.upper": "holographic_fabric",
+     "material.lower": "leather",
+     "pattern.lower": "dragon_pattern",
+     "decor.outer.2": "generic_badges",
+     "decor.upper.1": "epaulette_ornaments",
+     "decor.outer.2.location": "chest",
+     "decor.outer.2.size": "small",
+     "decor.outer.2.quantity": "single",
+     "decor.outer.2.arrangement": "cb_arr_row",
+     "decor.outer.2.color": "metal",
+     "decor.upper.1.location": "collar",
+     "decor.upper.1.size": "small",
+     "decor.upper.1.quantity": "single",
+     "decor.upper.1.arrangement": "cb_arr_row",
+     "decor.upper.1.color": "metal",
+     "accessory.cb_acc_shoes.type": "fur_trimmed_boots",
+     "accessory.cb_acc_body.type": "cb_body_harness",
+     "accessory.cb_acc_gloves.type": "hand_gloves",
+     "accessory.cb_acc_scarf.type": "cb_scarf_muffler",
+     "accessory.cb_acc_shoes.color": "primary",
+     "accessory.cb_acc_body.color": "metal",
+     "accessory.cb_acc_gloves.color": "accent",
+     "accessory.cb_acc_scarf.color": "secondary",
+     "styling.1": "fully_tucked"
+    },
+    "locks": [],
+    "prompt": "Historical european style-inspired attire, ceremonial styling. A relaxed obsidian black holographic tunic, adorned with a single small platinum silver ornamental epaulette in a row along the collar. A tailored lapis lazuli blue leather skirt in a dragon pattern. A navy blue canvas quilted gambeson, worn over the tunic. A lapis lazuli blue wool surcoat with a strapless cut, adorned with a single small platinum silver badge in a row along the chest, worn over the quilted gambeson and worn over the tunic. Paired with an obsidian black knit muffler, navy blue gloves, a platinum silver body harness and lapis lazuli blue fur-trimmed boots. quilted gambeson: softly rounded upper volume. Wear styling: top fully tucked in."
+   }
+  },
+  "new": {
+   "seeds": 100,
+   "success": 100,
+   "failures": 0,
+   "codes": {},
+   "strong": 2,
+   "fusions": 5,
+   "cohesion": {
+    "mean": 0.8825,
+    "median": 0.8917,
+    "p10": 0.8398,
+    "p90": 0.9199,
+    "p95": 0.927
+   },
+   "novelty": {
+    "mean": 0.144,
+    "median": 0.2,
+    "p10": 0,
+    "p90": 0.4,
+    "p95": 0.4
+   },
+   "coverage": {
+    "mean": 0.847,
+    "median": 0.85,
+    "p10": 0.7,
+    "p90": 1,
+    "p95": 1
+   },
+   "appearanceTypes": 68,
+   "previousMatches": 0,
+   "unfixedGarments": 214,
+   "decorationCount": {
+    "mean": 2,
+    "median": 2,
+    "p10": 2,
+    "p90": 2,
+    "p95": 2
+   },
+   "accessoryCount": {
+    "mean": 3.49,
+    "median": 3,
+    "p10": 3,
+    "p90": 4,
+    "p95": 4
+   },
+   "paletteViolations": 0,
+   "hardViolations": 0,
+   "fixedChanges": 0,
+   "newExcluded": 0,
+   "engineMs": {
+    "mean": 136.7155,
+    "median": 108.5408,
+    "p10": 69.4375,
+    "p90": 219.5275,
+    "p95": 247.3629
+   },
+   "sample": {
+    "settings": {
+     "boldness": "classic",
+     "density": "standard",
+     "palette": "auto",
+     "cohesion": "flexible"
+    },
+    "seed": 15240,
+    "concept": {
+     "primary": "military",
+     "secondary": null,
+     "world": "western_fantasy",
+     "fusion": null
+    },
+    "score": {
+     "cohesion": 0.9121250000000001,
+     "novelty": 0.2,
+     "coverage": 1,
+     "scores": {
+      "style": 0.9124999999999999,
+      "color": 0.94,
+      "formality": 1,
+      "material": 0.79,
+      "motif": 0.91,
+      "silhouette": 0.91
+     },
+     "reasons": [
+      "materialPair"
+     ],
+     "strong": [],
+     "anchored": [],
+     "noveltySources": [
+      "motif"
+     ],
+     "fusion": null
+    },
+    "values": {
+     "direction": "atelier_knight",
+     "worldview": "western_fantasy",
+     "style": "military",
+     "garment.full": "priest_robe",
+     "palette.primary": "periwinkle",
+     "palette.secondary": "aqua",
+     "palette.accent": "steel_blue",
+     "palette.metal": "polished_silver",
+     "palette.gem": "opal_white",
+     "colorRole.full": "primary",
+     "part.full.hem.finish": "layered_hem",
+     "material.full": "nylon",
+     "pattern.full": "argyle",
+     "decor.full.1": "aiguillettes",
+     "decor.full.2": "generic_badges",
+     "decor.full.1.location": "chest",
+     "decor.full.1.size": "small",
+     "decor.full.1.quantity": "single",
+     "decor.full.1.arrangement": "cb_arr_edging",
+     "decor.full.1.color": "metal",
+     "decor.full.2.location": "shoulders",
+     "decor.full.2.size": "small",
+     "decor.full.2.quantity": "single",
+     "decor.full.2.arrangement": "cb_arr_row",
+     "decor.full.2.color": "metal",
+     "accessory.cb_acc_shoes.type": "lace_up_boots",
+     "accessory.cb_acc_necklace.type": "cb_neck_torc",
+     "accessory.cb_acc_gloves.type": "hand_gloves",
+     "accessory.cb_acc_legwear.type": "garter_stockings",
+     "accessory.cb_acc_shoes.color": "primary",
+     "accessory.cb_acc_necklace.color": "metal",
+     "accessory.cb_acc_gloves.color": "accent",
+     "accessory.cb_acc_legwear.color": "accent",
+     "styling.1": "neatly_arranged"
+    },
+    "locks": [],
+    "prompt": "Fantasy-inspired attire, military-style styling. A periwinkle blue nylon priest-style robe in an argyle pattern with a layered hem, adorned with a single small polished silver aiguillette edging the chest and a single small polished silver badge in a row along the shoulders. Paired with a polished silver torc, steel blue gloves, periwinkle blue lace-up boots and steel blue garter stockings. Wear styling: neatly arranged styling."
+   }
+  }
+ }
+}

@@ -165,3 +165,53 @@ button{touch-action:manipulation}
  .topbar .header-actions .icon-button{min-width:32px;padding:4px}
  .dictionary-back{white-space:normal;max-width:105px}
 }
+
+.gacha-shell{grid-template-columns:190px minmax(0,1fr);max-width:1210px}
+.gacha-shell .work{width:100%;max-width:930px;margin:auto;padding-bottom:115px}
+.gacha-heading{align-items:end}
+.gacha-heading h2{margin-top:10px}
+.gacha-heading .board-dictionary{width:auto;margin:0;font-size:13px}
+.gacha-heading button,.gacha-panel summary,.gacha-base-current button,.gacha-base-grid .choice{min-height:44px}
+.gacha-panel{background:#f9f2e4;border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:13px;min-width:0}
+.gacha-panel h3{margin:0 0 9px;color:var(--burgundy-deep);font:700 18px var(--serif)}
+.gacha-panel p{margin:6px 0}
+.gacha-base-current{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:14px}
+.gacha-base-current span{display:inline-flex;align-items:center;gap:4px;color:var(--burgundy);font-size:12px}
+.gacha-base-current button{margin-inline-start:auto;font-size:12px}
+.gacha-panel summary{cursor:pointer;padding:9px 2px;color:var(--burgundy);font-weight:700}
+.gacha-settings{padding-block:4px}
+.gacha-settings summary small{margin-left:8px;font-weight:400;color:var(--muted)}
+.gacha-settings .board-raffle-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+.gacha-settings .board-dictionary{width:auto}
+.gacha-panel .searchbox{margin:6px 0 8px}
+.gacha-count,.gacha-bridge{font-size:13px;color:var(--muted)}
+.gacha-swatches{display:flex;flex-wrap:wrap;gap:7px 12px;margin-top:9px}
+.gacha-swatch{display:inline-flex;gap:4px;align-items:center;font-size:12px}
+.gacha-swatch i{width:17px;height:17px;border:1px solid #a9997b80;border-radius:3px}
+.gacha-result .board-body{padding:0;overflow:visible}
+.gacha-result .board-raffle-grid{grid-template-columns:repeat(auto-fit,minmax(93px,1fr))}
+.gacha-result .board-grid,.gacha-result .board-pal{grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr))}
+.gacha-result .board-color-item{max-width:160px}
+.gacha-result .board-tile img{max-height:145px}
+.gacha-result .board-end>.primary-btn{display:none}
+.gacha-dock{position:fixed;bottom:0;left:0;right:0;z-index:25;display:flex;justify-content:center;gap:7px;padding:9px 12px max(9px,env(safe-area-inset-bottom));background:var(--navy);border-top:2px solid var(--gold)}
+.gacha-dock button{min-height:46px;max-width:190px;font-size:13px}
+.gacha-dock .primary-btn{min-width:min(38vw,156px)}
+.gacha-shell~.toast{bottom:74px}
+@media(max-width:1000px){
+ .mobile-bar button{padding-inline:5px;gap:3px;white-space:nowrap}
+ .mobile-bar button .icon{width:15px;height:15px}
+ .gacha-result .board-raffle-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .gacha-dock button{font-size:12px;padding-inline:7px}
+}
+@media(max-width:540px){
+ .mobile-bar{padding-inline:8px;gap:5px}
+ .mobile-bar .secondary-btn,.mobile-bar .primary-btn{font-size:11px}
+ .gacha-settings .board-raffle-options{grid-template-columns:1fr}
+ .gacha-dock .primary-btn .icon{width:17px;height:17px}
+ .gacha-settings summary small{display:block;padding-left:12px;margin-left:0}
+}
+@media(max-width:1000px){
+ .dictionary-shell .dictionary-toggle,.dictionary-shell .dictionary-back,.gacha-base-choice{scroll-margin-block:152px 82px}
+ .dictionary-shell~.mobile-bar{display:none}
+}

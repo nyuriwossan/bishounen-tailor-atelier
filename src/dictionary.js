@@ -13,16 +13,21 @@ export const DICTIONARY_CATEGORIES={
 
 // IDs identify a dictionary entry across the slots that use it. Axes in
 // different part/accessory definitions remain distinct even if IDs coincide.
-export function entryKey(field,id){
+const fieldFamilies=new Map();
+export function entryFamily(field){
+ const known=fieldFamilies.get(field);
+ if(known)return known;
  const [type,x,y,z]=field.split('.');
  let family=type;
  if(type==='part')family=[type,y,z].join('.');
  if(type==='special'||type==='accessory')family=[type,x,y].join('.');
  if(type==='decor'&&z)family='decor.'+z;
- if(/^(colorRole|subColorRole|decor\.color|accessory\..+\.color2?)$/.test(family))family='colorRole';
- if(family==='decor.material'||(type==='accessory'&&y==='materialRole'))family='material';
- return family+':'+id;
+ if(type==='colorRole'||type==='subColorRole'||type==='decor'&&z==='color'||type==='accessory'&&(y==='color'||y==='color2'))family='colorRole';
+ if(type==='decor'&&z==='material'||type==='accessory'&&y==='materialRole')family='material';
+ fieldFamilies.set(field,family);
+ return family;
 }
+export const entryKey=(field,id)=>entryFamily(field)+':'+id;
 
 export const raffleEnabled=(exclusions,field,id)=>!exclusions?.size||!exclusions.has(entryKey(field,id));
 export const searchText=text=>String(text).normalize('NFKC').toLowerCase().replace(/[_-]+/g,' ').trim();
@@ -35,7 +40,7 @@ export function buildDictionary({slotsFor,slotLabel,fieldLabel,imageFor}){
    const label=o.labelJa||o.id;
    const image=imageFor(field,o.id);
    const english=o.en||o.promptEn||o.shortPrompt||o.mod||o.noun||o.bare||o.at||o.suffix||o.id;
-   entries.set(key,{key,category,group,field,id:o.id,label,axis,english,image,hex:o.hex,
+   entries.set(key,{source:o,key,category,group,field,id:o.id,label,axis,english,image,hex:o.hex,
     search:searchText([label,english,o.id,o.groupJa,o.summaryJa,axis,group,...(o.aliases||[]),...(o.searchAliases||[])].filter(Boolean).join(' '))});
   }
  }

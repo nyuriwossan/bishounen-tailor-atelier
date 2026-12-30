@@ -5,7 +5,8 @@ const assert=require('node:assert/strict');
 const p=require('playwright');
 (async()=>{
  const engine=process.env.ATELIER_ENGINE||'webkit';
- const browser=await p[engine].launch({headless:true});
+ const executablePath=engine==='chromium'?process.env.CHROMIUM_PATH:undefined;
+ const browser=await p[engine].launch({headless:true,executablePath});
  try{
   const phone=await browser.newContext({...p.devices['iPhone 13'],defaultBrowserType:undefined});
   const page=await phone.newPage();

@@ -1,0 +1,127 @@
+// ATELIER_URL=http://127.0.0.1:3888 CHROMIUM_PATH=/usr/bin/chromium node tests/gacha-browser.cjs
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
+ try{
+  const url=process.env.ATELIER_URL||'http://127.0.0.1:3888/';
+  const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,permissions:['clipboard-read','clipboard-write']});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const draft=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('bishounenTailor.v1.draft')));
+  const tap=selector=>page.locator(selector).tap();
+  await page.goto(url);
+  const old=await draft();
+  await page.evaluate(()=>localStorage.setItem('bishounenTailor.rafflePreferences',JSON.stringify({boldness:'bold',density:'festive',palette:'auto'})));
+  await page.reload();
+  await tap('.mobile-bar [data-id="gacha"]');
+  assert.match(page.url(),/#\/gacha$/);
+  assert.deepEqual(await draft(),old);
+  const picker=page.locator('#gacha-base-picker');
+  assert.equal(await picker.evaluate(el=>el.open),false);
+  await tap('#gacha-base-summary');
+  await page.locator('#gacha-base-search').fill('ゴシックメイド');
+  const g=page.locator('[data-action="gacha-base"][data-id="gothic_maid_dress"]');
+  assert.equal(await g.locator('img').getAttribute('loading'),'lazy');
+  assert.ok(await g.locator('img').evaluate(async image=>{await image.decode();return image.naturalWidth>0;}));
+  await g.tap();
+  assert.equal((await draft()).values['garment.full'],'gothic_maid_dress');
+  assert.ok((await draft()).locks.includes('garment.full'));
+  await tap('#raffle-summary');
+  assert.equal(await page.locator('#raffle-boldness').inputValue(),'bold');
+  assert.equal(await page.locator('#raffle-density').inputValue(),'festive');
+  assert.equal(await page.locator('#raffle-cohesion').inputValue(),'flexible');
+  await page.locator('#raffle-cohesion').selectOption('strict');
+  await page.locator('#raffle-boldness').selectOption('experimental');
+  await page.locator('#raffle-primary').selectOption('maid');
+  await page.locator('#raffle-secondary').selectOption('japanese');
+  const before=await draft();
+  await tap('.gacha-dock [data-action="reroll-all"]');
+  const fusion=await draft();
+  assert.notDeepEqual(fusion,before);
+  assert.deepEqual(fusion.locks,before.locks);
+  assert.equal(fusion.values['garment.full'],'gothic_maid_dress');
+  await page.locator('.gacha-bridge').waitFor();
+  assert.match(await page.locator('.gacha-bridge').textContent(),/房/);
+  const perf={all:[],partial:[]};
+  const timing=()=>page.evaluate(()=>[...performance.getEntriesByName('atelier:draw-engine'),...performance.getEntriesByName('atelier:draw-ui')].map(e=>e.duration));
+  perf.all.push(await timing());
+  await tap('.gacha-result [data-action="reroll-category"][data-id="palette"]');
+  const partial=await draft();
+  assert.notDeepEqual(partial,fusion);
+  const outside=s=>Object.fromEntries(Object.entries(s.values).filter(([k])=>!k.startsWith('palette.')));
+  assert.deepEqual(outside(partial),outside(fusion));
+  perf.partial.push(await timing());
+  await tap('.gacha-dock [data-action="undo"]');
+  assert.deepEqual(await draft(),fusion);
+  await page.reload();
+  assert.deepEqual(await draft(),fusion);
+  await page.locator('.gacha-bridge').waitFor();
+  await tap('.gacha-heading [data-action="dictionary-open"]');
+  await page.locator('#dictionary-category').selectOption('garment');
+  await page.locator('#dictionary-search').fill('long coat');
+  const coat=page.locator('.dictionary-card [data-id="garment:long_coat"]');
+  await coat.evaluate(el=>el.scrollIntoView({block:'center'}));
+  await coat.tap();
+  await tap('[data-action="dictionary-back"]');
+  await page.locator('#gacha-title').waitFor();
+  assert.match(await page.locator('.gacha-heading [data-action="dictionary-open"]').textContent(),/除外 1件/);
+  await tap('#raffle-summary');
+  await page.locator('#raffle-secondary').selectOption('none');
+  await page.locator('#raffle-cohesion').selectOption('flexible');
+  await page.locator('#raffle-boldness').selectOption('personal');
+  for(let i=0;i<12;i++){
+   await tap('.gacha-dock [data-action="reroll-all"]');perf.all.push(await timing());
+   await tap('.gacha-result [data-action="reroll-category"][data-id="palette"]');perf.partial.push(await timing());
+  }
+  for(const width of [320,390,430,1440]){
+   await page.setViewportSize({width,height:845});
+   const size=await page.evaluate(()=>{
+    const dock=document.querySelector('.gacha-dock');
+    return {width:innerWidth,doc:document.documentElement.scrollWidth,dock:dock.scrollWidth,buttons:[...dock.querySelectorAll('button')].map(b=>b.getBoundingClientRect().height)};
+   });
+   assert.equal(size.width,size.doc);
+   assert.ok(size.dock<=size.width+1);
+   assert.ok(size.buttons.every(h=>h>=44));
+  }
+  await tap('.gacha-dock [data-id="result"]');
+  assert.doesNotMatch(page.url(),/#\/gacha$/);
+  const prompt=await page.locator('#prompt-text').inputValue();
+  assert.match(prompt,/gothic maid/i);
+  await tap('[data-action="copy"]');
+  assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),prompt);
+  await page.goBack();
+  await page.locator('#gacha-title').waitFor();
+  assert.equal((await draft()).values['garment.full'],'gothic_maid_dress');
+  await tap('[data-action="gacha-back"]');
+  await page.locator('.choice').first().waitFor();
+  const desktop=await browser.newPage({viewport:{width:1440,height:900}});
+  await desktop.goto(new URL('#/gacha',url).href);
+  const draw=desktop.locator('.gacha-dock [data-action="reroll-all"]');
+  await draw.focus();
+  await desktop.keyboard.press('Enter');
+  assert.equal(await draw.evaluate(el=>el===document.activeElement),true);
+  await desktop.evaluate(async()=>{
+   const core=await import(new URL('./src/core.js?v=1.2.0-rc.1',location.href));
+   localStorage.setItem('bishounenTailor.v1.draft',JSON.stringify(core.initialState()));
+   localStorage.setItem('bishounenTailor.raffleExclusions.v1',JSON.stringify([...core.raffleDictionary().keys()]
+    .filter(key=>key.startsWith('garment:')&&key!=='garment:maid_dress')));
+  });
+  await desktop.reload();
+  const current=()=>desktop.evaluate(()=>JSON.parse(localStorage.getItem('bishounenTailor.v1.draft')));
+  const start=await current();
+  const garments=desktop.locator('.gacha-result [data-action="reroll-category"][data-id="garment"]');
+  await garments.click();
+  await desktop.getByRole('dialog',{name:'関連する未固定の指定を解除'}).waitFor();
+  assert.deepEqual(await current(),start);
+  await desktop.getByRole('button',{name:'キャンセル',exact:true}).click();
+  assert.deepEqual(await current(),start);
+  await garments.click();
+  await desktop.locator('[data-action="confirm-related"]').click();
+  assert.equal((await current()).values['garment.full'],'maid_dress');
+  await desktop.locator('.gacha-dock [data-action="undo"]').click();
+  assert.deepEqual(await current(),start);
+  assert.deepEqual(errors,[]);
+  const p95=rows=>[0,1].map(j=>Number(rows.map(a=>a[j]).sort((a,b)=>a-b)[Math.ceil(rows.length*.95)-1].toFixed(1)));
+  console.log(JSON.stringify({widths:[320,390,430,1440],allMs:p95(perf.all),partialMs:p95(perf.partial),samples:perf.all.length,chromium:browser.version()}));
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

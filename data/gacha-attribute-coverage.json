@@ -1,0 +1,854 @@
+{
+ "entries": 2027,
+ "images": 438,
+ "axes": [
+  "structure",
+  "style",
+  "era",
+  "culture",
+  "use",
+  "season",
+  "formality",
+  "material",
+  "motif",
+  "color",
+  "silhouette"
+ ],
+ "total": {
+  "structure": {
+   "explicit": 1559,
+   "inferred": 0,
+   "unknown": 0,
+   "na": 468
+  },
+  "style": {
+   "explicit": 278,
+   "inferred": 203,
+   "unknown": 1546,
+   "na": 0
+  },
+  "era": {
+   "explicit": 25,
+   "inferred": 0,
+   "unknown": 1106,
+   "na": 896
+  },
+  "culture": {
+   "explicit": 0,
+   "inferred": 14,
+   "unknown": 1117,
+   "na": 896
+  },
+  "use": {
+   "explicit": 0,
+   "inferred": 169,
+   "unknown": 1154,
+   "na": 704
+  },
+  "season": {
+   "explicit": 4,
+   "inferred": 0,
+   "unknown": 769,
+   "na": 1254
+  },
+  "formality": {
+   "explicit": 0,
+   "inferred": 164,
+   "unknown": 1271,
+   "na": 592
+  },
+  "material": {
+   "explicit": 95,
+   "inferred": 60,
+   "unknown": 1072,
+   "na": 800
+  },
+  "motif": {
+   "explicit": 0,
+   "inferred": 360,
+   "unknown": 1479,
+   "na": 188
+  },
+  "color": {
+   "explicit": 128,
+   "inferred": 0,
+   "unknown": 0,
+   "na": 1899
+  },
+  "silhouette": {
+   "explicit": 439,
+   "inferred": 0,
+   "unknown": 421,
+   "na": 1167
+  }
+ },
+ "byCategory": {
+  "world": {
+   "structure": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 245
+   },
+   "style": {
+    "explicit": 40,
+    "inferred": 53,
+    "unknown": 152,
+    "na": 0
+   },
+   "era": {
+    "explicit": 25,
+    "inferred": 0,
+    "unknown": 220,
+    "na": 0
+   },
+   "culture": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 245,
+    "na": 0
+   },
+   "use": {
+    "explicit": 0,
+    "inferred": 53,
+    "unknown": 192,
+    "na": 0
+   },
+   "season": {
+    "explicit": 4,
+    "inferred": 0,
+    "unknown": 241,
+    "na": 0
+   },
+   "formality": {
+    "explicit": 0,
+    "inferred": 51,
+    "unknown": 194,
+    "na": 0
+   },
+   "material": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 245
+   },
+   "motif": {
+    "explicit": 0,
+    "inferred": 10,
+    "unknown": 235,
+    "na": 0
+   },
+   "color": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 245
+   },
+   "silhouette": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 245
+   }
+  },
+  "full": {
+   "structure": {
+    "explicit": 166,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 0
+   },
+   "style": {
+    "explicit": 28,
+    "inferred": 73,
+    "unknown": 65,
+    "na": 0
+   },
+   "era": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 166,
+    "na": 0
+   },
+   "culture": {
+    "explicit": 0,
+    "inferred": 12,
+    "unknown": 154,
+    "na": 0
+   },
+   "use": {
+    "explicit": 0,
+    "inferred": 59,
+    "unknown": 107,
+    "na": 0
+   },
+   "season": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 166,
+    "na": 0
+   },
+   "formality": {
+    "explicit": 0,
+    "inferred": 59,
+    "unknown": 107,
+    "na": 0
+   },
+   "material": {
+    "explicit": 0,
+    "inferred": 26,
+    "unknown": 140,
+    "na": 0
+   },
+   "motif": {
+    "explicit": 0,
+    "inferred": 6,
+    "unknown": 160,
+    "na": 0
+   },
+   "color": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 166
+   },
+   "silhouette": {
+    "explicit": 166,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 0
+   }
+  },
+  "garment": {
+   "structure": {
+    "explicit": 82,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 0
+   },
+   "style": {
+    "explicit": 44,
+    "inferred": 38,
+    "unknown": 0,
+    "na": 0
+   },
+   "era": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 82,
+    "na": 0
+   },
+   "culture": {
+    "explicit": 0,
+    "inferred": 2,
+    "unknown": 80,
+    "na": 0
+   },
+   "use": {
+    "explicit": 0,
+    "inferred": 18,
+    "unknown": 64,
+    "na": 0
+   },
+   "season": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 82,
+    "na": 0
+   },
+   "formality": {
+    "explicit": 0,
+    "inferred": 18,
+    "unknown": 64,
+    "na": 0
+   },
+   "material": {
+    "explicit": 0,
+    "inferred": 34,
+    "unknown": 48,
+    "na": 0
+   },
+   "motif": {
+    "explicit": 0,
+    "inferred": 5,
+    "unknown": 77,
+    "na": 0
+   },
+   "color": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 82
+   },
+   "silhouette": {
+    "explicit": 82,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 0
+   }
+  },
+  "detail": {
+   "structure": {
+    "explicit": 341,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 0
+   },
+   "style": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 341,
+    "na": 0
+   },
+   "era": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 341
+   },
+   "culture": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 341
+   },
+   "use": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 341
+   },
+   "season": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 341
+   },
+   "formality": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 341
+   },
+   "material": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 341
+   },
+   "motif": {
+    "explicit": 0,
+    "inferred": 25,
+    "unknown": 316,
+    "na": 0
+   },
+   "color": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 341
+   },
+   "silhouette": {
+    "explicit": 191,
+    "inferred": 0,
+    "unknown": 150,
+    "na": 0
+   }
+  },
+  "decor": {
+   "structure": {
+    "explicit": 123,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 0
+   },
+   "style": {
+    "explicit": 21,
+    "inferred": 11,
+    "unknown": 91,
+    "na": 0
+   },
+   "era": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 123
+   },
+   "culture": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 123
+   },
+   "use": {
+    "explicit": 0,
+    "inferred": 11,
+    "unknown": 0,
+    "na": 112
+   },
+   "season": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 123
+   },
+   "formality": {
+    "explicit": 0,
+    "inferred": 9,
+    "unknown": 114,
+    "na": 0
+   },
+   "material": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 123,
+    "na": 0
+   },
+   "motif": {
+    "explicit": 0,
+    "inferred": 51,
+    "unknown": 72,
+    "na": 0
+   },
+   "color": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 123
+   },
+   "silhouette": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 123
+   }
+  },
+  "color": {
+   "structure": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 128
+   },
+   "style": {
+    "explicit": 128,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 0
+   },
+   "era": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 128
+   },
+   "culture": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 128
+   },
+   "use": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 128
+   },
+   "season": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 128
+   },
+   "formality": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 128
+   },
+   "material": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 128
+   },
+   "motif": {
+    "explicit": 0,
+    "inferred": 22,
+    "unknown": 0,
+    "na": 106
+   },
+   "color": {
+    "explicit": 128,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 0
+   },
+   "silhouette": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 128
+   }
+  },
+  "other": {
+   "structure": {
+    "explicit": 185,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 0
+   },
+   "style": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 185,
+    "na": 0
+   },
+   "era": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 185,
+    "na": 0
+   },
+   "culture": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 185,
+    "na": 0
+   },
+   "use": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 185,
+    "na": 0
+   },
+   "season": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 185,
+    "na": 0
+   },
+   "formality": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 185,
+    "na": 0
+   },
+   "material": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 185,
+    "na": 0
+   },
+   "motif": {
+    "explicit": 0,
+    "inferred": 8,
+    "unknown": 177,
+    "na": 0
+   },
+   "color": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 185
+   },
+   "silhouette": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 185,
+    "na": 0
+   }
+  },
+  "material": {
+   "structure": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 95
+   },
+   "style": {
+    "explicit": 17,
+    "inferred": 12,
+    "unknown": 66,
+    "na": 0
+   },
+   "era": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 95
+   },
+   "culture": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 95
+   },
+   "use": {
+    "explicit": 0,
+    "inferred": 12,
+    "unknown": 83,
+    "na": 0
+   },
+   "season": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 95,
+    "na": 0
+   },
+   "formality": {
+    "explicit": 0,
+    "inferred": 11,
+    "unknown": 84,
+    "na": 0
+   },
+   "material": {
+    "explicit": 95,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 0
+   },
+   "motif": {
+    "explicit": 0,
+    "inferred": 62,
+    "unknown": 33,
+    "na": 0
+   },
+   "color": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 95
+   },
+   "silhouette": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 95
+   }
+  },
+  "accessory": {
+   "structure": {
+    "explicit": 453,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 0
+   },
+   "style": {
+    "explicit": 0,
+    "inferred": 16,
+    "unknown": 437,
+    "na": 0
+   },
+   "era": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 453,
+    "na": 0
+   },
+   "culture": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 453,
+    "na": 0
+   },
+   "use": {
+    "explicit": 0,
+    "inferred": 16,
+    "unknown": 437,
+    "na": 0
+   },
+   "season": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 453
+   },
+   "formality": {
+    "explicit": 0,
+    "inferred": 16,
+    "unknown": 437,
+    "na": 0
+   },
+   "material": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 453,
+    "na": 0
+   },
+   "motif": {
+    "explicit": 0,
+    "inferred": 145,
+    "unknown": 308,
+    "na": 0
+   },
+   "color": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 453
+   },
+   "silhouette": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 453
+   }
+  },
+  "styling": {
+   "structure": {
+    "explicit": 86,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 0
+   },
+   "style": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 86,
+    "na": 0
+   },
+   "era": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 86
+   },
+   "culture": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 86
+   },
+   "use": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 86,
+    "na": 0
+   },
+   "season": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 86
+   },
+   "formality": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 86,
+    "na": 0
+   },
+   "material": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 86
+   },
+   "motif": {
+    "explicit": 0,
+    "inferred": 4,
+    "unknown": 0,
+    "na": 82
+   },
+   "color": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 86
+   },
+   "silhouette": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 86,
+    "na": 0
+   }
+  },
+  "special": {
+   "structure": {
+    "explicit": 123,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 0
+   },
+   "style": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 123,
+    "na": 0
+   },
+   "era": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 123
+   },
+   "culture": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 123
+   },
+   "use": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 123
+   },
+   "season": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 123
+   },
+   "formality": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 123
+   },
+   "material": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 123,
+    "na": 0
+   },
+   "motif": {
+    "explicit": 0,
+    "inferred": 22,
+    "unknown": 101,
+    "na": 0
+   },
+   "color": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 123
+   },
+   "silhouette": {
+    "explicit": 0,
+    "inferred": 0,
+    "unknown": 0,
+    "na": 123
+   }
+  }
+ },
+ "fusions": [
+  "japanese-gothic",
+  "military-court",
+  "maid-eastern",
+  "maid-chinese",
+  "street-rococo",
+  "knight-steam",
+  "clergy-sf"
+ ],
+ "rules": [
+  "styleCollision",
+  "formalityGap",
+  "paletteClash",
+  "competingMotifs",
+  "competingVolume",
+  "materialPair",
+  "realizedFusion",
+  "sparseKnowledge"
+ ]
+}

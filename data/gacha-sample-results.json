@@ -1,0 +1,1237 @@
+{
+ "japanese-gothic": {
+  "settings": {
+   "primary": "japanese",
+   "secondary": "gothic",
+   "boldness": "experimental",
+   "cohesion": "strict"
+  },
+  "seed": 2077,
+  "concept": {
+   "primary": "japanese",
+   "secondary": "gothic",
+   "world": "japanese",
+   "fusion": "japanese-gothic"
+  },
+  "score": {
+   "cohesion": 0.9159999999999999,
+   "novelty": 0.4,
+   "coverage": 0.85,
+   "scores": {
+    "style": 0.9700000000000001,
+    "color": 0.94,
+    "formality": 0.92,
+    "material": null,
+    "motif": 0.97,
+    "silhouette": 0.91
+   },
+   "reasons": [
+    "realizedFusion"
+   ],
+   "strong": [],
+   "anchored": [],
+   "noveltySources": [
+    "fusion",
+    "motif"
+   ],
+   "fusion": {
+    "id": "japanese-gothic",
+    "primaryStyle": "japanese",
+    "secondaryStyle": "gothic",
+    "bridge": "和装の縁とゴシックのレース",
+    "base": "haori_hakama",
+    "elements": [
+     {
+      "field": "decor.full.2",
+      "id": "lace_panels"
+     },
+     {
+      "field": "accessory.cb_acc_necklace.type",
+      "id": "cb_neck_ribbon_choker"
+     },
+     {
+      "field": "part.full.sleeves.shape",
+      "id": "kimono_sleeves"
+     },
+     {
+      "field": "decor.full.1",
+      "id": "silver_embroidery"
+     },
+     {
+      "field": "accessory.cb_acc_belt.type",
+      "id": "cb_belt_obi"
+     }
+    ]
+   }
+  },
+  "values": {
+   "direction": "atelier_eastern",
+   "worldview": "japanese",
+   "style": "ceremonial",
+   "garment.full": "haori_hakama",
+   "occasion": "ceremonial",
+   "palette.primary": "brick_red",
+   "palette.secondary": "warm_ivory",
+   "palette.accent": "moss_green",
+   "palette.metal": "bright_gold",
+   "palette.gem": "topaz_gold",
+   "colorRole.full": "primary",
+   "part.full.sleeves.shape": "kimono_sleeves",
+   "pattern.full": "constellation_pattern",
+   "decor.full.1": "silver_embroidery",
+   "decor.full.2": "lace_panels",
+   "decor.full.1.location": "collar",
+   "decor.full.1.size": "medium",
+   "decor.full.1.arrangement": "cb_arr_row",
+   "decor.full.1.color": "secondary",
+   "decor.full.2.location": "cb_bodice",
+   "decor.full.2.size": "large",
+   "decor.full.2.quantity": "single",
+   "decor.full.2.arrangement": "cb_arr_vertical",
+   "decor.full.2.color": "primary",
+   "accessory.cb_acc_shoes.type": "ballet_slippers",
+   "accessory.cb_acc_necklace.type": "cb_neck_ribbon_choker",
+   "accessory.cb_acc_watch.type": "cb_watch_pendant",
+   "accessory.cb_acc_belt.type": "cb_belt_obi",
+   "accessory.cb_acc_earrings.type": "cb_ear_stud",
+   "accessory.cb_acc_shoes.color": "secondary",
+   "accessory.cb_acc_necklace.color": "metal",
+   "accessory.cb_acc_watch.color": "primary",
+   "accessory.cb_acc_belt.color": "primary",
+   "accessory.cb_acc_earrings.color": "accent",
+   "styling.1": "collar_turned_up",
+   "styling.2": "cuffs_folded_back",
+   "condition.full": "sea_spray"
+  },
+  "locks": [],
+  "prompt": "Japanese style-inspired attire, ceremonial styling, ceremonial. A brick red haori-style jacket over a kimono top and pleated hakama trousers in a constellation pattern with kimono sleeves, adorned with warm ivory silver embroidery in a row along the collar and a single large brick red lace panel running vertically down the bodice. Paired with a bright gold ribbon choker, a brick red pendant watch, a brick red obi-style belt, moss green stud earrings and warm ivory ballet slippers. haori-style jacket over a kimono top and pleated hakama trousers: wet with sea spray. Wear styling: collar turned up, cuffs folded back."
+ },
+ "military-court": {
+  "settings": {
+   "primary": "military",
+   "secondary": "royal",
+   "boldness": "experimental",
+   "cohesion": "strict"
+  },
+  "seed": 2077,
+  "concept": {
+   "primary": "military",
+   "secondary": "royal",
+   "world": "historical_western",
+   "fusion": "military-court"
+  },
+  "score": {
+   "cohesion": 0.9159999999999999,
+   "novelty": 0.6,
+   "coverage": 0.85,
+   "scores": {
+    "style": 0.9700000000000001,
+    "color": 0.94,
+    "formality": 0.92,
+    "material": null,
+    "motif": 0.97,
+    "silhouette": 0.91
+   },
+   "reasons": [
+    "realizedFusion"
+   ],
+   "strong": [],
+   "anchored": [],
+   "noveltySources": [
+    "fusion",
+    "palette",
+    "motif"
+   ],
+   "fusion": {
+    "id": "military-court",
+    "primaryStyle": "military",
+    "secondaryStyle": "royal",
+    "bridge": "制服の肩まわりと礼装の金糸",
+    "base": "royal_uniform",
+    "elements": [
+     {
+      "field": "part.full.waist.sash",
+      "id": "royal_sash"
+     },
+     {
+      "field": "decor.full.2",
+      "id": "heraldic_panels"
+     },
+     {
+      "field": "decor.full.1",
+      "id": "brass_buttons"
+     }
+    ]
+   }
+  },
+  "values": {
+   "direction": "atelier_royal",
+   "worldview": "historical_western",
+   "style": "military",
+   "garment.full": "royal_uniform",
+   "role": "knight",
+   "occasion": "battle",
+   "palette.primary": "platinum_metal",
+   "palette.secondary": "apricot",
+   "palette.accent": "sand_beige",
+   "palette.metal": "polished_silver",
+   "palette.gem": "opal_white",
+   "colorRole.full": "primary",
+   "part.full.waist.sash": "royal_sash",
+   "decor.full.1": "brass_buttons",
+   "decor.full.2": "heraldic_panels",
+   "decor.full.1.location": "collar",
+   "decor.full.1.size": "large",
+   "decor.full.1.quantity": "few",
+   "decor.full.1.arrangement": "cb_arr_cluster",
+   "decor.full.1.color": "secondary",
+   "decor.full.2.location": "chest",
+   "decor.full.2.size": "medium",
+   "decor.full.2.arrangement": "cb_arr_cluster",
+   "decor.full.2.color": "secondary",
+   "accessory.cb_acc_shoes.type": "cb_shoe_loafers",
+   "accessory.cb_acc_watch.type": "cb_watch_pocket",
+   "accessory.cb_acc_hair.type": "cb_hair_chain",
+   "accessory.cb_acc_tie.type": "cb_tie_bow",
+   "accessory.cb_acc_nursecap.type": "cb_ncap_classic",
+   "accessory.cb_acc_body.type": "cb_body_anklet",
+   "accessory.cb_acc_shoes.color": "secondary",
+   "accessory.cb_acc_watch.color": "primary",
+   "accessory.cb_acc_hair.color": "gem",
+   "accessory.cb_acc_tie.color": "gem",
+   "accessory.cb_acc_nursecap.color": "metal",
+   "accessory.cb_acc_body.color": "gem",
+   "special.floating.type": "floating_ornaments",
+   "styling.1": "disheveled",
+   "styling.2": "tie_loosened"
+  },
+  "locks": [],
+  "prompt": "Historical european style-inspired attire, military-style styling, knight attire, combat-ready. A platinum silver royal uniform with a royal sash, adorned with a few large soft apricot brass buttons clustered at the collar and soft apricot abstract heraldic panels clustered at the chest. Paired with a polished silver nurse cap, an opal white hair chain, an opal white bow tie, a platinum silver pocket watch, an opal white anklet and soft apricot loafers. Special details: floating ornaments. Wear styling: deliberately disheveled styling, tie loosened."
+ },
+ "maid-eastern": {
+  "settings": {
+   "primary": "maid",
+   "secondary": "japanese",
+   "boldness": "experimental",
+   "cohesion": "strict"
+  },
+  "seed": 2077,
+  "concept": {
+   "primary": "maid",
+   "secondary": "japanese",
+   "world": "japanese",
+   "fusion": "maid-eastern"
+  },
+  "score": {
+   "cohesion": 0.9159999999999999,
+   "novelty": 0.4,
+   "coverage": 0.85,
+   "scores": {
+    "style": 0.9700000000000001,
+    "color": 0.94,
+    "formality": 0.92,
+    "material": null,
+    "motif": 0.97,
+    "silhouette": 0.91
+   },
+   "reasons": [
+    "realizedFusion"
+   ],
+   "strong": [],
+   "anchored": [],
+   "noveltySources": [
+    "fusion",
+    "motif"
+   ],
+   "fusion": {
+    "id": "maid-eastern",
+    "primaryStyle": "maid",
+    "secondaryStyle": "japanese",
+    "bridge": "前掛けの布縁と和装の結び・房",
+    "base": "maid_dress",
+    "elements": [
+     {
+      "field": "accessory.cb_acc_belt.type",
+      "id": "cb_belt_obi"
+     },
+     {
+      "field": "decor.full.2",
+      "id": "ribbon_bow"
+     },
+     {
+      "field": "decor.full.1",
+      "id": "ruffles"
+     }
+    ]
+   }
+  },
+  "values": {
+   "direction": "atelier_eastern",
+   "worldview": "japanese",
+   "style": "classical",
+   "garment.full": "maid_dress",
+   "role": "maid",
+   "occasion": "work",
+   "palette.primary": "onyx_black",
+   "palette.secondary": "amethyst_violet",
+   "palette.accent": "ruby_red",
+   "palette.metal": "polished_silver",
+   "palette.gem": "jade",
+   "colorRole.full": "primary",
+   "part.full.waist.line": "cinched_waist",
+   "pattern.full": "geometric_pattern",
+   "decor.full.2": "ribbon_bow",
+   "decor.full.1": "ruffles",
+   "decor.full.2.location": "cb_bodice",
+   "decor.full.2.size": "medium",
+   "decor.full.2.quantity": "few",
+   "decor.full.2.arrangement": "cb_arr_row",
+   "decor.full.2.color": "metal",
+   "decor.full.1.location": "cb_front",
+   "decor.full.1.size": "medium",
+   "decor.full.1.arrangement": "cb_arr_cluster",
+   "decor.full.1.color": "gem",
+   "accessory.cb_acc_shoes.type": "cb_shoe_gladiator",
+   "accessory.cb_acc_belt.type": "cb_belt_obi",
+   "accessory.cb_acc_eyewear.type": "cb_eye_pince",
+   "accessory.cb_acc_ring.type": "cb_ring_solitaire",
+   "accessory.cb_acc_necklace.type": "cb_neck_cord",
+   "accessory.cb_acc_shoes.color": "gem",
+   "accessory.cb_acc_belt.color": "gem",
+   "accessory.cb_acc_eyewear.color": "gem",
+   "accessory.cb_acc_ring.color": "accent",
+   "accessory.cb_acc_necklace.color": "gem",
+   "special.floating.type": "floating_ornaments",
+   "styling.1": "sash_loose",
+   "styling.2": "sleeves_rolled_up"
+  },
+  "locks": [],
+  "prompt": "Japanese style-inspired attire, classical styling, maid attire, workwear. An onyx black maid dress in a geometric pattern with a cinched waist, adorned with jade green ruffles clustered at the front and a few polished silver ribbon bows in a row along the bodice. Paired with a jade green pince-nez, a jade green cord necklace, a ruby red solitaire ring, a jade green obi-style belt and jade green gladiator sandals. Special details: floating ornaments. Wear styling: sash loosely tied, sleeves rolled up."
+ },
+ "maid-chinese": {
+  "settings": {
+   "primary": "maid",
+   "secondary": "chinese",
+   "boldness": "experimental",
+   "cohesion": "strict"
+  },
+  "seed": 2077,
+  "concept": {
+   "primary": "maid",
+   "secondary": "chinese",
+   "world": "chinese",
+   "fusion": "maid-chinese"
+  },
+  "score": {
+   "cohesion": 0.889,
+   "novelty": 0.4,
+   "coverage": 0.7,
+   "scores": {
+    "style": 0.97,
+    "color": 0.94,
+    "formality": null,
+    "material": null,
+    "motif": 0.97,
+    "silhouette": 0.91
+   },
+   "reasons": [
+    "realizedFusion"
+   ],
+   "strong": [],
+   "anchored": [],
+   "noveltySources": [
+    "fusion",
+    "motif"
+   ],
+   "fusion": {
+    "id": "maid-chinese",
+    "primaryStyle": "maid",
+    "secondaryStyle": "chinese",
+    "bridge": "前掛けの布縁と中華風の組紐・房",
+    "base": "maid_dress",
+    "elements": [
+     {
+      "field": "part.full.closure.type",
+      "id": "frog_closures"
+     },
+     {
+      "field": "decor.full.1",
+      "id": "ruffles"
+     },
+     {
+      "field": "decor.full.2",
+      "id": "lace_trim"
+     }
+    ]
+   }
+  },
+  "values": {
+   "direction": "atelier_magic",
+   "worldview": "chinese",
+   "style": "ceremonial",
+   "garment.full": "maid_dress",
+   "palette.primary": "graphite",
+   "palette.secondary": "oxidized_silver",
+   "palette.accent": "obsidian_black",
+   "palette.metal": "polished_silver",
+   "palette.gem": "opal_white",
+   "colorRole.full": "primary",
+   "part.full.closure.type": "frog_closures",
+   "pattern.full": "small_floral",
+   "decor.full.1": "ruffles",
+   "decor.full.2": "lace_trim",
+   "decor.full.1.location": "hem",
+   "decor.full.1.size": "medium",
+   "decor.full.1.arrangement": "cb_arr_edging",
+   "decor.full.1.color": "gem",
+   "decor.full.2.location": "collar",
+   "decor.full.2.size": "large",
+   "decor.full.2.arrangement": "cb_arr_center",
+   "decor.full.2.color": "secondary",
+   "accessory.cb_acc_shoes.type": "cb_shoe_platform",
+   "accessory.cb_acc_nursecap.type": "cb_ncap_small",
+   "accessory.cb_acc_body.type": "cb_body_anklet",
+   "accessory.cb_acc_watch.type": "cb_watch_pendant",
+   "accessory.cb_acc_tie.type": "cb_tie_sailor",
+   "accessory.cb_acc_shoes.color": "accent",
+   "accessory.cb_acc_nursecap.color": "gem",
+   "accessory.cb_acc_body.color": "gem",
+   "accessory.cb_acc_watch.color": "gem",
+   "accessory.cb_acc_tie.color": "primary",
+   "special.magical.type": "glyph_embroidery",
+   "styling.1": "collar_loosened",
+   "styling.2": "fully_buttoned"
+  },
+  "locks": [],
+  "prompt": "Chinese style-inspired attire, ceremonial styling. A graphite gray maid dress in a small floral print with frog closures, adorned with opal white ruffles edging the hem and large oxidized silver lace trim centered on the collar. Paired with an opal white small nurse cap, a graphite gray sailor neckerchief tie, an opal white pendant watch, an opal white anklet and obsidian black platform shoes. Special details: glyph embroidery. Wear styling: collar loosened, fully buttoned."
+ },
+ "street-rococo": {
+  "settings": {
+   "primary": "street",
+   "secondary": "rococo",
+   "boldness": "experimental",
+   "cohesion": "strict"
+  },
+  "seed": 2077,
+  "concept": {
+   "primary": "street",
+   "secondary": "rococo",
+   "world": "modern",
+   "fusion": "street-rococo"
+  },
+  "score": {
+   "cohesion": 0.9159999999999999,
+   "novelty": 0.6,
+   "coverage": 0.85,
+   "scores": {
+    "style": 0.9700000000000001,
+    "color": 0.94,
+    "formality": 0.92,
+    "material": null,
+    "motif": 0.97,
+    "silhouette": 0.91
+   },
+   "reasons": [
+    "realizedFusion"
+   ],
+   "strong": [],
+   "anchored": [],
+   "noveltySources": [
+    "fusion",
+    "motif",
+    "accessory"
+   ],
+   "fusion": {
+    "id": "street-rococo",
+    "primaryStyle": "street",
+    "secondaryStyle": "rococo",
+    "bridge": "ストリートの縁とロココ風リボン・織柄",
+    "base": "hoodie_and_cargo",
+    "elements": [
+     {
+      "field": "pattern.full",
+      "id": "damask"
+     },
+     {
+      "field": "accessory.cb_acc_tie.type",
+      "id": "cb_tie_jabot"
+     },
+     {
+      "field": "decor.full.1",
+      "id": "layered_bows"
+     },
+     {
+      "field": "accessory.cb_acc_hair.type",
+      "id": "cb_hair_ribbon"
+     }
+    ]
+   }
+  },
+  "values": {
+   "direction": "atelier_street",
+   "worldview": "modern",
+   "style": "street",
+   "garment.full": "hoodie_and_cargo",
+   "era": "near_future",
+   "palette.primary": "rose_quartz",
+   "palette.secondary": "ruby_red",
+   "palette.accent": "opal_white",
+   "palette.metal": "gunmetal",
+   "palette.gem": "aquamarine",
+   "colorRole.full": "primary",
+   "part.full.sleeves.shape": "batwing_sleeves",
+   "pattern.full": "damask",
+   "transparency.full": "opaque",
+   "decor.full.2": "heart_charms",
+   "decor.full.1": "layered_bows",
+   "decor.full.2.location": "overall",
+   "decor.full.2.size": "large",
+   "decor.full.2.quantity": "few",
+   "decor.full.2.arrangement": "cb_arr_cluster",
+   "decor.full.2.color": "secondary",
+   "decor.full.1.location": "waist",
+   "decor.full.1.size": "medium",
+   "decor.full.1.quantity": "single",
+   "decor.full.1.arrangement": "cb_arr_diagonal",
+   "decor.full.1.color": "metal",
+   "accessory.cb_acc_shoes.type": "ballet_slippers",
+   "accessory.cb_acc_hair.type": "cb_hair_ribbon",
+   "accessory.cb_acc_tie.type": "cb_tie_jabot",
+   "accessory.cb_acc_ring.type": "cb_ring_band",
+   "accessory.cb_acc_eyewear.type": "cb_eye_goggles",
+   "accessory.cb_acc_shoes.color": "gem",
+   "accessory.cb_acc_hair.color": "gem",
+   "accessory.cb_acc_tie.color": "metal",
+   "accessory.cb_acc_ring.color": "primary",
+   "accessory.cb_acc_eyewear.color": "gem",
+   "styling.1": "tie_loosened"
+  },
+  "locks": [],
+  "prompt": "Modern-inspired attire, streetwear styling, near-future era style. A rose quartz pink hoodie and cargo pants in a damask pattern with batwing sleeves, adorned with a single gunmetal gray layered bow set diagonally across the waist and a few large ruby red heart charms in a cluster. Paired with an aquamarine blue hair ribbon, aquamarine blue goggles, a gunmetal gray lace jabot, a rose quartz pink band ring and aquamarine blue ballet slippers. hoodie and cargo pants: opaque. Wear styling: tie loosened."
+ },
+ "knight-steam": {
+  "settings": {
+   "primary": "knight",
+   "secondary": "steampunk",
+   "boldness": "experimental",
+   "cohesion": "strict"
+  },
+  "seed": 2077,
+  "concept": {
+   "primary": "knight",
+   "secondary": "steampunk",
+   "world": "historical_western",
+   "fusion": "knight-steam"
+  },
+  "score": {
+   "cohesion": 0.9242222222222222,
+   "novelty": 0.6,
+   "coverage": 1,
+   "scores": {
+    "style": 0.8588888888888888,
+    "color": 0.94,
+    "formality": 0.9400000000000001,
+    "material": 0.96,
+    "motif": 0.97,
+    "silhouette": 0.91
+   },
+   "reasons": [
+    "materialPair",
+    "realizedFusion"
+   ],
+   "strong": [],
+   "anchored": [],
+   "noveltySources": [
+    "fusion",
+    "material",
+    "accessory"
+   ],
+   "fusion": {
+    "id": "knight-steam",
+    "primaryStyle": "knight",
+    "secondaryStyle": "steampunk",
+    "bridge": "甲冑の金属と真鍮・機械部品の反復",
+    "base": "cb_breastplate",
+    "elements": [
+     {
+      "field": "pattern.outer",
+      "id": "gear_pattern"
+     },
+     {
+      "field": "accessory.cb_acc_eyewear.type",
+      "id": "cb_eye_goggles"
+     },
+     {
+      "field": "decor.middle.1",
+      "id": "rivets"
+     }
+    ]
+   }
+  },
+  "values": {
+   "direction": "atelier_knight",
+   "worldview": "historical_western",
+   "style": "ceremonial",
+   "garment.upper": "cb_tunic",
+   "garment.lower": "cb_trousers",
+   "garment.outer": "cb_breastplate",
+   "garment.middle": "quilted_gambeson",
+   "palette.primary": "amethyst_violet",
+   "palette.secondary": "eggplant",
+   "palette.accent": "soft_lavender",
+   "palette.metal": "rose_gold",
+   "palette.gem": "jade",
+   "colorRole.outer": "primary",
+   "colorRole.middle": "accent",
+   "colorRole.upper": "secondary",
+   "colorRole.lower": "primary",
+   "length.outer": "hip_length",
+   "symmetry.outer": "strongly_asymmetrical",
+   "fit.middle": "slim_fit",
+   "part.middle.collar.shape": "notched_lapels",
+   "part.upper.shoulders.cut": "cold_shoulder",
+   "part.upper.closure.type": "asymmetric_zipper",
+   "part.lower.hem.finish": "raw_hem",
+   "part.lower.waist.line": "dropped_waist",
+   "material.outer": "chainmail",
+   "pattern.outer": "gear_pattern",
+   "surface.outer": "high_gloss",
+   "material.middle": "silk",
+   "pattern.middle": "paisley",
+   "material.upper": "iridescent_fabric",
+   "pattern.upper": "snake_scale_print",
+   "material.lower": "taffeta",
+   "pattern.lower": "argyle",
+   "transparency.lower": "semi_sheer",
+   "decor.middle.1": "rivets",
+   "decor.lower.1": "chain_details",
+   "decor.middle.1.location": "hem",
+   "decor.middle.1.size": "large",
+   "decor.middle.1.quantity": "few",
+   "decor.middle.1.arrangement": "cb_arr_cluster",
+   "decor.middle.1.color": "gem",
+   "decor.lower.1.location": "waist",
+   "decor.lower.1.size": "small",
+   "decor.lower.1.arrangement": "cb_arr_row",
+   "decor.lower.1.color": "primary",
+   "accessory.cb_acc_shoes.type": "cb_shoe_oxfords",
+   "accessory.cb_acc_eyewear.type": "cb_eye_goggles",
+   "accessory.cb_acc_belt.type": "cb_belt_cartridge",
+   "accessory.cb_acc_bag.type": "cb_bag_basket",
+   "accessory.cb_acc_gloves.type": "hand_mittens",
+   "accessory.cb_acc_shoes.color": "metal",
+   "accessory.cb_acc_eyewear.color": "metal",
+   "accessory.cb_acc_belt.color": "primary",
+   "accessory.cb_acc_bag.color": "metal",
+   "accessory.cb_acc_gloves.color": "metal",
+   "styling.1": "untucked",
+   "styling.2": "visible_underlayer",
+   "treatment.upper": "repair_stitching"
+  },
+  "locks": [],
+  "prompt": "Historical european style-inspired attire, ceremonial styling. An eggplant purple iridescent tunic in a snakeskin pattern with a cold-shoulder design and an asymmetric zipper. Amethyst violet taffeta trousers in an argyle pattern with a dropped waistline and a raw hem, adorned with small amethyst violet chain details in a row along the waist. A slim-fit soft lavender silk quilted gambeson in a paisley pattern with notched lapels, adorned with a few large jade green rivets clustered at the hem, worn over the tunic. An amethyst violet hip-length breastplate made of chainmail in a gear pattern, worn over the quilted gambeson. Paired with rose gold goggles, rose gold mittens, an amethyst violet bandolier belt, rose gold oxford shoes and a rose gold basket bag. breastplate: strongly asymmetrical, high-gloss finish. tunic: with decorative repair stitching. trousers: semi-sheer. Wear styling: top untucked, visible underlayer."
+ },
+ "clergy-sf": {
+  "settings": {
+   "primary": "clergy",
+   "secondary": "sci_fi",
+   "boldness": "experimental",
+   "cohesion": "strict"
+  },
+  "seed": 2077,
+  "concept": {
+   "primary": "clergy",
+   "secondary": "sci_fi",
+   "world": "sci_fi",
+   "fusion": "clergy-sf"
+  },
+  "score": {
+   "cohesion": 0.9075,
+   "novelty": 0.8,
+   "coverage": 1,
+   "scores": {
+    "style": 0.924,
+    "color": 0.79,
+    "formality": 0.92,
+    "material": 0.96,
+    "motif": 0.97,
+    "silhouette": 0.91
+   },
+   "reasons": [
+    "materialPair",
+    "realizedFusion"
+   ],
+   "strong": [],
+   "anchored": [],
+   "noveltySources": [
+    "fusion",
+    "material",
+    "motif",
+    "accessory"
+   ],
+   "fusion": {
+    "id": "clergy-sf",
+    "primaryStyle": "clergy",
+    "secondaryStyle": "sci_fi",
+    "bridge": "ローブの縦線とSFの幾何学・銀の反復",
+    "base": "cassock",
+    "elements": [
+     {
+      "field": "material.full",
+      "id": "holographic_fabric"
+     },
+     {
+      "field": "pattern.full",
+      "id": "geometric_pattern"
+     },
+     {
+      "field": "accessory.cb_acc_eyewear.type",
+      "id": "cb_eye_visor"
+     },
+     {
+      "field": "decor.full.2",
+      "id": "metal_plates"
+     }
+    ]
+   }
+  },
+  "values": {
+   "direction": "atelier_magic",
+   "worldview": "sci_fi",
+   "style": "ceremonial",
+   "garment.full": "cassock",
+   "palette.primary": "strawberry_red",
+   "palette.secondary": "ice_blue",
+   "palette.accent": "wisteria",
+   "palette.metal": "polished_silver",
+   "palette.gem": "lapis_blue",
+   "colorRole.full": "primary",
+   "fit.full": "contoured_fit",
+   "part.full.closure.type": "wrap_closure",
+   "material.full": "holographic_fabric",
+   "pattern.full": "geometric_pattern",
+   "decor.full.2": "metal_plates",
+   "decor.full.1": "buckles",
+   "decor.full.2.location": "cb_bodice",
+   "decor.full.2.size": "medium",
+   "decor.full.2.quantity": "single",
+   "decor.full.2.arrangement": "cb_arr_center",
+   "decor.full.2.color": "gem",
+   "decor.full.1.location": "shoulders",
+   "decor.full.1.size": "large",
+   "decor.full.1.quantity": "few",
+   "decor.full.1.arrangement": "cb_arr_diagonal",
+   "decor.full.1.color": "gem",
+   "accessory.cb_acc_shoes.type": "heeled_pumps",
+   "accessory.cb_acc_eyewear.type": "cb_eye_visor",
+   "accessory.cb_acc_bracelet.type": "cb_brace_charm",
+   "accessory.cb_acc_earrings.type": "cb_ear_stud",
+   "accessory.cb_acc_bag.type": "cb_bag_crossbody",
+   "accessory.cb_acc_shoes.color": "accent",
+   "accessory.cb_acc_eyewear.color": "secondary",
+   "accessory.cb_acc_bracelet.color": "gem",
+   "accessory.cb_acc_earrings.color": "primary",
+   "accessory.cb_acc_bag.color": "secondary",
+   "styling.1": "coat_draped",
+   "styling.2": "casually_worn",
+   "treatment.full": "patchwork"
+  },
+  "locks": [],
+  "prompt": "Futuristic-inspired attire, ceremonial styling. A contoured strawberry red holographic cassock in a geometric pattern with a wrap closure, adorned with a few large lapis lazuli blue buckles set diagonally across the shoulders and a single lapis lazuli blue metal plate centered on the bodice. Paired with an ice blue visor, a lapis lazuli blue charm bracelet, strawberry red stud earrings, wisteria purple heeled pumps and an ice blue crossbody bag. cassock: with patchwork panels. Wear styling: coat draped over the shoulders, casually worn."
+ },
+ "strict": {
+  "settings": {
+   "cohesion": "strict",
+   "boldness": "experimental"
+  },
+  "seed": 97,
+  "concept": {
+   "primary": "knight",
+   "secondary": "steampunk",
+   "world": "historical_western",
+   "fusion": "knight-steam"
+  },
+  "score": {
+   "cohesion": 0.91175,
+   "novelty": 0.8,
+   "coverage": 1,
+   "scores": {
+    "style": 0.893,
+    "color": 0.79,
+    "formality": 1,
+    "material": 0.96,
+    "motif": 0.97,
+    "silhouette": 0.91
+   },
+   "reasons": [
+    "materialPair",
+    "realizedFusion"
+   ],
+   "strong": [],
+   "anchored": [],
+   "noveltySources": [
+    "fusion",
+    "palette",
+    "silhouette",
+    "accessory"
+   ],
+   "fusion": {
+    "id": "knight-steam",
+    "primaryStyle": "knight",
+    "secondaryStyle": "steampunk",
+    "bridge": "甲冑の金属と真鍮・機械部品の反復",
+    "base": "cb_breastplate",
+    "elements": [
+     {
+      "field": "pattern.outer",
+      "id": "gear_pattern"
+     },
+     {
+      "field": "pattern.upper",
+      "id": "gear_pattern"
+     },
+     {
+      "field": "accessory.cb_acc_eyewear.type",
+      "id": "cb_eye_goggles"
+     },
+     {
+      "field": "decor.lower.2",
+      "id": "rivets"
+     },
+     {
+      "field": "decor.upper.1",
+      "id": "metal_studs"
+     }
+    ]
+   }
+  },
+  "values": {
+   "direction": "atelier_knight",
+   "worldview": "historical_western",
+   "style": "military",
+   "garment.middle": "quilted_gambeson",
+   "garment.lower": "cb_trousers",
+   "garment.upper": "cb_tunic",
+   "garment.outer": "cb_breastplate",
+   "palette.primary": "cerulean",
+   "palette.secondary": "raspberry",
+   "palette.accent": "moss_green",
+   "palette.metal": "antique_gold",
+   "palette.gem": "jade",
+   "colorRole.outer": "primary",
+   "colorRole.middle": "accent",
+   "colorRole.upper": "secondary",
+   "colorRole.lower": "primary",
+   "part.outer.collar.shape": "wide_lapel",
+   "part.outer.cb_bodice.construction": "overlapping_panels",
+   "part.middle.sleeves.shape": "dolman_sleeves",
+   "symmetry.middle": "diagonal_balance",
+   "part.upper.shoulders.cut": "cold_shoulder",
+   "part.upper.sleeves.shape": "batwing_sleeves",
+   "fit.lower": "oversized",
+   "part.lower.hem.shape": "handkerchief_hem",
+   "material.outer": "leather",
+   "pattern.outer": "gear_pattern",
+   "material.middle": "translucent_film",
+   "pattern.middle": "harlequin_check",
+   "material.upper": "lace",
+   "pattern.upper": "gear_pattern",
+   "material.lower": "velour",
+   "pattern.lower": "zebra_stripe",
+   "thickness.lower": "medium",
+   "decor.lower.2": "rivets",
+   "decor.upper.1": "metal_studs",
+   "decor.lower.2.location": "legs",
+   "decor.lower.2.size": "medium",
+   "decor.lower.2.quantity": "few",
+   "decor.lower.2.arrangement": "cb_arr_edging",
+   "decor.lower.2.color": "metal",
+   "decor.upper.1.location": "sleeves",
+   "decor.upper.1.size": "large",
+   "decor.upper.1.quantity": "few",
+   "decor.upper.1.arrangement": "cb_arr_row",
+   "decor.upper.1.color": "metal",
+   "accessory.cb_acc_shoes.type": "snow_boots",
+   "accessory.cb_acc_eyewear.type": "cb_eye_goggles",
+   "accessory.cb_acc_tie.type": "cb_tie_string",
+   "accessory.cb_acc_nursecap.type": "cb_ncap_folded",
+   "accessory.cb_acc_bracelet.type": "cb_brace_beads",
+   "accessory.cb_acc_watch.type": "cb_watch_pendant",
+   "accessory.cb_acc_shoes.color": "gem",
+   "accessory.cb_acc_eyewear.color": "metal",
+   "accessory.cb_acc_tie.color": "secondary",
+   "accessory.cb_acc_nursecap.color": "primary",
+   "accessory.cb_acc_bracelet.color": "secondary",
+   "accessory.cb_acc_watch.color": "gem",
+   "styling.1": "cuffs_folded_back",
+   "treatment.lower": "stone_washed"
+  },
+  "locks": [],
+  "prompt": "Historical european style-inspired attire, military-style styling. A raspberry pink lace tunic in a gear pattern with batwing sleeves and a cold-shoulder design, adorned with a few large antique gold metal studs in a row along the sleeves. Oversized cerulean blue velour trousers in a zebra stripe pattern with a handkerchief hem, adorned with a few antique gold rivets edging the legs. A moss green quilted gambeson made of translucent film in a harlequin diamond pattern with dolman sleeves, worn over the tunic. A cerulean blue leather breastplate in a gear pattern with overlapping panels on the bodice and wide lapels, worn over the quilted gambeson. Paired with a cerulean blue folded-brim nurse cap, antique gold goggles, a raspberry pink string tie, a raspberry pink beaded bracelet, a jade green pendant watch and jade green insulated snow boots. quilted gambeson: diagonal balance. trousers: medium-weight fabric, stone-washed. Wear styling: cuffs folded back."
+ },
+ "free": {
+  "settings": {
+   "cohesion": "free",
+   "boldness": "experimental"
+  },
+  "seed": 97,
+  "concept": {
+   "primary": "knight",
+   "secondary": "steampunk",
+   "world": "historical_western",
+   "fusion": "knight-steam"
+  },
+  "score": {
+   "cohesion": 0.909611111111111,
+   "novelty": 1,
+   "coverage": 1,
+   "scores": {
+    "style": 0.8844444444444444,
+    "color": 0.79,
+    "formality": 1,
+    "material": 0.96,
+    "motif": 0.97,
+    "silhouette": 0.91
+   },
+   "reasons": [
+    "materialPair",
+    "realizedFusion"
+   ],
+   "strong": [],
+   "anchored": [],
+   "noveltySources": [
+    "fusion",
+    "palette",
+    "material",
+    "silhouette",
+    "accessory"
+   ],
+   "fusion": {
+    "id": "knight-steam",
+    "primaryStyle": "knight",
+    "secondaryStyle": "steampunk",
+    "bridge": "甲冑の金属と真鍮・機械部品の反復",
+    "base": "cb_breastplate",
+    "elements": [
+     {
+      "field": "pattern.outer",
+      "id": "gear_pattern"
+     },
+     {
+      "field": "pattern.upper",
+      "id": "gear_pattern"
+     },
+     {
+      "field": "accessory.cb_acc_eyewear.type",
+      "id": "cb_eye_goggles"
+     },
+     {
+      "field": "decor.lower.2",
+      "id": "rivets"
+     },
+     {
+      "field": "decor.upper.1",
+      "id": "metal_studs"
+     }
+    ]
+   }
+  },
+  "values": {
+   "direction": "atelier_knight",
+   "worldview": "historical_western",
+   "style": "military",
+   "garment.middle": "quilted_gambeson",
+   "garment.lower": "cb_trousers",
+   "garment.upper": "cb_tunic",
+   "garment.outer": "cb_breastplate",
+   "palette.primary": "cerulean",
+   "palette.secondary": "raspberry",
+   "palette.accent": "moss_green",
+   "palette.metal": "antique_gold",
+   "palette.gem": "jade",
+   "colorRole.outer": "primary",
+   "colorRole.middle": "accent",
+   "colorRole.upper": "secondary",
+   "colorRole.lower": "primary",
+   "part.outer.collar.shape": "wide_lapel",
+   "part.outer.cb_bodice.construction": "overlapping_panels",
+   "part.middle.sleeves.shape": "dolman_sleeves",
+   "symmetry.middle": "diagonal_balance",
+   "part.upper.shoulders.cut": "cold_shoulder",
+   "part.upper.sleeves.shape": "batwing_sleeves",
+   "fit.lower": "oversized",
+   "part.lower.hem.shape": "handkerchief_hem",
+   "material.outer": "crystal_details",
+   "pattern.outer": "gear_pattern",
+   "material.middle": "translucent_film",
+   "pattern.middle": "harlequin_check",
+   "material.upper": "lace",
+   "pattern.upper": "gear_pattern",
+   "material.lower": "velour",
+   "pattern.lower": "zebra_stripe",
+   "thickness.lower": "medium",
+   "decor.lower.2": "rivets",
+   "decor.upper.1": "metal_studs",
+   "decor.lower.2.location": "legs",
+   "decor.lower.2.size": "medium",
+   "decor.lower.2.quantity": "few",
+   "decor.lower.2.arrangement": "cb_arr_edging",
+   "decor.lower.2.color": "metal",
+   "decor.upper.1.location": "sleeves",
+   "decor.upper.1.size": "large",
+   "decor.upper.1.quantity": "few",
+   "decor.upper.1.arrangement": "cb_arr_row",
+   "decor.upper.1.color": "metal",
+   "accessory.cb_acc_shoes.type": "snow_boots",
+   "accessory.cb_acc_eyewear.type": "cb_eye_goggles",
+   "accessory.cb_acc_tie.type": "cb_tie_string",
+   "accessory.cb_acc_nursecap.type": "cb_ncap_folded",
+   "accessory.cb_acc_bracelet.type": "cb_brace_beads",
+   "accessory.cb_acc_watch.type": "cb_watch_pendant",
+   "accessory.cb_acc_shoes.color": "gem",
+   "accessory.cb_acc_eyewear.color": "metal",
+   "accessory.cb_acc_tie.color": "secondary",
+   "accessory.cb_acc_nursecap.color": "primary",
+   "accessory.cb_acc_bracelet.color": "secondary",
+   "accessory.cb_acc_watch.color": "gem",
+   "styling.1": "cuffs_folded_back",
+   "treatment.lower": "stone_washed"
+  },
+  "locks": [],
+  "prompt": "Historical european style-inspired attire, military-style styling. A raspberry pink lace tunic in a gear pattern with batwing sleeves and a cold-shoulder design, adorned with a few large antique gold metal studs in a row along the sleeves. Oversized cerulean blue velour trousers in a zebra stripe pattern with a handkerchief hem, adorned with a few antique gold rivets edging the legs. A moss green quilted gambeson made of translucent film in a harlequin diamond pattern with dolman sleeves, worn over the tunic. A cerulean blue breastplate made of crystal details in a gear pattern with overlapping panels on the bodice and wide lapels, worn over the quilted gambeson. Paired with a cerulean blue folded-brim nurse cap, antique gold goggles, a raspberry pink string tie, a raspberry pink beaded bracelet, a jade green pendant watch and jade green insulated snow boots. quilted gambeson: diagonal balance. trousers: medium-weight fabric, stone-washed. Wear styling: cuffs folded back."
+ },
+ "palette": {
+  "settings": {
+   "cohesion": "flexible",
+   "boldness": "personal",
+   "density": "festive",
+   "palette": "pastel"
+  },
+  "seed": 302,
+  "concept": {
+   "primary": "maid",
+   "secondary": "japanese",
+   "world": "chinese",
+   "fusion": "maid-eastern"
+  },
+  "score": {
+   "cohesion": 0.9279999999999999,
+   "novelty": 0.2,
+   "coverage": 0.85,
+   "scores": {
+    "style": 0.9700000000000001,
+    "color": 0.94,
+    "formality": 1,
+    "material": null,
+    "motif": 0.97,
+    "silhouette": 0.91
+   },
+   "reasons": [
+    "realizedFusion"
+   ],
+   "strong": [],
+   "anchored": [],
+   "noveltySources": [
+    "fusion"
+   ],
+   "fusion": {
+    "id": "maid-eastern",
+    "primaryStyle": "maid",
+    "secondaryStyle": "japanese",
+    "bridge": "前掛けの布縁と和装の結び・房",
+    "base": "gothic_maid_dress",
+    "elements": [
+     {
+      "field": "decor.full.2",
+      "id": "tassels"
+     },
+     {
+      "field": "decor.full.1",
+      "id": "ruffles"
+     }
+    ]
+   }
+  },
+  "values": {
+   "garment.full": "gothic_maid_dress",
+   "direction": "atelier_eastern",
+   "worldview": "chinese",
+   "colorRole.full": "primary",
+   "part.full.closure.type": "frog_closures",
+   "pattern.full": "phoenix_pattern",
+   "decor.full.2": "tassels",
+   "decor.full.1": "ruffles",
+   "decor.full.2.location": "collar",
+   "decor.full.2.size": "medium",
+   "decor.full.2.quantity": "few",
+   "decor.full.2.arrangement": "cb_arr_edging",
+   "decor.full.2.color": "metal",
+   "decor.full.1.location": "hem",
+   "decor.full.1.size": "small",
+   "decor.full.1.arrangement": "cb_arr_edging",
+   "decor.full.1.color": "metal",
+   "accessory.cb_acc_shoes.type": "rain_boots",
+   "accessory.cb_acc_belt.type": "double_belt",
+   "accessory.cb_acc_ring.type": "cb_ring_cocktail",
+   "accessory.cb_acc_headwear.type": "santa_hat",
+   "accessory.cb_acc_shoes.color": "primary",
+   "accessory.cb_acc_belt.color": "accent",
+   "accessory.cb_acc_ring.color": "metal",
+   "accessory.cb_acc_headwear.color": "accent",
+   "styling.1": "casually_worn",
+   "palette.primary": "pearl_white",
+   "palette.secondary": "mint",
+   "palette.accent": "peach",
+   "palette.metal": "copper_metal",
+   "palette.gem": "topaz_gold"
+  },
+  "locks": [
+   "garment.full"
+  ],
+  "prompt": "Chinese style-inspired attire. A pearl white gothic maid dress in a phoenix pattern with frog closures, adorned with small copper ruffles edging the hem and a few copper tassels edging the collar. Paired with a peach fur-trimmed santa hat, a copper cocktail ring, a peach double belt and pearl white rubber rain boots. Wear styling: casually worn."
+ },
+ "decor": {
+  "settings": {
+   "cohesion": "flexible",
+   "boldness": "personal",
+   "density": "festive",
+   "palette": "pastel"
+  },
+  "seed": 303,
+  "concept": {
+   "primary": "maid",
+   "secondary": null,
+   "world": "chinese",
+   "fusion": null
+  },
+  "score": {
+   "cohesion": 0.919,
+   "novelty": 0.2,
+   "coverage": 0.85,
+   "scores": {
+    "style": 0.9700000000000001,
+    "color": 0.94,
+    "formality": 1,
+    "material": null,
+    "motif": 0.91,
+    "silhouette": 0.91
+   },
+   "reasons": [],
+   "strong": [],
+   "anchored": [],
+   "noveltySources": [
+    "motif"
+   ],
+   "fusion": null
+  },
+  "values": {
+   "garment.full": "gothic_maid_dress",
+   "direction": "atelier_eastern",
+   "worldview": "chinese",
+   "colorRole.full": "primary",
+   "part.full.closure.type": "frog_closures",
+   "pattern.full": "phoenix_pattern",
+   "accessory.cb_acc_shoes.type": "rain_boots",
+   "accessory.cb_acc_belt.type": "double_belt",
+   "accessory.cb_acc_ring.type": "cb_ring_cocktail",
+   "accessory.cb_acc_headwear.type": "santa_hat",
+   "accessory.cb_acc_shoes.color": "primary",
+   "accessory.cb_acc_belt.color": "accent",
+   "accessory.cb_acc_ring.color": "metal",
+   "accessory.cb_acc_headwear.color": "accent",
+   "styling.1": "casually_worn",
+   "palette.primary": "pearl_white",
+   "palette.secondary": "mint",
+   "palette.accent": "peach",
+   "palette.metal": "copper_metal",
+   "palette.gem": "topaz_gold",
+   "decor.full.1": "embroidery",
+   "decor.full.2": "bead_embroidery",
+   "decor.full.1.location": "cuffs",
+   "decor.full.1.size": "medium",
+   "decor.full.1.arrangement": "cb_arr_row",
+   "decor.full.1.color": "secondary",
+   "decor.full.2.location": "hem",
+   "decor.full.2.size": "large",
+   "decor.full.2.arrangement": "cb_arr_cluster",
+   "decor.full.2.color": "gem"
+  },
+  "locks": [
+   "garment.full"
+  ],
+  "prompt": "Chinese style-inspired attire. A pearl white gothic maid dress in a phoenix pattern with frog closures, adorned with mint green embroidery in a row along the cuffs and large topaz gold bead embroidery clustered at the hem. Paired with a peach fur-trimmed santa hat, a copper cocktail ring, a peach double belt and pearl white rubber rain boots. Wear styling: casually worn."
+ },
+ "accessory": {
+  "settings": {
+   "cohesion": "flexible",
+   "boldness": "personal",
+   "density": "festive",
+   "palette": "pastel"
+  },
+  "seed": 304,
+  "concept": {
+   "primary": "maid",
+   "secondary": null,
+   "world": "chinese",
+   "fusion": null
+  },
+  "score": {
+   "cohesion": 0.87175,
+   "novelty": 0.2,
+   "coverage": 0.85,
+   "scores": {
+    "style": 0.8350000000000001,
+    "color": 0.94,
+    "formality": 0.91,
+    "material": null,
+    "motif": 0.91,
+    "silhouette": 0.91
+   },
+   "reasons": [],
+   "strong": [],
+   "anchored": [],
+   "noveltySources": [
+    "motif"
+   ],
+   "fusion": null
+  },
+  "values": {
+   "garment.full": "gothic_maid_dress",
+   "direction": "atelier_eastern",
+   "worldview": "chinese",
+   "colorRole.full": "primary",
+   "part.full.closure.type": "frog_closures",
+   "pattern.full": "phoenix_pattern",
+   "styling.1": "casually_worn",
+   "palette.primary": "pearl_white",
+   "palette.secondary": "mint",
+   "palette.accent": "peach",
+   "palette.metal": "copper_metal",
+   "palette.gem": "topaz_gold",
+   "decor.full.1": "embroidery",
+   "decor.full.2": "bead_embroidery",
+   "decor.full.1.location": "cuffs",
+   "decor.full.1.size": "medium",
+   "decor.full.1.arrangement": "cb_arr_row",
+   "decor.full.1.color": "secondary",
+   "decor.full.2.location": "hem",
+   "decor.full.2.size": "large",
+   "decor.full.2.arrangement": "cb_arr_cluster",
+   "decor.full.2.color": "gem",
+   "accessory.cb_acc_shoes.type": "cb_shoe_mary_janes",
+   "accessory.cb_acc_tie.type": "cb_tie_bow",
+   "accessory.cb_acc_eyewear.type": "cb_eye_visor",
+   "accessory.cb_acc_necklace.type": "cb_neck_pendant",
+   "accessory.cb_acc_belt.type": "cb_belt_sash",
+   "accessory.cb_acc_shoes.color": "secondary",
+   "accessory.cb_acc_tie.color": "primary",
+   "accessory.cb_acc_eyewear.color": "accent",
+   "accessory.cb_acc_necklace.color": "metal",
+   "accessory.cb_acc_belt.color": "secondary"
+  },
+  "locks": [
+   "garment.full"
+  ],
+  "prompt": "Chinese style-inspired attire. A pearl white gothic maid dress in a phoenix pattern with frog closures, adorned with mint green embroidery in a row along the cuffs and large topaz gold bead embroidery clustered at the hem. Paired with a peach visor, a copper pendant necklace, a pearl white bow tie, a mint green sash belt and mint green Mary Jane shoes. Wear styling: casually worn."
+ }
+}
